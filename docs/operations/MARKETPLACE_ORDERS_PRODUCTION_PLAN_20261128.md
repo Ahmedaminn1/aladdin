@@ -13,6 +13,8 @@ One runbook for taking Production from the Marketplace catalogue (246 migrations
 - Recovery: a restore-verified Production snapshot taken at **246 or later** (mandatory), plus the forward-fixes `marketplace-retest-restore-previous.sql`, **then** `marketplace-clarity-restore-previous.sql`, **then** `marketplace-orders-remove.sql`.
 - The plan was first prepared as 246 -> 266 and extended after PR #298 merged to `main` (`52789fe7`). **The `marketplace-retest` plan is not applied on Acceptance yet**; it must pass there first.
 - **The plan cannot run today.** No Production snapshot of 246 or later is pinned, so the recovery gate refuses before the password prompt. That is intended.
+- **Owner decision 2026-11-28 (release rule): Production now gets what Acceptance has today; problems found later are fixed on Acceptance first and then released to Production.** Reading used here: the remaining tests, a soak period and the open findings (F23, F29 to F32, the partial F21 and F24) do **not** block this release; PRs not applied on Acceptance (#296, #284, #244) are not part of it and must not merge to `main` before the Production apply; video stays off, as on Acceptance. The safety gates stay: restore-tested backup, preflight, the owner's GO, and C8 and C9.
+- Acceptance on 2026-11-28 (read-only): 267 migrations, latest `20261128150001`, the same end state as this plan. Frontend `827fea7b` and its signed-in retest are recorded in PR #299 (open when this was written).
 - **Owner decision 2026-11-28 (D1): ordering is on from the first day** of the Production launch. There is no browse-only stage: the first Marketplace frontend release carries both flags. The other product choices are listed in "What is deferred" as open.
 - Recorded owner decision (Acceptance test log): findings **F01-F30 are fixed, or decided, before Production**; the remaining tests wait until the owner asks for them.
 
@@ -59,8 +61,8 @@ Live **before** any new frontend: the upload limits (today: fixed 50 per hour pe
 | # | Condition | Who | State |
 |---|---|---|---|
 | C1 | This PR merged | owner | open |
-| C2 | Acceptance: plan `marketplace-retest` applied and passed, its frontend deployed, the open findings of section 8 retested, F30 decided, and the tests the owner marks mandatory | owner / test session | open |
-| C3 | Soak period on Acceptance, length chosen by the owner | owner | open |
+| C2 | Acceptance has the same migrations as this plan's end state (267) and the frontend to release | owner / test session | database read 2026-11-28; frontend in PR #299 |
+| C3 | Soak period on Acceptance | owner | not required (release rule, 2026-11-28) |
 | C4 | New Production backup taken at 246, restore test `RESULT: PASS`, then a pin PR (below) | owner | **open, blocks the apply** |
 | C5 | `main` holds no migration outside the plan (#296, #284, #244) | owner (merge order) | open |
 | C6 | Rollback frontend version recorded from the live dashboard | owner | open |
@@ -201,7 +203,7 @@ Source: [`MARKETPLACE_ACCEPTANCE_TEST_LOG.md`](MARKETPLACE_ACCEPTANCE_TEST_LOG.m
 | Waiting for the timers Worker | F23 |
 | **Owner decision** | F30 (an admin return decision reaches both sides without a reason) |
 
-Not tested at all: returns **T01-T15**, payment and cancellation **T20-T27**, shipping and receipt **T30-T37**, timers and notifications **T40-T43**, interface and permissions **T50-T58**. Which of these must pass before Production is an **owner decision**. Suggested minimum, since ordering is on from the first day: T20, T22-T26 (money), T40 (timers), T50, T52, T53, T54 (mobile, Arabic, guest, phone step), T55 (staff permissions), plus T01/T12 once the Worker runs.
+Not tested at all: returns **T01-T15**, payment and cancellation **T20-T27**, shipping and receipt **T30-T37**, timers and notifications **T40-T43**, interface and permissions **T50-T58**. Which of these must pass before Production is an **owner decision**. Under the release rule of 2026-11-28 none of them blocks this release. Worth running first anyway, since ordering is on from the first day: T20, T22-T26 (money), T40 (timers), T50, T52, T53, T54 (mobile, Arabic, guest, phone step), T55 (staff permissions), plus T01/T12 once the Worker runs.
 
 ### 9. Rollback and recovery ladder
 
@@ -216,10 +218,7 @@ Open owner decisions. Nothing below is assumed.
 
 | # | Decision |
 |---|---|
-| D3 | Which tests (T01-T58) are mandatory, how long the Acceptance soak lasts, and the F30 answer |
 | D5 | Phone verification / WhatsApp for checkout: confirm the live switches and the daily limit |
-| D7 | Merge order of #296 and #284 against this apply (apply first, or extend the plan and renumber what sorts before `20261128150001`) |
-| D8 | Video: stays off, or start the separate enablement plan |
 | D9 | Leaked password protection |
 
 Also deferred: the frontend flag PR, buyer video playback, a map provider.
