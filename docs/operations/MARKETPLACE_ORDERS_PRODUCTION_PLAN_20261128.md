@@ -13,7 +13,7 @@ One runbook for taking Production from the Marketplace catalogue (246 migrations
 - Recovery: a restore-verified Production snapshot taken at **246 or later** (mandatory), plus the forward-fixes `marketplace-retest-restore-previous.sql`, **then** `marketplace-clarity-restore-previous.sql`, **then** `marketplace-orders-remove.sql`.
 - The plan was first prepared as 246 -> 266 and extended after PR #298 merged to `main` (`52789fe7`). **The `marketplace-retest` plan is not applied on Acceptance yet**; it must pass there first.
 - **The plan cannot run today.** No Production snapshot of 246 or later is pinned, so the recovery gate refuses before the password prompt. That is intended.
-- No launch decision is made here. Every product choice is listed in "What is deferred" as open.
+- **Owner decision 2026-11-28 (D1): ordering is on from the first day** of the Production launch. There is no browse-only stage: the first Marketplace frontend release carries both flags. The other product choices are listed in "What is deferred" as open.
 - Recorded owner decision (Acceptance test log): findings **F01-F30 are fixed, or decided, before Production**; the remaining tests wait until the owner asks for them.
 
 ## Rationale
@@ -64,7 +64,10 @@ Live **before** any new frontend: the upload limits (today: fixed 50 per hour pe
 | C4 | New Production backup taken at 246, restore test `RESULT: PASS`, then a pin PR (below) | owner | **open, blocks the apply** |
 | C5 | `main` holds no migration outside the plan (#296, #284, #244) | owner (merge order) | open |
 | C6 | Rollback frontend version recorded from the live dashboard | owner | open |
-| C7 | Launch posture decided (flags, open switch, approvals) | owner | open |
+| C7 | Launch posture: ordering from the first day (decided); the open switch (D2) still to decide | owner | partly decided |
+| C8 | Before the release with ordering on: timers Worker for Production prepared, approved and ready to start right after the apply (6.3) | owner | open |
+| C9 | Before the release with ordering on: live phone verification confirmed and one real checkout verification passed (6.2) | owner | open |
+| C10 | Frontend flag PR (6.1) reviewed; merged only for the release | owner | open |
 
 **C4, the snapshot.** Succeeded Production backups that exist at 246 but have **no recorded restore test** (so they cannot be pinned as they are): runs `46095978490` (2026-11-28 02:01Z), `45917803967` (2026-11-27), `45722999580` (2026-11-25 23:39Z). The last restore test on record (`45406400001`, PASS, 2026-11-24) covers a 237 snapshot. Take the backup as close to the apply as practical (a restore loses everything written after it), restore-test it, then add it to `PRODUCTION_RESTORE_VERIFIED_SNAPSHOTS` with `backupRun`, `restoreRun`, `tables`, `rows`, `migrations: 246`. The same PR must update the exact snapshot list asserted by the `prod-catchup` test in `acceptance-gate.test.mjs`, or CI fails.
 
@@ -85,7 +88,7 @@ PowerShell, from a checkout of `origin/main` with a clean tree. Use Git Bash by 
    Hidden password prompt, read-only pre-checks (history, dry run, function permissions, counts, structure, catalog fingerprint, `marketplace-orders-smoke.sql` "pre"), typed `APPLY prod-marketplace-orders TO PRODUCTION`, push, then: history 267, permissions `20261128150001`, counts, structure, catalog diff = exactly the plan's list, and the orders, clarity and retest "post" smokes. Expected end: `PASS`.
    There is no clarity or retest "pre" smoke: their queries read tables that the same push creates.
    If the push stops midway: do not retry. History stops at the failing file; read `supabase migration list --linked` and decide recovery (section 9).
-4. Frontend, **after** the database: workflow `cloudflare-production.yml`, `stage = frontend-upload`, `media_mode = match-live`, same commit. The new version serves 0%. Then:
+4. Frontend (with both flags), **after** the database: workflow `cloudflare-production.yml`, `stage = frontend-upload`, `media_mode = match-live`, same commit. The new version serves 0%. Then:
    ```powershell
    node frontend/scripts/check-cloudflare-production.mjs --verify-version <version id>
    ```
@@ -109,7 +112,11 @@ PowerShell, from a checkout of `origin/main` with a clean tree. Use Git Bash by 
 
 ### 5. Recommended order
 
-backup + restore test + pin -> preflight -> apply -> frontend upload with ordering **off** -> checks and seller setup -> timers running -> phone verification checked -> second frontend release with ordering **on** (only if the owner chooses that posture) -> admin grants -> watch.
+backup + restore test + pin -> preflight -> apply -> timers running -> seller setup and admin grants -> frontend upload at 0% with **both** flags -> checks on that version (phone verification inside checkout) -> 10% -> 100% -> watch.
+
+Timers and phone verification come **before** any buyer can reach the release, because ordering is on from the first day. The rollback target is the previous version, which has no Marketplace: to keep browsing while stopping ordering, a second build with `NEXT_PUBLIC_MARKETPLACE_ORDERING` off must be uploaded (upload it beforehand if that fallback is wanted).
+
+The checks at 0% act on real Production data: a real test order closes the forward-fix window (section 9).
 
 ### 6. Everything Production needs besides the database
 
@@ -178,7 +185,7 @@ Source: [`MARKETPLACE_ACCEPTANCE_TEST_LOG.md`](MARKETPLACE_ACCEPTANCE_TEST_LOG.m
 | Waiting for the timers Worker | F23 |
 | **Owner decision** | F30 (an admin return decision reaches both sides without a reason) |
 
-Not tested at all: returns **T01-T15**, payment and cancellation **T20-T27**, shipping and receipt **T30-T37**, timers and notifications **T40-T43**, interface and permissions **T50-T58**. Which of these must pass before Production is an **owner decision**. Suggested minimum if ordering is turned on: T20, T22-T26 (money), T40 (timers), T50, T52, T53, T54 (mobile, Arabic, guest, phone step), T55 (staff permissions), plus T01/T12 once the Worker runs.
+Not tested at all: returns **T01-T15**, payment and cancellation **T20-T27**, shipping and receipt **T30-T37**, timers and notifications **T40-T43**, interface and permissions **T50-T58**. Which of these must pass before Production is an **owner decision**. Suggested minimum, since ordering is on from the first day: T20, T22-T26 (money), T40 (timers), T50, T52, T53, T54 (mobile, Arabic, guest, phone step), T55 (staff permissions), plus T01/T12 once the Worker runs.
 
 ### 9. Rollback and recovery ladder
 
@@ -193,10 +200,9 @@ Open owner decisions. Nothing below is assumed.
 
 | # | Decision |
 |---|---|
-| D1 | Launch posture: flags off; browse only (PREVIEW); or ordering on. Same release or two steps |
 | D2 | Keep the Marketplace switch open, or close it until the checks pass (it is open now) |
 | D3 | Which tests (T01-T58) are mandatory, how long the Acceptance soak lasts, and the F30 answer |
-| D4 | Timers Worker on Production (new approval), or ordering waits |
+| D4 | Approval of the timers Worker on Production (needed by D1; without it the launch waits) |
 | D5 | Phone verification / WhatsApp for checkout: confirm the live switches and the daily limit |
 | D6 | Who besides Super Admin gets complaints and returns review |
 | D7 | Merge order of #296 and #284 against this apply (apply first, or extend the plan and renumber what sorts before `20261128150001`) |
