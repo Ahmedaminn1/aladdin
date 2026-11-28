@@ -107,12 +107,12 @@ PowerShell, from a checkout of `origin/main` with a clean tree. Use Git Bash by 
    node scripts/hosted-db/marketplace-v2-smoke.mjs http
    ```
    Add `$env:SMOKE_EXPECT_OPEN = "false"` if the Marketplace was closed on purpose.
-6. Owner steps in the product: grant the two new permissions if wanted (6.6), complete the seller's payment methods, delivery settings and branch address, start the timers (6.3) **before** ordering is on.
+6. Owner steps in the product: no new permission grant (6.6), complete the seller's payment methods, delivery settings and branch address, start the timers (6.3) **before** ordering is on.
 7. Record versions, snapshot label and counts in `RUNTIME_STATE.md` and `AGENT_WORK_LOG.md`.
 
 ### 5. Recommended order
 
-backup + restore test + pin -> preflight -> apply -> timers running -> seller setup and admin grants -> frontend upload at 0% with **both** flags -> checks on that version (phone verification inside checkout) -> 10% -> 100% -> watch.
+backup + restore test + pin -> preflight -> apply -> timers running -> seller setup -> frontend upload at 0% with **both** flags -> checks on that version (phone verification inside checkout) -> 10% -> 100% -> watch.
 
 Timers and phone verification come **before** any buyer can reach the release, because ordering is on from the first day. The rollback target is the previous version, which has no Marketplace: to keep browsing while stopping ordering, a second build with `NEXT_PUBLIC_MARKETPLACE_ORDERING` off must be uploaded (upload it beforehand if that fallback is wanted).
 
@@ -171,7 +171,9 @@ No `VIDEO_ENABLED`, no `aladdin-media-edge` Worker on Production, no transcode h
 
 #### 6.6 Admin permissions
 
-`marketplace_payment_complaints.review` and `marketplace_returns.review` are granted to **Super Admin only** (one active account). Without another grant, one person handles every complaint and return, and nobody else receives those admin notifications (test T43). Existing: `marketplace_sellers.manage` and `marketplace_media.moderate` (Administrator, Super Admin), `marketplace_platform.manage` (Super Admin).
+- **Owner decision 2026-11-28 (D6): same as Acceptance.** `marketplace_payment_complaints.review` and `marketplace_returns.review` stay with **Super Admin only**; no extra grant at the launch. Acceptance was read on 2026-11-28 (read-only): only the Super Admin role holds the two (one active account); Administrator holds `marketplace_media.moderate`, `marketplace_sellers.manage`, `marketplace_sellers.read`; Moderator holds `marketplace_sellers.read`.
+- Effect: one Production account (one active Super Admin) handles every complaint and return, and nobody else receives those admin notifications. Test T43 (notification to another role after a grant) does not apply to the launch.
+- Unchanged: `marketplace_sellers.manage` and `marketplace_media.moderate` (Administrator, Super Admin), `marketplace_platform.manage` (Super Admin).
 
 #### 6.7 Seller and Marketplace data
 
@@ -217,7 +219,6 @@ Open owner decisions. Nothing below is assumed.
 | D2 | Keep the Marketplace switch open, or close it until the checks pass (it is open now) |
 | D3 | Which tests (T01-T58) are mandatory, how long the Acceptance soak lasts, and the F30 answer |
 | D5 | Phone verification / WhatsApp for checkout: confirm the live switches and the daily limit |
-| D6 | Who besides Super Admin gets complaints and returns review |
 | D7 | Merge order of #296 and #284 against this apply (apply first, or extend the plan and renumber what sorts before `20261128150001`) |
 | D8 | Video: stays off, or start the separate enablement plan |
 | D9 | Leaked password protection |
