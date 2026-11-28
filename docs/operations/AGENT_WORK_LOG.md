@@ -7,7 +7,8 @@
 - Owner decision 2026-11-28 (D1): ordering is on from the first day; runbook order and conditions updated.
 - Owner decision 2026-11-28 (D4): timers Worker approved for Production; added `env.production` to its wrangler config with a test (default stays Acceptance). Not deployed, no secret set.
 - Owner decision 2026-11-28 (D6): complaint and return review as on Acceptance (Super Admin only; Acceptance grants read, read-only).
-- Unfinished: owner decisions D2, D3, D5, D7-D9; frontend flag PR; Acceptance retest (another session).
+- Owner decision 2026-11-28 (D2): the Marketplace switch stays open.
+- Unfinished: owner decisions D3, D5, D7-D9; frontend flag PR; Acceptance retest (another session).
 
 ## 2026-11-25 - Marketplace plan PR 15: returns and exchanges (draft PR, not applied anywhere hosted)
 

@@ -64,7 +64,7 @@ Live **before** any new frontend: the upload limits (today: fixed 50 per hour pe
 | C4 | New Production backup taken at 246, restore test `RESULT: PASS`, then a pin PR (below) | owner | **open, blocks the apply** |
 | C5 | `main` holds no migration outside the plan (#296, #284, #244) | owner (merge order) | open |
 | C6 | Rollback frontend version recorded from the live dashboard | owner | open |
-| C7 | Launch posture: ordering from the first day (decided); the open switch (D2) still to decide | owner | partly decided |
+| C7 | Launch posture: ordering from the first day (D1); the Marketplace switch stays open (D2) | owner | decided |
 | C8 | Timers Worker for Production: approved (2026-11-28) and configured in this PR; deployed with its two secrets right after the apply, before the frontend release (6.3) | owner | approved; not deployed |
 | C9 | Before the release with ordering on: live phone verification confirmed and one real checkout verification passed (6.2) | owner | open |
 | C10 | Frontend flag PR (6.1) reviewed; merged only for the release | owner | open |
@@ -177,7 +177,7 @@ No `VIDEO_ENABLED`, no `aladdin-media-edge` Worker on Production, no transcode h
 
 #### 6.7 Seller and Marketplace data
 
-The one approved seller cannot take an order yet: no payment method ready, no delivery settings, no branch address (the invoice's seller address comes from it, F07), and Production has no Marketplace product. The Marketplace switch is **already open**, so publishing becomes visible once the preview flag is on.
+The one approved seller cannot take an order yet: no payment method ready, no delivery settings, no branch address (the invoice's seller address comes from it, F07), and Production has no Marketplace product. The Marketplace switch is **already open**, so publishing becomes visible once the preview flag is on. **Owner decision 2026-11-28 (D2): it stays open** for the apply and the launch; it is closed only as a rollback step (section 9).
 
 #### 6.8 Backups after the apply
 
@@ -216,7 +216,6 @@ Open owner decisions. Nothing below is assumed.
 
 | # | Decision |
 |---|---|
-| D2 | Keep the Marketplace switch open, or close it until the checks pass (it is open now) |
 | D3 | Which tests (T01-T58) are mandatory, how long the Acceptance soak lasts, and the F30 answer |
 | D5 | Phone verification / WhatsApp for checkout: confirm the live switches and the daily limit |
 | D7 | Merge order of #296 and #284 against this apply (apply first, or extend the plan and renumber what sorts before `20261128150001`) |
