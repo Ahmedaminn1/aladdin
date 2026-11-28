@@ -107,7 +107,7 @@ PowerShell, from a checkout of `origin/main` with a clean tree. Use Git Bash by 
    node scripts/hosted-db/marketplace-v2-smoke.mjs http
    ```
    Add `$env:SMOKE_EXPECT_OPEN = "false"` if the Marketplace was closed on purpose.
-6. Owner steps in the product: no new permission grant (6.6), complete the seller's payment methods, delivery settings and branch address, start the timers (6.3) **before** ordering is on.
+6. Owner steps in the product: assign the two review permissions to someone if wanted (optional, any time, 6.6), complete the seller's payment methods, delivery settings and branch address, start the timers (6.3) **before** ordering is on.
 7. Record versions, snapshot label and counts in `RUNTIME_STATE.md` and `AGENT_WORK_LOG.md`.
 
 ### 5. Recommended order
@@ -171,8 +171,8 @@ No `VIDEO_ENABLED`, no `aladdin-media-edge` Worker on Production, no transcode h
 
 #### 6.6 Admin permissions
 
-- **Owner decision 2026-11-28 (D6): same as Acceptance.** `marketplace_payment_complaints.review` and `marketplace_returns.review` stay with **Super Admin only**; no extra grant at the launch. Acceptance was read on 2026-11-28 (read-only): only the Super Admin role holds the two (one active account); Administrator holds `marketplace_media.moderate`, `marketplace_sellers.manage`, `marketplace_sellers.read`; Moderator holds `marketplace_sellers.read`.
-- Effect: one Production account (one active Super Admin) handles every complaint and return, and nobody else receives those admin notifications. Test T43 (notification to another role after a grant) does not apply to the launch.
+- **Owner decision 2026-11-28 (D6): same as Acceptance, and assignable.** `marketplace_payment_complaints.review` and `marketplace_returns.review` are grantable permissions: after the apply the Super Admin holds them (locked) and **can assign them to someone at any time** from the product, by putting them on a role (a new one, or an existing role other than Super Admin) and assigning that role to a staff member. No code change or migration is needed. Acceptance was read on 2026-11-28 (read-only): only the Super Admin role holds the two there (one active account); Administrator holds `marketplace_media.moderate`, `marketplace_sellers.manage`, `marketplace_sellers.read`; Moderator holds `marketplace_sellers.read`.
+- Until the Super Admin assigns them, one Production account handles every complaint and return and is the only one notified. Once assigned, active platform-scope holders also get those admin notifications (`app.marketplace_notify_admins`). T43 checks this on Acceptance; it was not run, and whether it is mandatory is part of D3.
 - Unchanged: `marketplace_sellers.manage` and `marketplace_media.moderate` (Administrator, Super Admin), `marketplace_platform.manage` (Super Admin).
 
 #### 6.7 Seller and Marketplace data
