@@ -5,7 +5,8 @@
 - Validation (267): script tests 532 (530 pass, 2 skipped, 0 fail); scratch proof OK (30 checks: 728 objects, forward-fixes from every partial state, 4 refusals); local rehearsal of the apply steps OK (permissions 954 before, 1093 after); `bash -n` on `production-apply.sh`; doc links checked.
 - Not verified: the two scripts against Production; a restore-tested snapshot at 246 (none exists); the old frontend on 267.
 - Owner decision 2026-11-28 (D1): ordering is on from the first day; runbook order and conditions updated.
-- Unfinished: owner decisions D2-D9; frontend flag PR; Production timers Worker configuration; Acceptance retest (another session).
+- Owner decision 2026-11-28 (D4): timers Worker approved for Production; added `env.production` to its wrangler config with a test (default stays Acceptance). Not deployed, no secret set.
+- Unfinished: owner decisions D2, D3, D5-D9; frontend flag PR; Acceptance retest (another session).
 
 ## 2026-11-25 - Marketplace plan PR 15: returns and exchanges (draft PR, not applied anywhere hosted)
 

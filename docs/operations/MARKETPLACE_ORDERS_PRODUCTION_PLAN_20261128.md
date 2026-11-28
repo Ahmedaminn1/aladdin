@@ -65,7 +65,7 @@ Live **before** any new frontend: the upload limits (today: fixed 50 per hour pe
 | C5 | `main` holds no migration outside the plan (#296, #284, #244) | owner (merge order) | open |
 | C6 | Rollback frontend version recorded from the live dashboard | owner | open |
 | C7 | Launch posture: ordering from the first day (decided); the open switch (D2) still to decide | owner | partly decided |
-| C8 | Before the release with ordering on: timers Worker for Production prepared, approved and ready to start right after the apply (6.3) | owner | open |
+| C8 | Timers Worker for Production: approved (2026-11-28) and configured in this PR; deployed with its two secrets right after the apply, before the frontend release (6.3) | owner | approved; not deployed |
 | C9 | Before the release with ordering on: live phone verification confirmed and one real checkout verification passed (6.2) | owner | open |
 | C10 | Frontend flag PR (6.1) reviewed; merged only for the release | owner | open |
 
@@ -140,7 +140,21 @@ No map provider is configured (`NEXT_PUBLIC_MAPS_PROVIDER` unset).
 #### 6.3 Timers Worker
 
 - Without it nothing runs the 72-hour seller deadline, reminders, escalations, automatic cancellation or the checkout-session purge, while the pages promise them (finding F23).
-- Only `aladdin-marketplace-timers-acceptance` is configured and it is approved **for Acceptance only**. Production needs its own configuration (name, `APP_ENV`), a reviewed PR, the owner's approval, and two secrets set with `wrangler secret put`: `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`. Cron every 5 minutes.
+- **Owner decision 2026-11-28 (D4): the timers Worker is approved for Production** at the launch. Its configuration is `env.production` in `edge/marketplace-timers-worker/wrangler.jsonc` (`aladdin-marketplace-timers-production`, private, cron every 5 minutes). Nothing is deployed and no secret is set; Acceptance must run it successfully first (T40, F23).
+- At the launch, after the apply, the owner runs from the merged `main` checkout (wrangler comes from `frontend/node_modules`):
+  ```powershell
+  cd edge/marketplace-timers-worker
+  ```
+  ```powershell
+  ..\..\frontend\node_modules\.bin\wrangler deploy --env production
+  ```
+  ```powershell
+  ..\..\frontend\node_modules\.bin\wrangler secret put SUPABASE_URL --env production
+  ```
+  ```powershell
+  ..\..\frontend\node_modules\.bin\wrangler secret put SUPABASE_SERVICE_ROLE_KEY --env production
+  ```
+  The URL is the Production project's (`https://kkpkgjrweysgvhvkhzun.supabase.co`); the key is typed at the prompt only. Ticks before both secrets exist fail and change nothing. Then check Workers observability for `marketplace-timers ok ... errors=0` every 5 minutes. **Without `--env production` the command targets Acceptance.**
 - Stop-gap: `scripts/marketplace-timers.mjs --execute`, which refuses Production unless `MARKETPLACE_TIMERS_APPROVED_PROJECT=kkpkgjrweysgvhvkhzun`.
 - Start it only after migration `20261128090001` is applied (F24: before it, return reminders repeat on every run).
 
@@ -202,14 +216,13 @@ Open owner decisions. Nothing below is assumed.
 |---|---|
 | D2 | Keep the Marketplace switch open, or close it until the checks pass (it is open now) |
 | D3 | Which tests (T01-T58) are mandatory, how long the Acceptance soak lasts, and the F30 answer |
-| D4 | Approval of the timers Worker on Production (needed by D1; without it the launch waits) |
 | D5 | Phone verification / WhatsApp for checkout: confirm the live switches and the daily limit |
 | D6 | Who besides Super Admin gets complaints and returns review |
 | D7 | Merge order of #296 and #284 against this apply (apply first, or extend the plan and renumber what sorts before `20261128150001`) |
 | D8 | Video: stays off, or start the separate enablement plan |
 | D9 | Leaked password protection |
 
-Also deferred: the frontend flag PR, the Production timers configuration, buyer video playback, a map provider.
+Also deferred: the frontend flag PR, buyer video playback, a map provider.
 
 ## Consequences
 
