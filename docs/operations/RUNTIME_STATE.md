@@ -1,3 +1,8 @@
+## Timers Worker deployed to Acceptance; WhatsApp delivery audited - 2026-11-28
+
+- `aladdin-marketplace-timers-acceptance` version `f99468fc-8cdf-420d-8590-d92e1b153ae8` deployed on the owner's instruction, cron every 5 minutes, `SUPABASE_URL` set. **Not working yet:** `SUPABASE_SERVICE_ROLE_KEY` is not set (owner). All timers recorded on Acceptance were `done`. The Production timers Worker does not exist.
+- WhatsApp delivery read as **on** in Acceptance and Production (permit, D1 switch, fresh attestation, database switches). No Acceptance send in the Worker journal; Production shows 8 accepted sends 2026-11-21 to 2026-11-25. Handset delivery not proven today. Table in the [Production runbook](MARKETPLACE_ORDERS_PRODUCTION_PLAN_20261128.md), 6.2.
+
 ## Production Marketplace orders plan prepared (246 -> 267), not applied - 2026-11-28
 
 - Plan `prod-marketplace-orders` and its [runbook](MARKETPLACE_ORDERS_PRODUCTION_PLAN_20261128.md) are on branch `feat/production-plan-marketplace-266-20261128`. Nothing was applied, deployed or written on any hosted project.

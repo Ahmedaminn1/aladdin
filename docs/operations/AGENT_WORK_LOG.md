@@ -9,6 +9,7 @@
 - Owner decision 2026-11-28 (D6): complaint and return review as on Acceptance (Acceptance grants read, read-only). Corrected the same day on the owner's note: the Super Admin can assign the two permissions to someone at any time.
 - Owner decision 2026-11-28 (D2): the Marketplace switch stays open.
 - Owner decision 2026-11-28 (release rule): Production gets what Acceptance has today; later problems are fixed on Acceptance first. Resolves D3, D7, D8. Acceptance read at 267 (read-only).
+- Audit on the owner's request: the timers Worker existed in neither environment; deployed to Acceptance (`f99468fc`) with `SUPABASE_URL`, service key still to be set by the owner. WhatsApp delivery is on in both (read-only); handset delivery not proven.
 - Unfinished: owner decisions D5, D9; frontend flag PR; Acceptance retest (another session).
 
 ## 2026-11-25 - Marketplace plan PR 15: returns and exchanges (draft PR, not applied anywhere hosted)

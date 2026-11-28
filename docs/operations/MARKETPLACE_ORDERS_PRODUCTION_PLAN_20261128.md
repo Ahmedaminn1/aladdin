@@ -136,13 +136,25 @@ No map provider is configured (`NEXT_PUBLIC_MAPS_PROVIDER` unset).
 #### 6.2 Phone verification and WhatsApp (**check before ordering**)
 
 - Checkout refuses a buyer whose recipient mobile is not the account's verified mobile (`phone_unverified`). Only **31 of 1108** profiles are verified, so almost every buyer must verify inside checkout.
-- The Production database records WhatsApp delivery switched **on by an administrator on 2026-11-10** (reason "starting the phone sign up", daily limit 1000, hard ceiling 2000) and 32 completed verifications from 2026-11-10 to 2026-11-24. Repository records still describe it as off. **The current state of the app switches (`PHONE_*`) and of the delivery Worker was not read.**
-- Owner check: which `PHONE_*` values the live Worker version carries and whether each is a **secret** or a **plain variable**. `wrangler.jsonc` declares none; a plain variable added in the dashboard is replaced by the file's variables on the next deploy, a secret is kept. Then one real verification inside checkout (test T54).
+- **Audit 2026-11-28 (read-only, at about 16:45Z: Cloudflare, both databases, both Worker D1 databases).** WhatsApp delivery is **on in both environments**; earlier records that call it off are out of date.
+
+  | | Acceptance (`aladdin-whatsapp-otp-preview`) | Production (`aladdin-whatsapp-otp-production`) |
+  |---|---|---|
+  | Environment permit `WHATSAPP_DELIVERY_ENABLED` on the live version | `true` | `true` |
+  | D1 delivery switch | on (version 5) | on (version 1) |
+  | Signed attestation from the app | under 2 minutes old | under 2 minutes old |
+  | Database: verification and phone sign-up | both enabled | both enabled |
+  | D1 daily limit / hard ceiling | 20 / 50 | 1000 / 2000 |
+  | Sends in the Worker journal | none (last code request in the database 2026-11-10) | 8 accepted by Meta, 2026-11-21 to 2026-11-25 |
+  | Database codes requested / used | 14 / 3 | 52 / 32 (last used 2026-11-24; last 7 days 8 / 3) |
+
+  Not proven: that a message reaches a handset now (Meta accepting it is not delivery), and the values of the app's `PHONE_*` entries (both frontends carry them as secrets; only the names can be read).
+- Owner check before the release: one real verification inside checkout (test T54) on Acceptance and on the 0% Production version. The `PHONE_*` entries are secrets, so a frontend deploy keeps them.
 
 #### 6.3 Timers Worker
 
 - Without it nothing runs the 72-hour seller deadline, reminders, escalations, automatic cancellation or the checkout-session purge, while the pages promise them (finding F23).
-- **Owner decision 2026-11-28 (D4): the timers Worker is approved for Production** at the launch. Its configuration is `env.production` in `edge/marketplace-timers-worker/wrangler.jsonc` (`aladdin-marketplace-timers-production`, private, cron every 5 minutes). Nothing is deployed and no secret is set; Acceptance must run it successfully first (T40, F23).
+- **Owner decision 2026-11-28 (D4): the timers Worker is approved for Production** at the launch. Its configuration is `env.production` in `edge/marketplace-timers-worker/wrangler.jsonc` (`aladdin-marketplace-timers-production`, private, cron every 5 minutes). The Production Worker is not deployed and has no secret. **Acceptance (2026-11-28):** the Worker did not exist on Cloudflare; on the owner's instruction it was deployed (version `f99468fc-8cdf-420d-8590-d92e1b153ae8`, cron every 5 minutes) and `SUPABASE_URL` set. It does nothing until the owner sets `SUPABASE_SERVICE_ROLE_KEY`; its first successful tick is still to be seen (T40, F23).
 - At the launch, after the apply, the owner runs from the merged `main` checkout (wrangler comes from `frontend/node_modules`):
   ```powershell
   cd edge/marketplace-timers-worker
