@@ -3,7 +3,8 @@
 - Cause of the storage 400s on portfolio images: the files do not exist. 168 portfolio rows (148 published, 58 owners), 148 current avatars (155 rows) and 4 certificate rows (3 owners) point at no file; every one predates 2026-10-26.
 - Evidence: local pre-release dumps show `storage.objects` = 321 at 2026-10-25 08:51Z (including these files) and 6 at 12:11Z, all 6 created 11:50-11:52Z. The portfolio and avatar deletion matches the owner decision of 2026-10-19 (ADR-0018 Revision 2: delete, do not migrate). The database half of that purge never ran (`media_historical_purge_journal` is empty, rows still `ready`). The 4 certificates, which that decision kept, disappeared in the same window; who or what removed the objects is not established. No copy of the bytes was found.
 - **Cleaned 2026-11-29** (owner decision): the owner ran `app.workers.historical_media_purge --cutoff 2026-10-25T11:50:00Z --execute`; 323 removed and finalized (168 portfolio, 155 avatar), none unconfirmed. Read back at 10:01Z: journal 323 purged; 1,075 ready portfolio items and 168 current avatars, none without an R2 object.
-- Open: the 4 certificate rows (3 phone accounts) still point at no file; their owners need to upload them again.
+- **Certificates cleared 2026-11-29** (owner decision): the owner deleted the 4 file-less rows with a guarded SQL statement in the Production SQL editor (no audit-log entry). Read back at 10:05Z: `professional_certificates` has 0 rows.
+- Open: tell the 3 owners to upload again. No certificate had been uploaded to R2 on Production before this; watch the first one.
 
 ## Production database at 267 and timers Worker running; frontend not released - 2026-11-29
 
