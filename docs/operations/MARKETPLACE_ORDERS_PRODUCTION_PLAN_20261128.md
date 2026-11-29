@@ -14,7 +14,7 @@ One runbook for taking Production from the Marketplace catalogue (246 migrations
 - The plan was first prepared as 246 -> 266 and extended after PR #298 merged to `main` (`52789fe7`). **The `marketplace-retest` plan is not applied on Acceptance yet**; it must pass there first.
 - **The plan cannot run today.** No Production snapshot of 246 or later is pinned, so the recovery gate refuses before the password prompt. That is intended.
 - **Owner decision 2026-11-28 (release rule): Production now gets what Acceptance has today; problems found later are fixed on Acceptance first and then released to Production.** Reading used here: the remaining tests, a soak period and the open findings (F23, F29 to F32, the partial F21 and F24) do **not** block this release; PRs not applied on Acceptance (#296, #284, #244) are not part of it and must not merge to `main` before the Production apply; video stays off, as on Acceptance. The safety gates stay: restore-tested backup, preflight, the owner's GO, and C8 and C9.
-- Acceptance on 2026-11-28 (read-only): 267 migrations, latest `20261128150001`, the same end state as this plan. Frontend `827fea7b` and its signed-in retest are recorded in PR #299 (open when this was written).
+- Acceptance on 2026-11-28 (read-only): 267 migrations, latest `20261128150001`, the same end state as this plan. Frontend `827fea7b` and its signed-in retest are recorded in PR #299.
 - **Owner decision 2026-11-28 (D1): ordering is on from the first day** of the Production launch. There is no browse-only stage: the first Marketplace frontend release carries both flags. The other product choices are listed in "What is deferred" as open.
 - Recorded owner decision (Acceptance test log): findings **F01-F30 are fixed, or decided, before Production**; the remaining tests wait until the owner asks for them.
 
@@ -61,7 +61,7 @@ Live **before** any new frontend: the upload limits (today: fixed 50 per hour pe
 | # | Condition | Who | State |
 |---|---|---|---|
 | C1 | This PR merged | owner | open |
-| C2 | Acceptance has the same migrations as this plan's end state (267) and the frontend to release | owner / test session | database read 2026-11-28; frontend in PR #299 |
+| C2 | Acceptance has the same migrations as this plan's end state (267) and the frontend to release | owner / test session | database read 2026-11-28; frontend and retest merged in PR #299 |
 | C3 | Soak period on Acceptance | owner | not required (release rule, 2026-11-28) |
 | C4 | New Production backup taken at 246, restore test `RESULT: PASS`, then a pin PR (below) | owner | **open, blocks the apply** |
 | C5 | `main` holds no migration outside the plan (#296, #284, #244) | owner (merge order) | open |
@@ -154,7 +154,7 @@ No map provider is configured (`NEXT_PUBLIC_MAPS_PROVIDER` unset).
 #### 6.3 Timers Worker
 
 - Without it nothing runs the 72-hour seller deadline, reminders, escalations, automatic cancellation or the checkout-session purge, while the pages promise them (finding F23).
-- **Owner decision 2026-11-28 (D4): the timers Worker is approved for Production** at the launch. Its configuration is `env.production` in `edge/marketplace-timers-worker/wrangler.jsonc` (`aladdin-marketplace-timers-production`, private, cron every 5 minutes). The Production Worker is not deployed and has no secret. **Acceptance (2026-11-28):** the Worker did not exist on Cloudflare; on the owner's instruction it was deployed (version `f99468fc-8cdf-420d-8590-d92e1b153ae8`, cron every 5 minutes) and `SUPABASE_URL` set. It does nothing until the owner sets `SUPABASE_SERVICE_ROLE_KEY`; its first successful tick is still to be seen (T40, F23).
+- **Owner decision 2026-11-28 (D4): the timers Worker is approved for Production** at the launch. Its configuration is `env.production` in `edge/marketplace-timers-worker/wrangler.jsonc` (`aladdin-marketplace-timers-production`, private, cron every 5 minutes). The Production Worker is not deployed and has no secret. **Acceptance (2026-11-28):** the Worker did not exist on Cloudflare; on the owner's instruction it was deployed (version `f99468fc-8cdf-420d-8590-d92e1b153ae8`, cron every 5 minutes) and `SUPABASE_URL` set. The owner set `SUPABASE_SERVICE_ROLE_KEY` on 2026-11-29 and the first tick was read live at 07:00:44Z (`ok`, 0 processed, 0 errors). No timer was due, so reminders and cancellation are still to be seen (T40, F23).
 - At the launch, after the apply, the owner runs from the merged `main` checkout (wrangler comes from `frontend/node_modules`):
   ```powershell
   cd edge/marketplace-timers-worker

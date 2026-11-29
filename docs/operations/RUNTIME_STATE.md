@@ -1,14 +1,22 @@
-## Timers Worker deployed to Acceptance; WhatsApp delivery audited - 2026-11-28
+## Timers Worker running on Acceptance; WhatsApp delivery audited - 2026-11-29
 
-- `aladdin-marketplace-timers-acceptance` version `f99468fc-8cdf-420d-8590-d92e1b153ae8` deployed on the owner's instruction, cron every 5 minutes, `SUPABASE_URL` set. **Not working yet:** `SUPABASE_SERVICE_ROLE_KEY` is not set (owner). All timers recorded on Acceptance were `done`. The Production timers Worker does not exist.
-- WhatsApp delivery read as **on** in Acceptance and Production (permit, D1 switch, fresh attestation, database switches). No Acceptance send in the Worker journal; Production shows 8 accepted sends 2026-11-21 to 2026-11-25. Handset delivery not proven today. Table in the [Production runbook](MARKETPLACE_ORDERS_PRODUCTION_PLAN_20261128.md), 6.2.
+- `aladdin-marketplace-timers-acceptance`, cron every 5 minutes, deployed on the owner's instruction (2026-11-28, version `f99468fc-8cdf-420d-8590-d92e1b153ae8`). The owner set `SUPABASE_SERVICE_ROLE_KEY` on 2026-11-29; both secret names read back. **First tick seen live** (07:00:44Z, version `94ff1e13-b0f4-4816-8a9b-9c66564ad593`): `marketplace-timers ok processed=0 reminders=0 cancelled=0 errors=0` and `marketplace-sessions-purge ok purged=0`. No timer was due (all 9 `done`), so reminders and automatic cancellation are **not yet proven**. The Production timers Worker does not exist.
+- WhatsApp delivery read as **on** in Acceptance and Production on 2026-11-28 about 16:45Z (permit, D1 switch, fresh attestation, database switches). No Acceptance send in the Worker journal; Production shows 8 accepted sends 2026-11-21 to 2026-11-25. Handset delivery not proven. Table in the [Production runbook](MARKETPLACE_ORDERS_PRODUCTION_PLAN_20261128.md), 6.2. This corrects every "still off: the timers Worker and WhatsApp sending" line below.
 
 ## Production Marketplace orders plan prepared (246 -> 267), not applied - 2026-11-28
 
 - Plan `prod-marketplace-orders` and its [runbook](MARKETPLACE_ORDERS_PRODUCTION_PLAN_20261128.md) are on branch `feat/production-plan-marketplace-266-20261128`. Nothing was applied, deployed or written on any hosted project.
 - **Production**, read live on 2026-11-28 (read-only): 246 migrations, latest `20261124120001`, 21 pending on `main` `52789fe7`; 0 Marketplace orders and products; 1 approved seller; Marketplace switch open; 31 of 1108 profiles with a verified mobile; the database records WhatsApp delivery switched on 2026-11-10 (app switches not read).
-- Includes `20261128150001` (PR #298). Acceptance must apply and pass `marketplace-retest` first.
+- Includes `20261128150001` (PR #298), applied to Acceptance with its frontend and retest (PR #299).
 - Blocking the apply: no restore-tested Production snapshot taken at 246 is pinned. Owner decisions: ordering is on from the first day (D1); the timers Worker is approved for Production and configured, not deployed (D4); complaint and return review is as on Acceptance: Super Admin holds it and can assign it to someone at any time (D6); the Marketplace switch stays open (D2). Release rule (owner, 2026-11-28): Production gets what Acceptance has today; later problems are fixed on Acceptance first. Open: D5 (phone check) and D9, in the runbook.
+
+## Acceptance at 267: marketplace-retest applied, frontend 827fea7b - 2026-11-28
+
+Supersedes, for Acceptance only, the migration count and frontend version in the entries below.
+
+- **Acceptance** (`nxossqhdfltcqdwvbewi`): 267 migrations, latest `20261128150001`. Plan `marketplace-retest` (PR #298) applied by the owner from `main` `52789fe7`; post smoke OK. Read-only check afterwards: history 267, the money helper answers.
+- **Acceptance frontend**: `aladdin-frontend-preview` version `827fea7b-0203-4ddd-b4e8-7c32eb65b8e3` (workflow run 46163825801, `main` `52789fe7`); smoke answered 200 (`/showroom` 307). Rollback target: `c905580f-cc66-4dab-91fe-7ed4f52bff49`.
+- No signed-in browser check has run against this build. Still off: the timers Worker and WhatsApp sending. **Production** is unchanged.
 
 ## Marketplace retest fixes in a branch (F07, F09, F27-F29) - 2026-11-28
 

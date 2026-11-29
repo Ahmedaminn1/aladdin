@@ -9,7 +9,7 @@
 - Owner decision 2026-11-28 (D6): complaint and return review as on Acceptance (Acceptance grants read, read-only). Corrected the same day on the owner's note: the Super Admin can assign the two permissions to someone at any time.
 - Owner decision 2026-11-28 (D2): the Marketplace switch stays open.
 - Owner decision 2026-11-28 (release rule): Production gets what Acceptance has today; later problems are fixed on Acceptance first. Resolves D3, D7, D8. Acceptance read at 267 (read-only).
-- Audit on the owner's request: the timers Worker existed in neither environment; deployed to Acceptance (`f99468fc`) with `SUPABASE_URL`, service key still to be set by the owner. WhatsApp delivery is on in both (read-only); handset delivery not proven.
+- Audit on the owner's request: the timers Worker existed in neither environment; deployed to Acceptance (`f99468fc`) with `SUPABASE_URL`; the owner set the service key on 2026-11-29 and the first tick was read live (`ok`, nothing due). WhatsApp delivery is on in both (read-only); handset delivery not proven.
 - Unfinished: owner decisions D5, D9; frontend flag PR; Acceptance retest (another session).
 
 ## 2026-11-25 - Marketplace plan PR 15: returns and exchanges (draft PR, not applied anywhere hosted)
@@ -8090,3 +8090,12 @@ Stacked on PR #233 (and #232 for the plan document); see [`PRODUCTION_CATCHUP_PL
 - Plan 266 -> 267 for `20261128150001` on PR 298: gate entry, apply/preflight wiring, read-only smoke, pinned forward-fix, scratch proof, [runbook](MARKETPLACE_RETEST_ACCEPTANCE_PLAN_20261128.md).
 - Scratch proof OK (7 functions); `node --test scripts/*.test.mjs scripts/hosted-db/*.test.mjs` 511 pass, 2 skipped. Read-only on Acceptance: pre-state matches.
 - Open: owner merge, owner apply, frontend deploy, retest.
+
+## 2026-11-28 - marketplace-retest applied to Acceptance and frontend deployed
+- Owner ran the preflight and the apply from `main` `52789fe7` (PR #298): history 267, post smoke OK. Frontend `827fea7b` deployed on the owner's approval (run 46163825801), smoke 200.
+- Open: signed-in retest of F07, F09, F27-F29 and F18-F21; F30 decision; timers Worker; PR #296 migrations `20261128130001-7` and PR #284 `20261126130001` sort before the applied `20261128150001` and need new numbers before merge.
+
+## 2026-11-28 - Signed-in retest on Acceptance after marketplace-retest (`MP-000015`, `RT-000003`)
+- Passed: F07, F09, F18, F19, F20, F27 (refund due wording), F28. Partial: F21 and F24 (timers created and closed; reminders need the timers Worker).
+- The owner signed in for each role; notification and timer facts were read from the database, read-only.
+- Open: F29 (needs a return that reaches the admin), new F31 (unlabeled tracking number in the shipping notification) and F32 (one-press showroom approval, owner decision), F30.
