@@ -8083,3 +8083,12 @@ Stacked on PR #233 (and #232 for the plan document); see [`PRODUCTION_CATCHUP_PL
 - Plan 266 -> 267 for `20261128150001` on PR 298: gate entry, apply/preflight wiring, read-only smoke, pinned forward-fix, scratch proof, [runbook](MARKETPLACE_RETEST_ACCEPTANCE_PLAN_20261128.md).
 - Scratch proof OK (7 functions); `node --test scripts/*.test.mjs scripts/hosted-db/*.test.mjs` 511 pass, 2 skipped. Read-only on Acceptance: pre-state matches.
 - Open: owner merge, owner apply, frontend deploy, retest.
+
+## 2026-11-28 - marketplace-retest applied to Acceptance and frontend deployed
+- Owner ran the preflight and the apply from `main` `52789fe7` (PR #298): history 267, post smoke OK. Frontend `827fea7b` deployed on the owner's approval (run 46163825801), smoke 200.
+- Open: signed-in retest of F07, F09, F27-F29 and F18-F21; F30 decision; timers Worker; PR #296 migrations `20261128130001-7` and PR #284 `20261126130001` sort before the applied `20261128150001` and need new numbers before merge.
+
+## 2026-11-28 - Signed-in retest on Acceptance after marketplace-retest (`MP-000015`, `RT-000003`)
+- Passed: F07, F09, F18, F19, F20, F27 (refund due wording), F28. Partial: F21 and F24 (timers created and closed; reminders need the timers Worker).
+- The owner signed in for each role; notification and timer facts were read from the database, read-only.
+- Open: F29 (needs a return that reaches the admin), new F31 (unlabeled tracking number in the shipping notification) and F32 (one-press showroom approval, owner decision), F30.
