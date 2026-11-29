@@ -1,9 +1,24 @@
+## 2026-11-28 - Production plan for the Marketplace order flow (246 -> 267): prepared, not applied
+
+- Scope: branch `feat/production-plan-marketplace-266-20261128`. Plan `prod-marketplace-orders` in `acceptance-gate.mjs` (pending list, catalog changes and forward-fixes derived from `marketplace-orders` and `marketplace-clarity`), `--plan` option on the two smokes, `production-apply.sh` / `production-preflight.sh`, tests, scratch proof, [runbook](MARKETPLACE_ORDERS_PRODUCTION_PLAN_20261128.md). No migration, no frontend change, no hosted write.
+- Extended the same day after PR #298 merged (`52789fe7` merged into the branch; one conflict in `RUNTIME_STATE.md`, both entries kept): plan now also covers `20261128150001`, with the retest forward-fix first and its post smoke (`--plan` added); the scratch proof now records the migration history.
+- Validation (267): script tests 532 (530 pass, 2 skipped, 0 fail); scratch proof OK (30 checks: 728 objects, forward-fixes from every partial state, 4 refusals); local rehearsal of the apply steps OK (permissions 954 before, 1093 after); `bash -n` on `production-apply.sh`; doc links checked.
+- Not verified: the two scripts against Production; a restore-tested snapshot at 246 (none exists); the old frontend on 267.
+- Owner decision 2026-11-28 (D1): ordering is on from the first day; runbook order and conditions updated.
+- Owner decision 2026-11-28 (D4): timers Worker approved for Production; added `env.production` to its wrangler config with a test (default stays Acceptance). Not deployed, no secret set.
+- Owner decision 2026-11-28 (D6): complaint and return review as on Acceptance (Acceptance grants read, read-only). Corrected the same day on the owner's note: the Super Admin can assign the two permissions to someone at any time.
+- Owner decision 2026-11-28 (D2): the Marketplace switch stays open.
+- Owner decision 2026-11-28 (release rule): Production gets what Acceptance has today; later problems are fixed on Acceptance first. Resolves D3, D7, D8. Acceptance read at 267 (read-only).
+- Audit on the owner's request: the timers Worker existed in neither environment; deployed to Acceptance (`f99468fc`) with `SUPABASE_URL`; the owner set the service key on 2026-11-29 and the first tick was read live (`ok`, nothing due). WhatsApp delivery is on in both (read-only); handset delivery not proven.
+- Unfinished: owner decisions D5, D9; frontend flag PR; Acceptance retest (another session).
+
 ## 2026-11-26 - Backup console controls, phase 1 of 4: Production switch, schedule save without password, paged history (not applied or deployed)
 
 - Scope: branch `feat/backup-console-controls`. Migration `20261126130001` (expand only): `admin_backup_runs` (20 per page, kind and status filters), `admin_backup_set_production`, `admin_backup_save_schedule`; the older functions are unchanged, so the deployed console keeps working until the new one ships. Frontend: a Production On/Off switch that asks only when turning off; schedule saving without password, phrase or reason, asking first only when it would stop or pause something; history read one page at a time, no longer reconciling GitHub on page load.
 - Owner decisions (2026-11-26): backup settings are controlled from the Admin console; the Production switch needs no password, phrase or reason; secrets, keys, storage, retention and file selection stay outside the console. Starting a run by hand still asks for the password and reason.
 - Validation: pgTAP 410 62/62 and 124 93/93; vitest `features/admin`, `server`, `lib/i18n` 2089 passed with one image-processing timeout that passed on rerun; tsc and eslint (0 errors). Browser on an isolated local stack bound as Production: switch on, off, cancel; schedule save, stop question and confirm; history page 2, failed filter, out-of-range page; Arabic desktop and English mobile (one truncated title found and fixed). That pass used a temporary, uncommitted change to the local-environment guard in `loadBackupStatus`, which accepts only Acceptance when run locally.
 - Not done: not applied or deployed anywhere hosted. The GitHub variable `PRODUCTION_BACKUP_ENABLED` is still a second Production switch until phase 3. Notifications (phase 2), the on-time scheduler (phase 3) and activation (phase 4) are not started.
+
 
 ## 2026-11-25 - Marketplace plan PR 15: returns and exchanges (draft PR, not applied anywhere hosted)
 
