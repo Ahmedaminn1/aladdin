@@ -1,7 +1,26 @@
+## Production: 2026-10-25 legacy media loss traced (read-only) - 2026-11-29
+
+- Cause of the storage 400s on portfolio images: the files do not exist. 168 portfolio rows (148 published, 58 owners), 148 current avatars (155 rows) and 4 certificate rows (3 owners) point at no file; every one predates 2026-10-26.
+- Evidence: local pre-release dumps show `storage.objects` = 321 at 2026-10-25 08:51Z (including these files) and 6 at 12:11Z, all 6 created 11:50-11:52Z. The portfolio and avatar deletion matches the owner decision of 2026-10-19 (ADR-0018 Revision 2: delete, do not migrate). The database half of that purge never ran (`media_historical_purge_journal` is empty, rows still `ready`). The 4 certificates, which that decision kept, disappeared in the same window; who or what removed the objects is not established. No copy of the bytes was found.
+- **Cleaned 2026-11-29** (owner decision): the owner ran `app.workers.historical_media_purge --cutoff 2026-10-25T11:50:00Z --execute`; 323 removed and finalized (168 portfolio, 155 avatar), none unconfirmed. Read back at 10:01Z: journal 323 purged; 1,075 ready portfolio items and 168 current avatars, none without an R2 object.
+- **Certificates cleared 2026-11-29** (owner decision): the owner deleted the 4 file-less rows with a guarded SQL statement in the Production SQL editor (no audit-log entry). Read back at 10:05Z: `professional_certificates` has 0 rows.
+- Open: tell the 3 owners to upload again. No certificate had been uploaded to R2 on Production before this; watch the first one.
+
+## Production database at 267 and timers Worker running; frontend not released - 2026-11-29
+
+Supersedes, for Production, the "not applied" and "not deployed" lines in the entries below.
+
+- **Applied** by the owner from `main` `f63d593c`: plan `prod-marketplace-orders`, 246 -> 267, backup label `aladdin-production-20261129T075658Z`. Script ended `PASS` (permissions `20261128150001`, catalog diff limited to the plan, orders, clarity and retest post smokes OK; output pasted by the owner).
+- Read back live: 267 migrations, latest `20261128150001` (09:10Z); anonymous API smoke OK with the Marketplace `open=true`; `/`, sign-in, sign-up and `/market` answered 200, `/showroom` and `/home` redirected to sign-in; no 5xx and no Postgres error in the Supabase logs from 09:00Z to that read. No signed-in check ran.
+- **Timers Worker** `aladdin-marketplace-timers-production` deployed by the owner with both secrets (version `b2520c26-b994-4ad8-9c03-8e5ac81e2588`). Tick read live at 09:20Z: `ok processed=0 ... errors=0`; Production logged the call with HTTP 200. Reminders and cancellation are not yet proven.
+- **Frontend** still `1babd2c0-ded2-4e44-a73e-982e62179485` (read 08:57Z). The Marketplace flags are in a pull request, not released.
+- Open: seller setup (on the uploaded version: the settings pages exist only with the flags; two approved sellers read 2026-11-29 have no payment or delivery settings and no branch address); a post-apply backup and restore test; phone verification inside checkout on the 0% version; D5, D9. PR #300 stays unmerged until the frontend upload.
+
 ## Acceptance plan marketplace-notes (267 -> 268) prepared, not applied - 2026-11-29
 
 - PR #300: migration `20261129090001` (F31, F35, F37), the cart change for F36, and the [plan](MARKETPLACE_NOTES_ACCEPTANCE_PLAN_20261129.md). Nothing was applied or deployed. Acceptance read-only on 2026-11-29: 267 / `20261128150001`.
 - Owner decision 2026-11-29: PR #301 (snapshot pin) was merged first; PR #300 is merged only **after the Production database apply** of `prod-marketplace-orders` (246 -> 267), because that gate refuses a `main` holding this migration. A later release extends the Production plan for it.
+- Update 2026-11-29: Production read live at 267 / `20261128150001`; the `Cloudflare production` dispatch on `de4fd758` succeeded (run created 10:26Z; traffic share not read here).
 
 ## Production snapshot at 246 restore-tested and pinned; apply not run - 2026-11-29
 
