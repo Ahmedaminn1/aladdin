@@ -1,3 +1,8 @@
+## 2026-11-29 - Acceptance plan `backup-console` (268 -> 269): prepared, not applied
+- On the owner's approval, branch `ops/acceptance-plan-backup-console-20261129`: gate entry, apply and preflight wiring, read-only smoke, pinned forward-fix, scratch proof and [runbook](BACKUP_CONSOLE_ACCEPTANCE_PLAN_20261129.md) with the frontend deploy and the owner's test steps. No migration, application or workflow code changed.
+- Validation: the new smoke test was run first and failed (module missing); scratch proof OK on a local database at 268 (3 new functions, forward-fix and its 2 refusals), container removed afterwards; script tests: see the pull request. Acceptance read-only: 268 / `20261129090001`, prerequisites present, `pre` smoke facts as expected. Nothing was applied or deployed; the apply scripts were not run against a hosted database.
+- Order: apply before PR #296 is merged, or prepare one combined plan. Production needs its own plan (267 -> `20261129090001` and `20261129130001`).
+
 ## 2026-11-29 - Acceptance plan `marketplace-notes` (267 -> 268): prepared, not applied
 - On the owner's approval, in PR #300: gate entry, apply and preflight wiring, read-only smoke, pinned forward-fix, scratch proof and [runbook](MARKETPLACE_NOTES_ACCEPTANCE_PLAN_20261129.md).
 - Validation: scratch proof OK (6 objects, forward-fix and its 4 refusals); script tests 548 passed, 2 skipped; Acceptance read-only: the 4 functions and the constraint match the replayed pre-state, `pre` smoke facts as expected. The apply scripts were not run against a hosted database.
