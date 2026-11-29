@@ -1,7 +1,13 @@
 ## Acceptance plan marketplace-notes (267 -> 268) prepared, not applied - 2026-11-29
 
 - PR #300: migration `20261129090001` (F31, F35, F37), the cart change for F36, and the [plan](MARKETPLACE_NOTES_ACCEPTANCE_PLAN_20261129.md). Nothing was applied or deployed. Acceptance read-only on 2026-11-29: 267 / `20261128150001`.
-- The Production plan `prod-marketplace-orders` ends at 267 and must be extended once this migration is on `main`.
+- Owner decision 2026-11-29: PR #301 (snapshot pin) was merged first; PR #300 is merged only **after the Production database apply** of `prod-marketplace-orders` (246 -> 267), because that gate refuses a `main` holding this migration. A later release extends the Production plan for it.
+
+## Production snapshot at 246 restore-tested and pinned; apply not run - 2026-11-29
+
+- Snapshot `aladdin-production-20261129T075658Z`: owner's backup run 46240248949 and restore test 46241334449, `RESULT: PASS` (213 tables / 33617 rows exact, 1361 media files). Production read live at 08:31Z: 246 migrations, latest `20261124120001`.
+- Pinned in `scripts/hosted-db/acceptance-gate.mjs` (this change). PR #297 (the plan) is merged. Nothing was applied or deployed on Production.
+- Next: preflight, then the owner's GO ([runbook](MARKETPLACE_ORDERS_PRODUCTION_PLAN_20261128.md)).
 
 ## Timers Worker running on Acceptance; WhatsApp delivery audited - 2026-11-29
 
