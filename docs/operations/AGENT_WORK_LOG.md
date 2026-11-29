@@ -8118,4 +8118,5 @@ Stacked on PR #233 (and #232 for the plan document); see [`PRODUCTION_CATCHUP_PL
 
 - Task: find why craftsman portfolio images return 400. Read-only SQL, logs and local dump row counts; no hosted change.
 - Found: files removed from Supabase Storage on 2026-10-25 between 08:51Z and 12:11Z; metadata rows never cleaned (details in RUNTIME_STATE).
-- Unfinished: owner decision on retiring or purging the stale rows; the 4 certificates need re-upload by their owners.
+- Owner then ran the historical purge on Production (323 rows, `unconfirmed` empty); verified read-only afterwards.
+- Unfinished: the 4 certificates need re-upload by their owners.
