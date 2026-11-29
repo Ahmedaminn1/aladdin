@@ -30,6 +30,12 @@
 - Validation: pgTAP 410 62/62 and 124 93/93; vitest `features/admin`, `server`, `lib/i18n` 2089 passed with one image-processing timeout that passed on rerun; tsc and eslint (0 errors). Browser on an isolated local stack bound as Production: switch on, off, cancel; schedule save, stop question and confirm; history page 2, failed filter, out-of-range page; Arabic desktop and English mobile (one truncated title found and fixed). That pass used a temporary, uncommitted change to the local-environment guard in `loadBackupStatus`, which accepts only Acceptance when run locally.
 - Not done: not applied or deployed anywhere hosted. The GitHub variable `PRODUCTION_BACKUP_ENABLED` is still a second Production switch until phase 3. Notifications (phase 2), the on-time scheduler (phase 3) and activation (phase 4) are not started.
 
+## 2026-11-26 - pgTAP 100 compares its grant list in a guaranteed order (test only)
+
+- Scope: branch `fix/rls-test-aggregate-order-20261126`. `100_client_role_privileges_test.sql` assertion 3 used `string_agg(..., ',' order by 1)`; inside an aggregate `1` is a constant, so the order followed the catalog scan. It failed once in CI on a branch that changes no SQL, with the two expected grants reversed. It now sorts by schema, table and privilege.
+- Validation: the old clause keeps input order for either input on local Postgres; the fixed file 6/6 inside a rolled-back transaction.
+- Not changed: `tests/a2/phone_identity_a2_local.test.mjs` has the same clause in a local-only script where the list is only printed.
+
 
 ## 2026-11-25 - Marketplace plan PR 15: returns and exchanges (draft PR, not applied anywhere hosted)
 
