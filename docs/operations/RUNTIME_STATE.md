@@ -1,3 +1,8 @@
+## Acceptance plan marketplace-notes (267 -> 268) prepared, not applied - 2026-11-29
+
+- PR #300: migration `20261129090001` (F31, F35, F37), the cart change for F36, and the [plan](MARKETPLACE_NOTES_ACCEPTANCE_PLAN_20261129.md). Nothing was applied or deployed. Acceptance read-only on 2026-11-29: 267 / `20261128150001`.
+- The Production plan `prod-marketplace-orders` ends at 267 and must be extended once this migration is on `main`.
+
 ## Timers Worker running on Acceptance; WhatsApp delivery audited - 2026-11-29
 
 - `aladdin-marketplace-timers-acceptance`, cron every 5 minutes, deployed on the owner's instruction (2026-11-28, version `f99468fc-8cdf-420d-8590-d92e1b153ae8`). The owner set `SUPABASE_SERVICE_ROLE_KEY` on 2026-11-29; both secret names read back. **First tick seen live** (07:00:44Z, version `94ff1e13-b0f4-4816-8a9b-9c66564ad593`): `marketplace-timers ok processed=0 reminders=0 cancelled=0 errors=0` and `marketplace-sessions-purge ok purged=0`. No timer was due (all 9 `done`), so reminders and automatic cancellation are **not yet proven**. The Production timers Worker does not exist.
