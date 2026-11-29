@@ -1,3 +1,14 @@
+## 2026-11-29 - Second signed-in marketplace round on Acceptance (`MP-000018`-`MP-000022`, `RT-000007`)
+- On the owner's approval: T24 both cancels, T20 and T25 (InstaPay with a labelled test receipt, cancel, refund recorded and confirmed), T06 (exchange; stock 5, 6, 5), T40 order placed and left untouched.
+- New notes F38, F39, F40; F32 seen again. Nothing was changed in code.
+- The showroom test account's stock of `TEST-DRF-001` was raised from 1 to 6 before the round. Database facts read with read-only queries. The owner supplied the test logins in chat; no credential is recorded. Notification text read in English only. T22 was not tried.
+
+## 2026-11-29 - Acceptance `marketplace-notes` applied, deployed and retested
+- Owner applied the plan (267 -> 268); frontend `638255eb` deployed from `af5c03cc` on the owner's approval.
+- Signed-in retest with test data only (`MP-000017`, cash on delivery; `RT-000006`, cancelled): F31 the shipping notification reads `Tracking number: TRK-17-TEST`; F35 the showroom received `The buyer cancelled a return` once (one row in the database); F36 pickup is disabled with its reason in the cart and disabled at checkout; F37 no complaint action on `RT-000005` for the buyer or the showroom, none on `RT-000002` for the buyer, and the admin returns queue was empty.
+- Seen, unchanged: F33 (a single press cancels the return).
+- The owner supplied the buyer and showroom test logins in chat; no credential is recorded. Notification text was read in English only. No code or hosted configuration change by the agent beyond the approved deploy.
+
 ## 2026-11-29 - Acceptance plan `backup-console` (268 -> 269): prepared, not applied
 - On the owner's approval, branch `ops/acceptance-plan-backup-console-20261129`: gate entry, apply and preflight wiring, read-only smoke, pinned forward-fix, scratch proof and [runbook](BACKUP_CONSOLE_ACCEPTANCE_PLAN_20261129.md) with the frontend deploy and the owner's test steps. No migration, application or workflow code changed.
 - Validation: the new smoke test was run first and failed (module missing); scratch proof OK on a local database at 268 (3 new functions, forward-fix and its 2 refusals), container removed afterwards; script tests: see the pull request. Acceptance read-only: 268 / `20261129090001`, prerequisites present, `pre` smoke facts as expected. Nothing was applied or deployed; the apply scripts were not run against a hosted database.

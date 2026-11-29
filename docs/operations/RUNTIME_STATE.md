@@ -1,3 +1,18 @@
+## Acceptance second marketplace round: T06, T20, T24, T25 run, T40 running - 2026-11-29
+
+- Signed-in with test data only (`MP-000018` to `MP-000022`, `RT-000007`), frontend `638255eb`. Read back after the round: 269 / `20261129130001`; when that apply happened relative to the round is not recorded here.
+- T20, T24, T25 passed; T06 passed with notes F39 and F40. F38 (dark mode on buyer pages) is new. Details in the [test log](MARKETPLACE_ACCEPTANCE_TEST_LOG.md).
+- **Do not touch `MP-000018`** (T40): timer `order_seller_start` active, first reminder 2026-11-29T20:55Z, expiry 2026-12-02T14:55Z. It holds 1 reserved unit of `TEST-DRF-001`.
+
+## Acceptance marketplace-notes applied (268), frontend deployed, retest passed - 2026-11-29
+
+Supersedes, for Acceptance, the "prepared, not applied" entry below.
+
+- **Applied** by the owner: plan `marketplace-notes`, 267 -> 268; the script ended `PASS` (permissions `20261129090001`, catalog diff 6 objects, post smoke OK; output pasted by the owner). Read back live: 268 / `20261129090001`, 40 notification templates.
+- **Frontend** Acceptance version `638255eb-e3bd-48fc-b3a3-ee71cbabe4ea` from `main` `af5c03cc` (dispatch run 46262216691, on the owner's approval); the workflow smoke answered 200 on `/api/health`, `/`, `/auth/sign-in`, `/legal/terms`.
+- **Retest passed** (`MP-000017`, `RT-000006`): F31, F35, F36, F37. Details in the [test log](MARKETPLACE_ACCEPTANCE_TEST_LOG.md).
+- Production was not touched by this work. Open: the Production database does not hold `20261129090001`; a later release needs a new plan.
+
 ## Acceptance read at 268; plan backup-console (268 -> 269) prepared, not applied - 2026-11-29
 
 - Read-only on Acceptance, 2026-11-29: 268 applied, latest `20261129090001`. This supersedes the "marketplace-notes prepared, not applied" status below for the database; who applied it, and the frontend retest, are not recorded here.
