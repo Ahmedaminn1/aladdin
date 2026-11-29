@@ -54,8 +54,8 @@ aladdin#277, #279 and #278 are merged. Branch `feat/backup-console-controls` fro
 ### Task 1: Database functions
 
 **Files:**
-- Create: `supabase/migrations/20261126130001_backup_console_controls.sql` (check the version is unused on `main` and open PRs; otherwise take the next free one)
-- Create: `supabase/permissions/20261126130001.json`
+- Create: `supabase/migrations/20261129130001_backup_console_controls.sql` (check the version is unused on `main` and open PRs; otherwise take the next free one)
+- Create: `supabase/permissions/20261129130001.json`
 - Create: `supabase/tests/<next free number>_backup_console_controls_test.sql` (fixtures and `pg_temp` helpers copied from `124_admin_backup_control_test.sql`)
 
 **Interfaces (produces):**
