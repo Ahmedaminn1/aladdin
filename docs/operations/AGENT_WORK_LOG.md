@@ -8121,3 +8121,8 @@ Stacked on PR #233 (and #232 for the plan document); see [`PRODUCTION_CATCHUP_PL
 - Owner then ran the historical purge on Production (323 rows, `unconfirmed` empty); verified read-only afterwards.
 - Owner also deleted the 4 file-less certificate rows (guarded SQL, owner-run); verified 0 rows.
 - Unfinished: the 3 certificate owners re-upload (first R2 certificate upload on Production still unproven).
+
+## 2026-11-29 - Product page names what delivery setup is missing
+
+- Production: a seller with priced areas and pickup saw "Set a priced delivery area, or enable pickup"; the database reported `preparation_days_missing` and `delivery_area_duration_missing`.
+- The product page now lists the codes from `marketplace_seller_commerce_readiness`, with a general fallback line. Frontend only; not deployed.
