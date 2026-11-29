@@ -84,7 +84,8 @@ describe("checkout delivery fee", () => {
 
   it("asks for no transfer while the amount is unknown", async () => {
     await show(prepared({ status: "not_available", free: false, fee: 0 }, ["address_missing", "receipt_required"], true));
-    expect(screen.getByText("The transfer details appear once the delivery fee is known.")).toBeInTheDocument();
+    // The page starts on cash and switches to the offered InstaPay method one render after the summary appears.
+    expect(await screen.findByText("The transfer details appear once the delivery fee is known.")).toBeInTheDocument();
     expect(screen.queryByText(/shop@instapay/)).toBeNull();
     expect(screen.queryByRole("button", { name: "Upload receipt" })).toBeNull();
     expect(summary("Paid now")).toHaveTextContent("—");
