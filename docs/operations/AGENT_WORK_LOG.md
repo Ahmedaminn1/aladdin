@@ -1,3 +1,8 @@
+## 2026-11-29 - Marketplace notes F38, F39, F40 fixed
+- F38: public Marketplace pages are a fixed light surface (`data-light-surface`); dark theme tokens return to light values on them, held by a drift test. F39: the return page and the lists say refund or exchange. F40: migration `20261129170001` notifies the buyer when the replacement is handed over.
+- Evidence (local only): database test 390 failed 5 assertions before the migration and passed after it; after a full replay all 203 test files (10291 assertions) passed; function permissions match contract `20261129130001`; migration policy clean; script tests 567 pass, 2 skipped; frontend tests for the touched areas, typecheck and lint passed; on a local dev server `/market` stayed light with the dark class forced and turned dark without the marker.
+- Not verified: signed-in buyer pages were not viewed in dark mode; the exchange label was checked by component test only; nothing was applied or deployed.
+
 ## 2026-11-29 - Second signed-in marketplace round on Acceptance (`MP-000018`-`MP-000022`, `RT-000007`)
 - On the owner's approval: T24 both cancels, T20 and T25 (InstaPay with a labelled test receipt, cancel, refund recorded and confirmed), T06 (exchange; stock 5, 6, 5), T40 order placed and left untouched.
 - New notes F38, F39, F40; F32 seen again. Nothing was changed in code.

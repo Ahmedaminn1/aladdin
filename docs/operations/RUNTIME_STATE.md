@@ -1,3 +1,9 @@
+## Marketplace notes F38, F39, F40 fixed in code (not applied, not deployed) - 2026-11-29
+
+- Owner decision: fix the three in one PR. Branch `fix/market-dark-exchange-notify-20261129`.
+- New migration `20261129170001` (buyer notification `marketplace.return.exchanged`). It is **not** on Acceptance or Production. Once merged, each needs its own plan: no gate plan covers it yet, and a Production plan that ends before it must be extended.
+- F38 and F39 reach Acceptance only with a frontend deploy. Retest all three after apply and deploy. Details in the [test log](MARKETPLACE_ACCEPTANCE_TEST_LOG.md).
+
 ## Acceptance second marketplace round: T06, T20, T24, T25 run, T40 running - 2026-11-29
 
 - Signed-in with test data only (`MP-000018` to `MP-000022`, `RT-000007`), frontend `638255eb`. Read back after the round: 269 / `20261129130001`; when that apply happened relative to the round is not recorded here.
