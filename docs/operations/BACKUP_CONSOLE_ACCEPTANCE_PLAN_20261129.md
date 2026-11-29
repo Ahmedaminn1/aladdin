@@ -47,7 +47,7 @@ If the push itself fails: the plan has one migration file, which runs in one tra
 - The audit vocabulary already allows `backup.production_activated`, `backup.production_deactivated` and `backup.settings_changed`.
 - The `pre` smoke query returned the expected facts (21 runs, 1 of them a skipped check).
 - Saved schedule at that read: weekly, Sunday, 01:30 Cairo, not paused, settings version 2.
-- Acceptance frontend: the last successful `Cloudflare frontend preview` run was on `af5c03cc` (12:25Z). `main` has since gained the frontend of #303, #304 and #284; none of the three adds a migration other than this one.
+- Acceptance frontend: the last successful `Cloudflare frontend preview` run was on `af5c03cc` (12:25Z). `main` has since gained the frontend of #303, #304, #284 and #307 (#307 merged after the plan was written); the only migration among them is this one.
 
 ## Before the apply
 
@@ -82,7 +82,7 @@ PowerShell, from the real clone `D:\projects\aladdin-acc-apply` (not a git workt
 
 4. Confirm `BACKUP CONSOLE SMOKE (post): OK` and `PASS`.
 5. Check that the page deployed today still opens: `/admin/backups` loads and shows the history.
-6. Deploy the frontend (owner GO): workflow `Cloudflare frontend preview`, `workflow_dispatch` on `main` at the applied commit. **Record the version id that was live before and the new one.** `/api/health`, `/`, `/auth/sign-in`, `/legal/terms` answer 200. This deploy also carries the frontend of #303 and #304.
+6. Deploy the frontend (owner GO): workflow `Cloudflare frontend preview`, `workflow_dispatch` on `main` at the applied commit. **Record the version id that was live before and the new one.** `/api/health`, `/`, `/auth/sign-in`, `/legal/terms` answer 200. This deploy also carries the frontend of #303, #304 and #307 (checkout delivery fee, return to checkout, anonymous settings error).
 7. Owner test (below), then record the result in `RUNTIME_STATE.md` and `AGENT_WORK_LOG.md`.
 
 ## Owner test on `/admin/backups` (as Super Admin)
