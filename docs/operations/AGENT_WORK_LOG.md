@@ -8144,3 +8144,9 @@ Stacked on PR #233 (and #232 for the plan document); see [`PRODUCTION_CATCHUP_PL
 - Review of `/showroom/verification` found: a failed confirmation left an invisible pending draft that counted against the ten-document limit; a delete that lost the connection left the buttons disabled; a transport error could print English text.
 - Fixed in the action and the owner panel. No migration, limit or copy change.
 - Not fixed here: large files failing to confirm (cause not established, see the `media.verify_failed` logging change) and the product questions raised with the owner (progress bar, delete confirmation, HEIC, size limit).
+
+## 2026-11-29 - Fix flaky saved-address test in the live cart
+
+- CI `frontend` failed once on a docs-only PR (#306): `live-cart.test.tsx` fired a change on `mp-saved` before it existed.
+- Cause: the test waited for the quote to be requested, but the delivery block renders only after the quote resolves. The component is correct; the test now waits for the rendered line.
+- Evidence: with the quote delayed 100 ms the old test fails with the CI error and the fixed one passes; 49 consecutive runs of the file passed locally.
