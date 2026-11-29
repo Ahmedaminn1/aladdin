@@ -3106,7 +3106,7 @@ export const en = {
       time: "Time (Africa/Cairo)",
       weekday: "Day of week",
       day0: "Sunday", day1: "Monday", day2: "Tuesday", day3: "Wednesday", day4: "Thursday", day5: "Friday", day6: "Saturday",
-      pause: "Pause / resume", resume: "Resume automatic backups", pauseHours: "Pause for {hours} hours",
+      pause: "Pause / resume", resume: "Resume automatic backups", pauseOneHour: "Pause for {hours} hour", pauseFewHours: "Pause for {hours} hours", pauseHours: "Pause for {hours} hours",
       pausedUntil: "Pause ends: {time}",
       acceptanceHint: "Daily or weekly in Cairo local time. A pause affects automatic backups only.",
       off: "Off",

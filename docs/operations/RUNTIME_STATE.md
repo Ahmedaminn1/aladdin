@@ -1,3 +1,13 @@
+## Acceptance at 269: Backups console phase 1 applied, deployed and tested - 2026-11-29
+
+Supersedes, for the database and the frontend, the "prepared, not applied" entry below.
+
+- **Applied** by the owner: plan `backup-console`, 268 -> 269 (`20261129130001`), from `main` `d7e16d27`. Preflight and apply ended `PASS`, post smoke `OK` (output pasted by the owner). Read back at 15:04Z: 269; the three new functions have the planned grants.
+- **Frontend** deployed from `d7e16d27` ([run](https://github.com/hmohamed080/aladdin/actions/runs/46278563096), success): version `e575e416-4ed6-407b-a04a-500095e6ec2e`, rollback `638255eb-e3bd-48fc-b3a3-ee71cbabe4ea`. It also carries the frontend of #303, #304 and #307. Whether the old page was opened between apply and deploy (checklist step 5) is not recorded.
+- **Tested** the same day by an agent at the owner's request ([results](BACKUP_CONSOLE_ACCEPTANCE_PLAN_20261129.md#test-results-2026-11-29)). One finding: no "saved" message after a successful save; fixed in the repository, **not deployed**.
+- **Settings** read at 15:50Z: weekly, Sunday, 01:30 Cairo, not paused (as before the test), version 5. 21 runs, none unfinished; the test started no run.
+- Production is not part of this and needs its own plan and the owner's GO.
+
 ## Acceptance read at 268; plan backup-console (268 -> 269) prepared, not applied - 2026-11-29
 
 - Read-only on Acceptance, 2026-11-29: 268 applied, latest `20261129090001`. This supersedes the "marketplace-notes prepared, not applied" status below for the database; who applied it, and the frontend retest, are not recorded here.
