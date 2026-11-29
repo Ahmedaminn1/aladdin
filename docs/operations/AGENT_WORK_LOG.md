@@ -8132,3 +8132,9 @@ Stacked on PR #233 (and #232 for the plan document); see [`PRODUCTION_CATCHUP_PL
 - Owner then ran the historical purge on Production (323 rows, `unconfirmed` empty); verified read-only afterwards.
 - Owner also deleted the 4 file-less certificate rows (guarded SQL, owner-run); verified 0 rows.
 - Unfinished: the 3 certificate owners re-upload (first R2 certificate upload on Production still unproven).
+
+## 2026-11-29 - Business verification page: failed uploads, stuck delete, raw error text
+
+- Review of `/showroom/verification` found: a failed confirmation left an invisible pending draft that counted against the ten-document limit; a delete that lost the connection left the buttons disabled; a transport error could print English text.
+- Fixed in the action and the owner panel. No migration, limit or copy change.
+- Not fixed here: large files failing to confirm (cause not established, see the `media.verify_failed` logging change) and the product questions raised with the owner (progress bar, delete confirmation, HEIC, size limit).
