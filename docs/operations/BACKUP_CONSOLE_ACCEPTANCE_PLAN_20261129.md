@@ -1,6 +1,6 @@
 # Backups console, phase 1: gated Acceptance apply plan - 2026-11-29
 
-Status: **APPLIED, DEPLOYED AND TESTED 2026-11-29** ([results](#test-results-2026-11-29); one finding, its fix not deployed). Acceptance (`nxossqhdfltcqdwvbewi`) is at 269. The sections up to the test table describe the plan as prepared. Production (`kkpkgjrweysgvhvkhzun`) is not part of this plan.
+Status: **APPLIED, DEPLOYED AND TESTED 2026-11-29** ([results](#test-results-2026-11-29); one finding, fixed, deployed and retested the same day). Acceptance (`nxossqhdfltcqdwvbewi`) is at 269. The sections up to the test table describe the plan as prepared. Production (`kkpkgjrweysgvhvkhzun`) is not part of this plan.
 
 Plan name: **`backup-console`** (pinned in `scripts/hosted-db/acceptance-gate.mjs`). Acceptance **268 -> 269** migrations, plain push, no `--include-all`.
 
@@ -117,7 +117,7 @@ Run by an agent at the owner's request, in Chrome, with the Acceptance test Supe
 
 After the test, read-only: weekly, Sunday, 01:30, not paused, version 5; 21 runs, none unfinished; 3 `backup.settings_changed` audit records, one per accepted save.
 
-**Finding:** the missing message. Cause and fix: [work log](AGENT_WORK_LOG.md). The fix also corrects «ساعة» for 1 and 6 hours and "1 hours". **To repeat after the next Acceptance deploy: B2.**
+**Finding:** the missing message. Cause and fix: [work log](AGENT_WORK_LOG.md). The fix also corrects «ساعة» for 1 and 6 hours and "1 hours". **Repeated the same day after deploying PR #311** (version `7de9e459-f815-4144-9ffe-9ececfa548b6`): **B2 pass.** 01:45 then 01:30 saved without a reload and «تم حفظ الجدول.» stayed visible both times (versions 6 and 7). The Arabic pause labels for 1, 6 and 24 hours are correct; English was not rechecked live.
 
 ## What is deferred
 

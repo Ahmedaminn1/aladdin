@@ -1,3 +1,19 @@
+## Production plan `prod-notes-backup-console` (267 -> 269) prepared, not applied - 2026-11-30
+
+- [Plan and runbook](BACKUP_CONSOLE_PRODUCTION_PLAN_20261130.md): the Marketplace notes and the Backups console migrations in one push. Nothing on Production changed.
+- Read-only on Production, 2026-11-30: 267, latest `20261128150001`; both "pre" smoke queries pass. Backup settings at 08:22Z: 01:30 Cairo, Production switch on, version 3, no run unfinished. Today's scheduled backup was requested at 04:16Z (06:16 Cairo).
+- Pinned snapshot: `aladdin-production-20261129T105528Z` (267, restore test PASS).
+- **PR #296 and PR #310 add migrations and must not merge to `main` before the apply**, or the plan must be replaced.
+
+## Acceptance: "saved" message fix deployed and retested - 2026-11-29
+
+Supersedes, for the Acceptance frontend, the "not deployed" lines in the entry below.
+
+- PR #311 merged (`6340119d`); CI on `main` passed.
+- **Frontend** deployed by the agent on the owner's GO ([run](https://github.com/hmohamed080/aladdin/actions/runs/46284820364)): version `7de9e459-f815-4144-9ffe-9ececfa548b6`, rollback `e575e416-4ed6-407b-a04a-500095e6ec2e`. Smoke: `/`, `/api/health`, `/auth/sign-in`, `/legal/terms` 200; `/showroom` 307.
+- **B2 repeated in Chrome: pass.** 01:45 then 01:30 saved without a reload; «تم حفظ الجدول.» stayed visible both times (versions 6 and 7). Arabic pause labels for 1, 6 and 24 hours are correct; English was not rechecked live.
+- Read-only 16:41Z: weekly, Sunday, 01:30, not paused, version 7; 2 settings audit records for the retest; 269 migrations; 22 runs, none unfinished. The 22nd is a skipped check at 16:32:15Z, not requested by a person, from before the deploy and the retest.
+
 ## Acceptance at 269: Backups console phase 1 applied, deployed and tested - 2026-11-29
 
 Supersedes, for the database and the frontend, the "prepared, not applied" entry below.
