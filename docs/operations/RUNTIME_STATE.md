@@ -1,3 +1,10 @@
+## Acceptance frontend deployed from `1b5e807c` - 2026-11-30 15:11Z
+
+- Owner approval; CI on `main` passed first (`migration-policy` skipped on a push). Workflow [run 46446785618](https://github.com/hmohamed080/aladdin/actions/runs/46446785618) succeeded. Version `606f45a2-bdfb-4f36-bddd-eb78412378ba`; rollback `ebe3a777-3fb4-47d8-8f8f-612c8e2e7b50`.
+- Workflow smoke: `/api/health`, `/`, `/auth/sign-in`, `/legal/terms` 200, `/showroom` 307. Unauthenticated requests answer 302 to Cloudflare Access.
+- Seen in the owner's browser behind Access: `/api/health` ok; the sign-in form, the home page and the terms page rendered.
+- F30, F32-F34, F41 and F42 **not** retested yet (they need signed-in roles). The ready-message editing hold ends with this deploy.
+
 ## Acceptance at 271: plan marketplace-return-notes applied - 2026-11-30
 
 - Applied by the owner from `main` `1b5e807c`; owner pasted the `post` smoke `OK` and `PASS`. The content of that commit equals the PR head whose 7 checks passed; CI on `main` was still running when read.
