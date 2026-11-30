@@ -1,3 +1,9 @@
+## Plan marketplace-exchange-notice (Acceptance 269 -> 270) prepared, not applied - 2026-11-30
+
+- [Plan and runbook](MARKETPLACE_EXCHANGE_NOTICE_ACCEPTANCE_PLAN_20261130.md) for `20261129170001`. Nothing was applied or deployed.
+- Read-only on Acceptance: 269 / `20261129130001`; the function and constraint to be changed match the scratch pre-state.
+- **PR #296 must not merge before this apply.**
+
 ## PR #310 merged (`45afd019`) - 2026-11-30 12:16Z
 
 - Owner approval; all 7 checks passed on `70d7b809`. `20261129170001` is on `main` and applied nowhere. It needs its own Acceptance plan (269 -> 270). A Production frontend deploy from this `main` needs a Production database plan for it first.
