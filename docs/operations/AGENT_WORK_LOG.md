@@ -1,3 +1,6 @@
+## 2026-11-30 - marketplace-exchange-notice applied on Acceptance
+- Owner ran preflight and apply. Verified read-only afterwards (the post smoke facts judged OK).
+
 ## 2026-11-30 - Acceptance plan marketplace-exchange-notice prepared (269 -> 270)
 - Gate entry, apply and preflight wiring, read-only smoke, pinned forward-fix, scratch proof (OK; 2 objects) and runbook. Read-only comparison with Acceptance matched. Script tests: 605 pass, 2 skipped, 0 fail.
 - Not verified: the scripts were not run against a hosted database.

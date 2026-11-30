@@ -1,3 +1,9 @@
+## Acceptance at 270: plan marketplace-exchange-notice applied - 2026-11-30
+
+- Applied by the owner, from `main` `0dc3643a` (CI on `main` passed). Owner reported `PASS`; the preflight output was pasted, the apply output was not.
+- Read back at 12:56Z: 270 / `20261129170001`, 41 templates, the new template and event type present, the function notifies the buyer with the same grants, no such notification yet. `MP-000018` still `new`, timer active, expiry 2026-12-02T14:55Z.
+- Frontend **not** deployed from this commit yet; F38-F40 not retested.
+
 ## PR #313 merged (`0dc3643a`) - 2026-11-30 12:44Z
 
 - Owner approval; all 7 checks passed on `9835de1e`. Plan `marketplace-exchange-notice` is on `main`; **not applied** (Acceptance read 12:46Z: 269 / `20261129130001`). `main` merged into the nine maintained open PRs; their checks were not read.
