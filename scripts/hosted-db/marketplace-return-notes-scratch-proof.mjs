@@ -101,6 +101,16 @@ try {
       values ('return_admin_reject', 'x', 'x', 'xxx', 'xxx', gen_random_uuid());`],
     ["a seeded ready message was edited", `set session_replication_role = replica; update public.marketplace_seller_message_presets set updated_by = gen_random_uuid()
       where id = (select id from public.marketplace_seller_message_presets where action = 'return_admin_approve' limit 1);`],
+    // as the admin function records it: a seeded message moved to an older action, with its audit event
+    ["a seeded ready message was moved to another action", `do $move$
+      declare p public.marketplace_seller_message_presets; v_admin uuid := gen_random_uuid();
+      begin
+        set local session_replication_role = replica;
+        select * into p from public.marketplace_seller_message_presets where action = 'return_admin_reject' order by sort_order limit 1;
+        insert into public.marketplace_seller_preset_events (preset_id, action, old_content, new_content, actor_id, reason)
+        values (p.id, 'updated', to_jsonb(p), to_jsonb(p) || '{"action":"reject"}', v_admin, 'moved by mistake');
+        update public.marketplace_seller_message_presets set action = 'reject', updated_by = v_admin where id = p.id;
+      end $move$;`],
     ["a changed template was edited", "set session_replication_role = replica; update public.notification_templates set version = 2 where key = 'marketplace.return.approved';"],
   ];
   for (const [name, sql] of refusals) {

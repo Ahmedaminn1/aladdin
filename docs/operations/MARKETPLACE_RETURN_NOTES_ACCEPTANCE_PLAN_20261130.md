@@ -28,7 +28,7 @@ Measured on a scratch replay: **7 objects** - 6 functions replaced (same signatu
 
 **No fresh backup is required, although 11 template rows are rewritten:** only their variables and default texts change, and the forward-fix writes the previous values back. Read on Acceptance 2026-11-30: none of the 11 has an admin text or an edit.
 
-The recovery is `scripts/hosted-db/forward-fix/marketplace-return-notes-restore-previous.sql` (sha256 pinned in the gate). It restores the functions, the templates and the constraint and deletes the six ready messages. It **refuses, changing nothing**, if a later migration is applied, once a ready message of the new kinds was added or edited, or once one of the 11 templates was edited. After that, undoing needs a new reviewed migration. Notifications already sent keep their text.
+The recovery is `scripts/hosted-db/forward-fix/marketplace-return-notes-restore-previous.sql` (sha256 pinned in the gate). It restores the functions, the templates and the constraint and deletes the six ready messages. It **refuses, changing nothing**, if a later migration is applied, once a ready message of the new kinds was added or edited (including one moved to another action), or once one of the 11 templates was edited. After that, undoing needs a new reviewed migration. Notifications already sent keep their text.
 
 ## Before the apply
 
@@ -82,7 +82,7 @@ The remaining tests in the log, and Production.
 
 ## Evidence and what is NOT verified
 
-- `node scripts/hosted-db/marketplace-return-notes-scratch-proof.mjs` (throwaway databases in a local container at 270), 2026-11-30: OK - the catalog diff is exactly the plan's list; both smokes pass; the forward-fix returns the catalog, every row and every function grant to the pre-state, also on a second run; each of its four refusals changes nothing.
+- `node scripts/hosted-db/marketplace-return-notes-scratch-proof.mjs` (throwaway databases in a local container at 270), 2026-11-30: OK - the catalog diff is exactly the plan's list; both smokes pass; the forward-fix returns the catalog, every row and every function grant to the pre-state, also on a second run; each of its five refusals changes nothing. The fifth (a message moved to another action) was found in review: the earlier forward-fix ran in that case.
 - Read-only on Acceptance, 2026-11-30: 270 / `20261129170001`; the 6 functions, the constraint and the 11 templates have the same definition hashes as the scratch pre-state; 35 ready messages, none of the new actions.
 - Script tests: see the work log entry of this date.
 - **Not verified:** the apply and preflight scripts were syntax-checked and unit-tested, not run against a hosted database.

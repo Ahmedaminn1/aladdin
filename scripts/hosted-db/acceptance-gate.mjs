@@ -1118,7 +1118,7 @@ export const FORWARD_FIX = {
   // marketplace-return-notes: restores 6 functions, 11 templates' defaults and the preset constraint and deletes the 6 seeded ready messages. Refuses (RAISE,
   // nothing changed) after a later migration, once a ready message of the new kinds was added or edited, or once a changed template was edited. Proved by
   // marketplace-return-notes-scratch-proof.mjs.
-  "marketplace-return-notes": { file: "forward-fix/marketplace-return-notes-restore-previous.sql", sha256: "a9f183b583e23956a1f53e28e6e99fa8bf7a715933f4e47adab53e2c3aee5b87" },
+  "marketplace-return-notes": { file: "forward-fix/marketplace-return-notes-restore-previous.sql", sha256: "f5fda4570bb3d0462c07c0247dc56f3984e2be45edcb58de8ab92c78176205d0" },
   // marketplace: refuses (RAISE) while any seller/product/order/import/stock row or marketplace media object exists; never deletes user data.
   // It is the only recovery of the "marketplace" plan. It restores exactly the media functions and constraint the 14 Marketplace migrations
   // re-created, so it is valid at 218 too (the verification migrations never touch them).

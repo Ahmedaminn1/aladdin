@@ -20,6 +20,11 @@ begin
      and (p.updated_by is not null
           or exists (select 1 from public.marketplace_seller_preset_events e where e.preset_id = p.id));
   if n <> 0 then raise exception 'marketplace-return-notes forward-fix refused: % ready message(s) of the new kinds were added or edited', n; end if;
+  -- an edit can also move a message to an older action; its audit event still names the new one
+  select count(*) into n from public.marketplace_seller_preset_events e
+   where e.old_content ->> 'action' in ('return_admin_approve', 'return_admin_reject')
+      or e.new_content ->> 'action' in ('return_admin_approve', 'return_admin_reject');
+  if n <> 0 then raise exception 'marketplace-return-notes forward-fix refused: % recorded edit(s) of ready messages of the new kinds', n; end if;
   select count(*) into n from public.notification_templates t
    where t.key in ('marketplace.return.requested', 'marketplace.return.approved', 'marketplace.return.rejected', 'marketplace.return.received', 'marketplace.return.cancelled', 'marketplace.return.shipped', 'marketplace.return.complaint_filed', 'marketplace.return.seller_reminder', 'marketplace.return.admin_reminder', 'marketplace.return.admin_decided', 'marketplace.return.escalated') and (t.version > 1 or t.updated_by is not null);
   if n <> 0 then raise exception 'marketplace-return-notes forward-fix refused: % of the changed notification templates were edited', n; end if;

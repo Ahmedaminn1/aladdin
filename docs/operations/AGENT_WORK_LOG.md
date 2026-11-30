@@ -8255,3 +8255,4 @@ Stacked on PR #233 (and #232 for the plan document); see [`PRODUCTION_CATCHUP_PL
 - Gate entry, both Acceptance scripts, read-only smoke with tests, scratch proof and pinned forward-fix. Nothing applied.
 - Local evidence: scratch proof OK (7 objects, 4 refusals); hosted-db script tests 498 passed; other script tests 126 passed, 2 skipped.
 - Correction: the PR #314 description says five functions are patched; the migration patches six.
+- Review finding on PR #315 fixed: the forward-fix also refuses when an audit event names the new actions (a message moved to an older action). Scratch proof: the new case failed on the old file and passes now (standalone database container; Docker had no free network for the full local stack).
