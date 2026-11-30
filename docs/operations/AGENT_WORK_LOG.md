@@ -1,3 +1,6 @@
+## 2026-11-30 - F38, F39, F40 retest on Acceptance passed
+- Full exchange flow on `MP-000023` / `RT-000008` (details in the runtime state). New note F41 in the test log: exchange notices before the handover call it a return. No code changed.
+
 ## 2026-11-30 - Acceptance frontend deployed from `0dc3643a`; partial retest
 - Version `ebe3a777` (details and rollback in the runtime state). F38 and F39 seen in part as admin; F40 and the buyer and showroom views are still to be retested.
 

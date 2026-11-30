@@ -1,3 +1,12 @@
+## F38, F39 and F40 retested on Acceptance - 2026-11-30 13:06-13:14Z
+
+- Owner approval for the test round and for signing out the test admin. The admin is **signed out** in Chrome now; the test buyer and showroom were signed out afterwards.
+- New test data: order `MP-000023` (cash, delivered, collected) and exchange `RT-000008` (exchanged).
+- **F40 passed:** one `marketplace.return.exchanged` notice to the buyer, seen in English and Arabic; opening it led to `RT-000008`.
+- **F39 passed** for what was seen: "Request type" on the buyer's detail and list (English) and detail (Arabic), and on the showroom's list and detail before approval (English). Showroom and admin Arabic views not seen.
+- **F38 passed** for what was seen, with the dark theme on: market, product, cart, checkout, confirmation, order list and detail, the cancel panel with its note field, return form and return page stayed light.
+- Stock read 13:14Z: on hand 5 -> 4, reserved 1 (`MP-000018`), with the sale, the restock and the replacement movements. `MP-000018` still `new`; not opened.
+
 ## Acceptance frontend deployed from `0dc3643a` - 2026-11-30
 
 - Owner approval; workflow [run 46423654600](https://github.com/hmohamed080/aladdin/actions/runs/46423654600) succeeded. Version `ebe3a777-3fb4-47d8-8f8f-612c8e2e7b50`; rollback `7de9e459-f815-4144-9ffe-9ececfa548b6`. Unauthenticated requests answer 302 to Cloudflare Access.
