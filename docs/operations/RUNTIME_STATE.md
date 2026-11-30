@@ -1,3 +1,14 @@
+## PR #317 merged (`7e03a318`) - 2026-11-30 16:47Z
+
+- Owner approval; all 7 checks passed on `645dd5e6`, which contained the latest `main`. Plan `prod-return-notes` is on `main`; **not applied**, nothing deployed.
+- `main` merged into the maintained open PRs (316 with this record, 242, 209, 195, 158, 154, 151, 149, 142); #296 could not be updated (conflicts). Their checks were not read.
+
+## Production plan `prod-return-notes` (269 -> 271) prepared, not applied - 2026-11-30
+
+- [Plan and runbook](MARKETPLACE_RETURN_NOTES_PRODUCTION_PLAN_20261130.md) for `20261129170001` and `20261130090001`. Nothing was applied or deployed.
+- Read-only on Production: 269 / `20261129130001`; the 7 functions, 2 constraints and 14 return templates match the scratch pre-state; both "pre" smoke facts pass.
+- Pinned after 16:26Z: `aladdin-production-20261130T155446Z` (backup run 46455578128, restore run 46457408419 `RESULT: PASS`, 269 migrations, 234 tables / 34065 rows). Read-only on Production 16:29Z: ledger shows both succeeded, no run unfinished, still 269.
+
 ## Return decision fixes retested on Acceptance - 2026-11-30 15:15-15:30Z
 
 - F30, F32, F33, F34, F41 and F42 passed on frontend `606f45a2` / database 271; per-item evidence and limits are in the [test log](MARKETPLACE_ACCEPTANCE_TEST_LOG.md). New open finding F43 (template variable names).

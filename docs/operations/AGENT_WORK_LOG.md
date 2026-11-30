@@ -1,3 +1,11 @@
+## 2026-11-30 - PR #317 merged; open PRs brought up to date
+- Merge commit `7e03a318` on the owner's approval after all checks passed. Nothing applied or deployed. #296 still conflicts.
+
+## 2026-11-30 - Production plan `prod-return-notes` (269 -> 271): prepared, not applied
+- On the owner's request, branch `ops/production-plan-return-notes-20261130`: gate entry, Production apply and preflight wiring, a `--plan` option on the two smokes, a second pinned copy of the exchange forward-fix, plan tests, scratch proof (24 checks OK) and [runbook](MARKETPLACE_RETURN_NOTES_PRODUCTION_PLAN_20261130.md). No migration, application or workflow code changed.
+- Why the second copy: the Acceptance exchange forward-fix refuses after any later migration, and in a combined push the return notes migration is later. The copy differs in that one guard line.
+- Script tests: 642 pass, 2 skipped, 0 fail. Not verified: the scripts were not run against a hosted database. The 269 snapshot `aladdin-production-20261130T155446Z` was pinned the same day, after the owner's backup and restore test passed.
+
 ## 2026-11-30 - F43: notification template variable names
 
 - Added the five missing variable labels (`buyer_name`, `total`, `delivery_date`, `tracking_number`, `quantity`) in both languages and made the `hours_left` label name any deadline. Frontend strings only; no database change.
