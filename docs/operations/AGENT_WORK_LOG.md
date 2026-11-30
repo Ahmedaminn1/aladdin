@@ -1,3 +1,10 @@
+## 2026-11-30 - Acceptance retest of F30, F32-F34, F41, F42
+
+- Run in the owner's Chrome on the Acceptance preview: buyer and showroom test accounts (signed in by the agent with the owner's test logins), admin signed in by the owner. All six passed.
+- Read-only database checks (roll-back-safe `read only` transactions): Arabic and English notice texts, both recipients of the admin decision, the buyer and seller return documents under each user's identity (message present, internal note absent), the 41 ready messages against the admin screen.
+- Found: F43 (raw variable keys and a misleading `hours_left` label on the notification templates screen). The admin queue notice does not name an exchange.
+- Not done: buyer and showroom pages viewed after the admin decision, Arabic screens, saving a ready message, receipt and later exchange notices in this round.
+
 ## 2026-11-30 - F38, F39, F40 retest on Acceptance passed
 - Full exchange flow on `MP-000023` / `RT-000008` (details in the runtime state). New note F41 in the test log: exchange notices before the handover call it a return. No code changed.
 

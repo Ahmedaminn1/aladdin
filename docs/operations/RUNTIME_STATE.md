@@ -1,3 +1,9 @@
+## Return decision fixes retested on Acceptance - 2026-11-30 15:15-15:30Z
+
+- F30, F32, F33, F34, F41 and F42 passed on frontend `606f45a2` / database 271; per-item evidence and limits are in the [test log](MARKETPLACE_ACCEPTANCE_TEST_LOG.md). New open finding F43 (template variable names).
+- Test data created: exchange requests `RT-000009` (cancelled), `RT-000010` (rejected by the showroom, complaint, rejected by the admin), `RT-000011` (approved, waiting for the items).
+- `MP-000018` still `new`, last updated 2026-11-29 14:55Z (timer test T40).
+
 ## Acceptance frontend deployed from `1b5e807c` - 2026-11-30 15:11Z
 
 - Owner approval; CI on `main` passed first (`migration-policy` skipped on a push). Workflow [run 46446785618](https://github.com/hmohamed080/aladdin/actions/runs/46446785618) succeeded. Version `606f45a2-bdfb-4f36-bddd-eb78412378ba`; rollback `ebe3a777-3fb4-47d8-8f8f-612c8e2e7b50`.
