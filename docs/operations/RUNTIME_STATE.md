@@ -1,3 +1,10 @@
+## Acceptance frontend deployed from `0dc3643a` - 2026-11-30
+
+- Owner approval; workflow [run 46423654600](https://github.com/hmohamed080/aladdin/actions/runs/46423654600) succeeded. Version `ebe3a777-3fb4-47d8-8f8f-612c8e2e7b50`; rollback `7de9e459-f815-4144-9ffe-9ececfa548b6`. Unauthenticated requests answer 302 to Cloudflare Access.
+- Seen 13:02-13:05Z in a browser signed in as admin: `/api/health` ok; `/`, `/legal/terms`, `/market`, `/market/orders`, `/market/returns`, the admin returns queue and `RT-000007` loaded. `/auth/sign-in` redirected the signed-in user to `/admin`, so the form itself was **not** seen.
+- F38: with the dark theme on, `/market`, `/market/orders` and `/market/returns` kept the light surface (screenshot of the order list). The order detail page was **not** seen. F39: the admin view of `RT-000007` shows "Request type: Exchange for a replacement" (English); buyer, showroom and Arabic views **not** seen. F40: **not** retested (0 notices of the new kind; it needs a new exchange).
+- Database read 13:04Z: `MP-000018` still `new`.
+
 ## Acceptance at 270: plan marketplace-exchange-notice applied - 2026-11-30
 
 - Applied by the owner, from `main` `0dc3643a` (CI on `main` passed). Owner reported `PASS`; the preflight output was pasted, the apply output was not.

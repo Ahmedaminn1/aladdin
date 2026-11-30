@@ -1,3 +1,6 @@
+## 2026-11-30 - Acceptance frontend deployed from `0dc3643a`; partial retest
+- Version `ebe3a777` (details and rollback in the runtime state). F38 and F39 seen in part as admin; F40 and the buyer and showroom views are still to be retested.
+
 ## 2026-11-30 - marketplace-exchange-notice applied on Acceptance
 - Owner ran preflight and apply. Verified read-only afterwards (the post smoke facts judged OK).
 
