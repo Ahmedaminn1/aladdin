@@ -1,3 +1,9 @@
+## 2026-11-30 - F43: notification template variable names
+
+- Added the five missing variable labels (`buyer_name`, `total`, `delivery_date`, `tracking_number`, `quantity`) in both languages and made the `hours_left` label name any deadline. Frontend strings only; no database change.
+- The label test now reads every declared variable from the migrations; it failed on the old catalogs with exactly those five names and passes now. `src/lib/i18n` and `src/features/admin-ops`: 86 tests passed; typecheck passed; lint 0 errors.
+- Not done: the screen was not viewed after the change; not deployed. Left as is: the `message` label says "Admin message to the owner" although some templates fill it with other text.
+
 ## 2026-11-30 - Acceptance retest of F30, F32-F34, F41, F42
 
 - Run in the owner's Chrome on the Acceptance preview: buyer and showroom test accounts (signed in by the agent with the owner's test logins), admin signed in by the owner. All six passed.
