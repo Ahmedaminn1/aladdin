@@ -1,3 +1,11 @@
+## Audit read 2026-11-30 11:35-11:40Z: Production is at 269; PR #310 unblocked by that, still not merged
+
+- **Production** database, read-only: 269 migrations, latest `20261129130001` (both `20261129090001` and `20261129130001`), 40 notification templates, nothing of `20261129170001`. The entry below that says "prepared, not applied" is superseded for the database. Who applied it, the apply output and the post checks are **not recorded here**.
+- **Production** frontend: workflow `Cloudflare production` succeeded on `6b9a91e7` at 10:27Z, version `f9702fdd-991f-4353-8ab8-492615ef43c6`. The live site was not checked.
+- **Acceptance** database, read-only: 269 / `20261129130001`. Frontend last deployed by workflow from `6340119d`, version `7de9e459-f815-4144-9ffe-9ececfa548b6`. Unauthenticated requests to `/api/health`, `/`, `/auth/sign-in` and `/legal/terms` now answer 302 to a Cloudflare Access login.
+- **T40** (`MP-000018`), read-only: still `new`, 1 unit reserved, 3 reminders recorded (2026-11-29T21:00Z, 11-30T03:00Z, 09:00Z), timer active, next 14:55Z, expiry 2026-12-02T14:55Z.
+- PR #310's first CI run failed one frontend test (the new template had no name on `/admin/notification-templates`); fixed on the branch.
+
 ## Production plan `prod-notes-backup-console` (267 -> 269) prepared, not applied - 2026-11-30
 
 - [Plan and runbook](BACKUP_CONSOLE_PRODUCTION_PLAN_20261130.md): the Marketplace notes and the Backups console migrations in one push. Nothing on Production changed.
@@ -23,6 +31,28 @@ Supersedes, for the database and the frontend, the "prepared, not applied" entry
 - **Tested** the same day by an agent at the owner's request ([results](BACKUP_CONSOLE_ACCEPTANCE_PLAN_20261129.md#test-results-2026-11-29)). One finding: no "saved" message after a successful save; fixed in the repository, **not deployed**.
 - **Settings** read at 15:50Z: weekly, Sunday, 01:30 Cairo, not paused (as before the test), version 5. 21 runs, none unfinished; the test started no run.
 - Production is not part of this and needs its own plan and the owner's GO.
+
+## Marketplace notes F38, F39, F40 fixed in code (not applied, not deployed) - 2026-11-29
+
+- Owner decision: fix the three in one PR. Branch `fix/market-dark-exchange-notify-20261129`.
+- New migration `20261129170001` (buyer notification `marketplace.return.exchanged`). It is **not** on Acceptance or Production. Once merged, each needs its own plan: no gate plan covers it yet, and a Production plan that ends before it must be extended.
+- F38 and F39 reach Acceptance only with a frontend deploy. Retest all three after apply and deploy. Details in the [test log](MARKETPLACE_ACCEPTANCE_TEST_LOG.md).
+
+## Acceptance second marketplace round: T06, T20, T24, T25 run, T40 running - 2026-11-29
+
+- Signed-in with test data only (`MP-000018` to `MP-000022`, `RT-000007`), frontend `638255eb`. Read back after the round: 269 / `20261129130001`; when that apply happened relative to the round is not recorded here.
+- T20, T24, T25 passed; T06 passed with notes F39 and F40. F38 (dark mode on buyer pages) is new. Details in the [test log](MARKETPLACE_ACCEPTANCE_TEST_LOG.md).
+- **Do not touch `MP-000018`** (T40): timer `order_seller_start` active, first reminder 2026-11-29T20:55Z, expiry 2026-12-02T14:55Z. It holds 1 reserved unit of `TEST-DRF-001`.
+
+## Acceptance marketplace-notes applied (268), frontend deployed, retest passed - 2026-11-29
+
+Supersedes, for Acceptance, the "prepared, not applied" entry below.
+
+- **Applied** by the owner: plan `marketplace-notes`, 267 -> 268; the script ended `PASS` (permissions `20261129090001`, catalog diff 6 objects, post smoke OK; output pasted by the owner). Read back live: 268 / `20261129090001`, 40 notification templates.
+- **Frontend** Acceptance version `638255eb-e3bd-48fc-b3a3-ee71cbabe4ea` from `main` `af5c03cc` (dispatch run 46262216691, on the owner's approval); the workflow smoke answered 200 on `/api/health`, `/`, `/auth/sign-in`, `/legal/terms`.
+- **Retest passed** (`MP-000017`, `RT-000006`): F31, F35, F36, F37. Details in the [test log](MARKETPLACE_ACCEPTANCE_TEST_LOG.md).
+- Production was not touched by this work. Open: the Production database does not hold `20261129090001`; a later release needs a new plan.
+
 
 ## Acceptance read at 268; plan backup-console (268 -> 269) prepared, not applied - 2026-11-29
 

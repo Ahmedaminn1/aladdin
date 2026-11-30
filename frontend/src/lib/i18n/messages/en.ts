@@ -2977,6 +2977,7 @@ export const en = {
           complaint_filed: "Complaint on a return (to the other side)",
           refund_confirm_reminder: "Reminder to confirm a return refund (to the buyer)",
           cancelled: "Return request cancelled by the buyer (to the showroom)",
+          exchanged: "Replacement handed over (to the buyer)",
         },
         stock: { low: "Product stock running low", out: "Product out of stock" },
         order: {
