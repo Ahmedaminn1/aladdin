@@ -1,3 +1,7 @@
+## PR #313 merged (`0dc3643a`) - 2026-11-30 12:44Z
+
+- Owner approval; all 7 checks passed on `9835de1e`. Plan `marketplace-exchange-notice` is on `main`; **not applied** (Acceptance read 12:46Z: 269 / `20261129130001`). `main` merged into the nine maintained open PRs; their checks were not read.
+
 ## Plan marketplace-exchange-notice (Acceptance 269 -> 270) prepared, not applied - 2026-11-30
 
 - [Plan and runbook](MARKETPLACE_EXCHANGE_NOTICE_ACCEPTANCE_PLAN_20261130.md) for `20261129170001`. Nothing was applied or deployed.
