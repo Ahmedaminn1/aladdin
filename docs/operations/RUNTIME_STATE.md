@@ -1,3 +1,8 @@
+## Plan marketplace-return-notes (Acceptance 270 -> 271) prepared, not applied - 2026-11-30
+
+- [Plan and runbook](MARKETPLACE_RETURN_NOTES_ACCEPTANCE_PLAN_20261130.md) for `20261130090001`. Nothing was applied or deployed.
+- Read-only on Acceptance: 270 / `20261129170001`; the 6 functions, the preset constraint and the 11 templates to be changed match the scratch pre-state.
+
 ## PR #314 merged (`38a6f527`) - 2026-11-30 14:04Z
 
 - Owner approval; all 7 checks passed on `84afb814`. Migration `20261130090001` is on `main`; **not applied**, nothing deployed.
