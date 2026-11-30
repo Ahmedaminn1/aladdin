@@ -582,7 +582,7 @@ select is((select count(*)::int from public.notifications where event_type = 'ma
   'F16. and nobody else is');
 select is((select deep_link from public.notifications where event_type = 'marketplace.return.exchanged' and subject_id = current_setting('t.rid4')::uuid),
   '/market/returns/' || current_setting('t.rid4'), 'F17. with a deep link to the return');
-select ok((select content -> 'en' ->> 'body' like '%replacement%' and content -> 'ar' ->> 'body' like '%البديل%' and content::text not like '%{%request_number%}%'
+select ok((select content -> 'en' ->> 'body' like '%replacement%' and content -> 'ar' ->> 'body' like '%البديل%' and concat(content -> 'en' ->> 'body', content -> 'ar' ->> 'body') !~ '[{}]'
              from public.notifications where event_type = 'marketplace.return.exchanged' and subject_id = current_setting('t.rid4')::uuid), 'F18. in both languages');
 select pg_temp.as_user(current_setting('t.seller'));
 
