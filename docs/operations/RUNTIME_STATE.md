@@ -1,3 +1,8 @@
+## PR #314 merged (`38a6f527`) - 2026-11-30 14:04Z
+
+- Owner approval; all 7 checks passed on `84afb814`. Migration `20261130090001` is on `main`; **not applied**, nothing deployed.
+- `main` merged into eight maintained open PRs (242, 209, 195, 158, 154, 151, 149, 142); #296 could not be updated (conflicts). Their checks were not read.
+
 ## Return decision fixes (F30, F32-F34, F41, F42) in code, not applied - 2026-11-30
 
 - Branch `fix/mkt-exchange-notice-wording-20261130`; migration `20261130090001` and frontend changes. **Not** applied to Acceptance or Production, **not** deployed.
