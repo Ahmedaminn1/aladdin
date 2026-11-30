@@ -1,3 +1,8 @@
+## PR #315 merged (`1b5e807c`) - 2026-11-30 14:56Z
+
+- Owner approval; all 7 checks passed on `2e71161c`, after one review finding was fixed. Plan `marketplace-return-notes` is on `main`; **not applied**.
+- `main` merged into the maintained open PRs except #296 (conflicts). Their checks were not read.
+
 ## Plan marketplace-return-notes (Acceptance 270 -> 271) prepared, not applied - 2026-11-30
 
 - [Plan and runbook](MARKETPLACE_RETURN_NOTES_ACCEPTANCE_PLAN_20261130.md) for `20261130090001`. Nothing was applied or deployed.
