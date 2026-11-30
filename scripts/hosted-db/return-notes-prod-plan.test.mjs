@@ -10,6 +10,7 @@ import { judgeFacts as judgeReturns } from "./marketplace-return-notes-smoke.mjs
 const here = (f) => new URL(f, import.meta.url);
 const read = (f) => readFileSync(here(f), "utf8");
 const NAME = "prod-return-notes";
+const SNAPSHOT = "aladdin-production-20261130T155446Z";
 const P = () => PLANS[NAME];
 const XN = () => PLANS["marketplace-exchange-notice"], RN = () => PLANS["marketplace-return-notes"];
 const versions = () => readdirSync(here("../../supabase/migrations")).filter((f) => f.endsWith(".sql")).map((f) => f.slice(0, 14));
@@ -52,18 +53,14 @@ test("recovery: a restore-verified PRODUCTION snapshot taken at 269 or later is 
   assert.match(rec(""), /needs --backup-label of a fresh restore-verified snapshot \(migrations >= 269\)/);
   assert.match(rec("aladdin-production-20261129T105528Z"), /has 267 migrations; plan prod-return-notes needs one taken at 269 or later/);
   assert.match(rec(Object.keys(RESTORE_VERIFIED_SNAPSHOTS).at(-1)), /not a pinned restore-verified PRODUCTION snapshot/);
-  const label = "aladdin-production-20991231T000000Z";
-  PRODUCTION_RESTORE_VERIFIED_SNAPSHOTS[label] = { backupRun: "x", restoreRun: "y", tables: 1, rows: 1, migrations: 269 };
-  try { assert.equal(rec(label), ""); } finally { delete PRODUCTION_RESTORE_VERIFIED_SNAPSHOTS[label]; }
+  assert.match(rec("aladdin-production-20261130T041736Z"), /not a pinned restore-verified PRODUCTION snapshot/, "taken, never restore-tested");
+  assert.deepEqual(PRODUCTION_RESTORE_VERIFIED_SNAPSHOTS[SNAPSHOT], { backupRun: "46455578128", restoreRun: "46457408419", tables: 234, rows: 34065, migrations: 269 });
+  assert.equal(rec(SNAPSHOT), "");
 });
 test("recovery: the return notes fix, then an exchange fix that tolerates only the return notes migration; both pinned", () => {
   assert.equal(P().recovery, "forward-fix");
   assert.deepEqual(P().fixes, ["marketplace-return-notes", "marketplace-exchange-notice-with-return-notes"]);
-  const label = "aladdin-production-20991231T000000Z";
-  PRODUCTION_RESTORE_VERIFIED_SNAPSHOTS[label] = { backupRun: "x", restoreRun: "y", tables: 1, rows: 1, migrations: 269 };
-  try {
-    for (const fx of P().fixes) assert.match(checkRecovery({ plan: NAME, label, forwardFixSha256: { ...shas(), [fx]: "0".repeat(64) } }).join(), /sha256/);
-  } finally { delete PRODUCTION_RESTORE_VERIFIED_SNAPSHOTS[label]; }
+  for (const fx of P().fixes) assert.match(checkRecovery({ plan: NAME, label: SNAPSHOT, forwardFixSha256: { ...shas(), [fx]: "0".repeat(64) } }).join(), /sha256/);
 });
 test("the combined-plan exchange fix is the Acceptance one with a single guard line changed, so it cannot drift", () => {
   const code = (fx) => read(FORWARD_FIX[fx].file).split(/\r?\n/).filter((l) => !l.startsWith("--"));

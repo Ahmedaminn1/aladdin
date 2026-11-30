@@ -1,6 +1,6 @@
 # Marketplace exchange notice and return notes: gated PRODUCTION plan (269 -> 271) - 2026-11-30
 
-Status: **prepared, not applied. Nothing on Production has changed.** Production (`kkpkgjrweysgvhvkhzun`) is at 269. Every step below that writes needs the owner's own GO. **The apply cannot run yet: no restore-verified 269 snapshot is pinned** (C2).
+Status: **prepared, not applied. Nothing on Production has changed.** Production (`kkpkgjrweysgvhvkhzun`) is at 269. Every step below that writes needs the owner's own GO. The restore-verified 269 snapshot is pinned (`aladdin-production-20261130T155446Z`).
 
 ## Purpose
 
@@ -42,13 +42,16 @@ No table, column, new function, grant, backup script, secret or storage changes.
 
 | # | Condition | Who |
 |---|---|---|
-| C1 | **A new backup taken at 269 and its restore test, both passed:** workflows `Daily backup` then `Monthly restore test` in `hmohamed080/aladdin-backups`. Needs the owner (password and reason in the app, or the Actions page) | owner |
-| C2 | That snapshot is pinned in `PRODUCTION_RESTORE_VERIFIED_SNAPSHOTS` (and in the matching assertion in `acceptance-gate.test.mjs`). Until then `recovery` refuses every label: `aladdin-production-20261129T105528Z` has 267 migrations | agent, from the owner's run results |
+| C1 | **Done 2026-11-30:** a backup taken at 269 and its restore test, both passed (see below) | owner |
+| C2 | **Done:** the snapshot is pinned in `PRODUCTION_RESTORE_VERIFIED_SNAPSHOTS` | agent |
 | C3 | The PR carrying this plan is merged | owner |
 | C4 | `main` holds no migration newer than `20261130090001`. **PR #296 is not merged** (it also needs its migrations renumbered). Otherwise `drift` refuses until a new plan covers it | owner (merge order) |
 | C5 | No backup or restore test is running | owner / agent (read-only) |
 | C6 | The frontend rollback version is read from the live Worker and written down. Last recorded upload: `f9702fdd-991f-4353-8ab8-492615ef43c6` from `6b9a91e7`; which version is **serving** was not confirmed | owner |
 | C7 | Timing: recommended after the timer test T40 on Acceptance passes (`MP-000018`, expiry 2026-12-02T14:55Z). The complaint tests T21-T27 and T50, T52 are also still open. The owner decides | owner |
+| C8 | The snapshot is still recent enough for the owner. If much was written since 15:54Z on 2026-11-30, take a new backup, restore-test it and pin it first | owner |
+
+**The snapshot.** Pinned: `aladdin-production-20261130T155446Z` (backup run `46455578128`, restore run `46457408419`, `RESULT: PASS`, sha256 `0caeac12380a06268c94f99e07ea41b50bf6bc29989076ff384194b246abb143`, schema fingerprint exact, 234 tables / 34065 rows exact, 1364 media files with 21 of 21 samples restored, 269 migrations; the ledger on Production shows both runs succeeded).
 
 **A restore loses everything written after the snapshot.**
 
@@ -63,9 +66,9 @@ PowerShell, from `D:\projects\aladdin-acc-apply`, on `main` equal to `origin/mai
    & "C:\Program Files\Git\bin\bash.exe" scripts/hosted-db/production-preflight.sh prod-return-notes
    ```
    Expected: HEAD = `origin/main`, `drift` ok, 269 applied, exactly the 2 pending, plain push, history guard passes.
-2. Apply, at a quiet hour (the post check fails if the number of storage objects or media location rows changes during the push), on an explicit GO, with the pinned snapshot label in place of `SNAPSHOT_LABEL`:
+2. Apply, at a quiet hour (the post check fails if the number of storage objects or media location rows changes during the push), on an explicit GO, with the pinned snapshot:
    ```powershell
-   & "C:\Program Files\Git\bin\bash.exe" scripts/hosted-db/production-apply.sh --plan prod-return-notes --sha (git rev-parse origin/main) --backup-label SNAPSHOT_LABEL
+   & "C:\Program Files\Git\bin\bash.exe" scripts/hosted-db/production-apply.sh --plan prod-return-notes --sha (git rev-parse origin/main) --backup-label aladdin-production-20261130T155446Z
    ```
    Hidden password prompt; read-only pre-checks (history, dry run, function permissions, counts, structure, catalog fingerprint, both "pre" smokes); typed `APPLY prod-return-notes TO PRODUCTION`; push; then history 271, permissions `20261129130001`, counts, structure, catalog diff = exactly the plan's list, both "post" smokes. Expected end: `PASS`. Row-count notes for the new rows (`notification_templates` 40 -> 41, ready messages 35 -> 41) are expected; they are information, not failures.
    If the push stops midway: do not retry. Read `supabase migration list --linked`, then decide recovery.
@@ -102,7 +105,6 @@ Compared with the last uploaded Production commit `6b9a91e7`, 18 files under `fr
 
 ## What is deferred
 
-- The 269 backup, its restore test and the pin (C1, C2).
 - The open Acceptance tests (C7) and PR #316 on Acceptance.
 - After the apply: one backup and restore test at 271, pinned for the next Production plan.
 

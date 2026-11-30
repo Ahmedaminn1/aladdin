@@ -1106,6 +1106,9 @@ export const PRODUCTION_RESTORE_VERIFIED_SNAPSHOTS = {
   // 2026-11-29: taken (backup run 46254615776, ledger succeeded, complete coverage verified) and restore-tested (restore run 46255281480: RESULT PASS, sha256 8e9da92de52c3cdc1bed6ede44fce5a79ebbb94b42994dd3f063e59a0deade02,
   // schema fingerprint exact, 234 tables / 33738 rows exact, R2 media inventory exact: 1361 files, 21 of 21 sampled restored) with Production at 267 migrations (latest 20261128150001). The snapshot the prod-notes-backup-console plan needs.
   "aladdin-production-20261129T105528Z": { backupRun: "46254615776", restoreRun: "46255281480", tables: 234, rows: 33738, migrations: 267 },
+  // 2026-11-30: taken (backup run 46455578128, ledger succeeded, complete coverage verified) and restore-tested (restore run 46457408419: RESULT PASS, sha256 0caeac12380a06268c94f99e07ea41b50bf6bc29989076ff384194b246abb143,
+  // schema fingerprint exact, 234 tables / 34065 rows exact, R2 media inventory exact: 1364 files, 21 of 21 sampled restored) with Production at 269 migrations (latest 20261129130001). The snapshot the prod-return-notes plan needs.
+  "aladdin-production-20261130T155446Z": { backupRun: "46455578128", restoreRun: "46457408419", tables: 234, rows: 34065, migrations: 269 },
 };
 export const FORWARD_FIX = {
   // marketplace-exchange-notice-with-return-notes: the exchange-notice fix for a database that took both migrations in one push (plan prod-return-notes). Same SQL,
