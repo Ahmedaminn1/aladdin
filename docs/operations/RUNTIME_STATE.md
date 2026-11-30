@@ -1,3 +1,9 @@
+## Acceptance at 271: plan marketplace-return-notes applied - 2026-11-30
+
+- Applied by the owner from `main` `1b5e807c`; owner pasted the `post` smoke `OK` and `PASS`. The content of that commit equals the PR head whose 7 checks passed; CI on `main` was still running when read.
+- Read back 15:03Z: 271 / `20261130090001`, 41 ready messages (3 approve, 3 reject), 10 templates take `request_kind`. `MP-000018` still `new`.
+- Frontend **not** deployed from this commit; F30, F32-F34, F41, F42 not retested. Do not edit ready messages in the admin screen before the deploy.
+
 ## PR #315 merged (`1b5e807c`) - 2026-11-30 14:56Z
 
 - Owner approval; all 7 checks passed on `2e71161c`, after one review finding was fixed. Plan `marketplace-return-notes` is on `main`; **not applied**.
