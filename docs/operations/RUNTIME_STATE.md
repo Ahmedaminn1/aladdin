@@ -1,3 +1,9 @@
+## Return decision fixes (F30, F32-F34, F41, F42) in code, not applied - 2026-11-30
+
+- Branch `fix/mkt-exchange-notice-wording-20261130`; migration `20261130090001` and frontend changes. **Not** applied to Acceptance or Production, **not** deployed.
+- Owner decisions 2026-11-30: F30 message field (Arabic, English) plus ready messages; F32 and F33 confirmation step; F34 no showroom complaint on its own rejection, the buyer keeps it; F41 fix.
+- Acceptance needs a new apply plan (270 -> 271) before the frontend deploy. A Production frontend from this code needs the Production database brought up to the same migration first.
+
 ## F38, F39 and F40 retested on Acceptance - 2026-11-30 13:06-13:14Z
 
 - Owner approval for the test round and for signing out the test admin. The admin is **signed out** in Chrome now; the test buyer and showroom were signed out afterwards.

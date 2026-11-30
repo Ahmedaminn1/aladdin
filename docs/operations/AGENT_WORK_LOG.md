@@ -8242,3 +8242,10 @@ Stacked on PR #233 (and #232 for the plan document); see [`PRODUCTION_CATCHUP_PL
 - CI `frontend` failed once on a docs-only PR (#306): `live-cart.test.tsx` fired a change on `mp-saved` before it existed.
 - Cause: the test waited for the quote to be requested, but the delivery block renders only after the quote resolves. The component is correct; the test now waits for the rendered line.
 - Evidence: with the quote delayed 100 ms the old test fails with the CI error and the fixed one passes; 49 consecutive runs of the file passed locally.
+
+## 2026-11-30 - Return decision fixes F30, F32-F34, F41, F42
+
+- Migration `20261130090001`: return notices take `{request_kind}`; admin decision headings name exchanges; six admin ready messages and two preset actions; the showroom is neither offered nor allowed a complaint on its own rejection. No new table, column, function or grant.
+- Frontend: admin decision message (ready or written), confirmation for the showroom approval and the buyer cancellation, preset editor lists every action (F42), template variable names.
+- Local evidence: database suite 203 files / 10306 tests passed on a scratch project; frontend 5642 passed, 54 skipped, one image-variant test timed out in the full run and passed alone; typecheck, lint (0 errors), script tests, migration policy and doc links passed.
+- Not done: browser view of the new panels, Acceptance plan, apply, deploy and retest.
