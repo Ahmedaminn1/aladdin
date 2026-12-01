@@ -11,6 +11,8 @@ import { LOCALE_COOKIE, directionFor, resolveLocale } from "@/lib/i18n/config";
 import { I18nProvider } from "@/lib/i18n/provider";
 import { ClosedState } from "@/features/marketplace/live/closed-state";
 import { placeFromParams } from "@/features/marketplace/live/delivery-model";
+import { MarketplaceHome } from "@/features/marketplace-home/marketplace-home";
+import { loadMarketplaceHomeData } from "@/server/queries/marketplace-home";
 import { PUBLIC_SORTS, loadPublicCatalogPage, loadPublicFacets, type PublicSort } from "@/server/queries/marketplace-public";
 
 export const dynamic = "force-dynamic";
@@ -76,7 +78,10 @@ export default async function MarketplacePage({ searchParams }: { searchParams: 
   const store = await cookies();
   const locale = resolveLocale(store.get(LOCALE_COOKIE)?.value);
   const dir = directionFor(locale);
-  const images = await marketplacePublicImageUrls(await getServerSupabase(), (page?.items ?? []).map((item) => item.image_id));
+  // The home sections show only on the unfiltered first page; any search, filter or page change is the plain catalog.
+  const isHome = !params.q && !params.type && !params.category && !params.freeShipping && params.maxDays === null && params.place === null && params.priceMin === null && params.priceMax === null && params.page === 1 && Object.keys(params.attrs).length === 0;
+  const home = isHome && page?.open !== false ? await loadMarketplaceHomeData(facets, (page?.items ?? []).slice(0, 8)) : null;
+  const images = await marketplacePublicImageUrls(await getServerSupabase(), [...(page?.items ?? []), ...(home?.cards ?? [])].map((item) => item.image_id));
   if (page?.open === false) {
     return (
       <I18nProvider locale={locale} dir={dir}>
@@ -90,7 +95,8 @@ export default async function MarketplacePage({ searchParams }: { searchParams: 
     <I18nProvider locale={locale} dir={dir}>
       <MarketplaceShell>
         <MarketplaceImagesProvider images={images}>
-          <LiveCatalog locale={locale} dir={dir} params={params} page={page} facets={facets} />
+          {home ? <MarketplaceHome locale={locale} content={home.content} categories={home.categories} newest={home.newest} rows={home.rows} flashItems={home.flashItems} showrooms={home.showrooms} /> : null}
+          <div id="catalog"><LiveCatalog locale={locale} dir={dir} params={params} page={page} facets={facets} /></div>
         </MarketplaceImagesProvider>
       </MarketplaceShell>
     </I18nProvider>

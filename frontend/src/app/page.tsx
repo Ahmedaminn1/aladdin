@@ -1,6 +1,5 @@
 import { I18nMessagesProvider } from "@/lib/i18n/context";
 import { LandingBrand } from "@/features/landing-brand/landing-brand";
-import { readLandingStats } from "@/features/landing-brand/landing-brand-stats.server";
 import { landingMessages } from "@/features/landing-preview/landing-messages";
 import { isMarketplacePreviewEnabled } from "@/lib/env";
 import { getServerSupabase } from "@/lib/supabase/server";
@@ -29,7 +28,7 @@ export default async function RootPage() {
   const images = live.length > 0 ? await marketplacePublicImageUrls(await getServerSupabase(), live.map((item) => item.image_id)) : {};
   return (
     <I18nMessagesProvider locale="ar" dir="rtl" messages={landingMessages("ar")}>
-      <LandingBrand stats={await readLandingStats()} market={{ open, live, images }} signedIn={(await getSessionIdentity()) !== null} />
+      <LandingBrand market={{ open, live, images }} signedIn={(await getSessionIdentity()) !== null} />
     </I18nMessagesProvider>
   );
 }

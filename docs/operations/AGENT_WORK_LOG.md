@@ -8277,3 +8277,9 @@ Stacked on PR #233 (and #232 for the plan document); see [`PRODUCTION_CATCHUP_PL
 - Local evidence: scratch proof OK (7 objects, 4 refusals); hosted-db script tests 498 passed; other script tests 126 passed, 2 skipped.
 - Correction: the PR #314 description says five functions are patched; the migration patches six.
 - Review finding on PR #315 fixed: the forward-fix also refuses when an audit event names the new actions (a message moved to an older action). Scratch proof: the new case failed on the old file and passes now (standalone database container; Docker had no free network for the full local stack).
+
+## 2026-12-01 - Change Proposal: hero, audience pages, marketplace home, content layer
+
+- Added: five-panel accordion hero, five audience cards, `/for/*` audience pages with account-type-preselecting sign-up, marketplace home sections above the catalog, validated site-content schemas + publishing workflow (`lib/site-content`), supporting colour and spacing tokens. Details, blockers and open decisions: `docs/frontend/change-proposal-implementation.md`.
+- Not done: admin page-builder UI, media library, DB tables (need migration + RBAC + generated types); eight-account model (conflicts with the nine-account canon, product decision); best sellers, newsletter, flash-deal discounts (no backend data).
+- Gotcha: run Vitest from PowerShell. Under Git Bash the `*.test.tsx` happy-dom glob stops matching and ~185 files fail with "document is not defined".
