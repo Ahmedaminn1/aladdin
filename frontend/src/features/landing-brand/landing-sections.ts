@@ -29,6 +29,17 @@ export type HeroAccordionContent = {
   hoverDelayMs: number;
   pause: string;
   play: string;
+  /** Clicking the open panel closes it, leaving every panel collapsed. */
+  collapsible: boolean;
+  /** Index of the panel open on load. */
+  startIndex: number;
+  /** `auto` = horizontal on wide screens and stacked headers on phones; the others force one layout. */
+  layout: "auto" | "horizontal" | "vertical";
+  /** Images drift with the pointer inside the open panel (mouse only; off under reduced motion). */
+  pointerMotion: boolean;
+  /** Corner radius of a panel and the gap between panels, in px. */
+  radius: number;
+  gap: number;
   panels: HeroPanel[];
 };
 
@@ -54,11 +65,17 @@ export type AudiencePageContent = {
 
 export const HERO_ACCORDION: HeroAccordionContent = {
   label: "أقسام منصة علاء الدين",
-  autoplay: false,
+  autoplay: true,
   autoplayMs: 6000,
   hoverDelayMs: 180,
   pause: "إيقاف التشغيل التلقائي",
   play: "تشغيل تلقائي",
+  collapsible: false,
+  startIndex: 0,
+  layout: "auto",
+  pointerMotion: true,
+  radius: 32,
+  gap: 8,
   panels: [
     { id: "marketplace", title: "سوق المنتجات", headline: "كل ما تحتاجه لتشطيب مساحتك", body: "خامات وديكورات من بائعين موثوقين، بأسعار واضحة بالجنيه المصري.", cta: { label: "تسوّق المنتجات", href: "/market" }, image: { src: "/landing-brand/room.jpg", alt: "غرفة معيشة مكتملة التشطيب" } },
     { id: "directory", title: "دليل الشركات", headline: "معارض وشركات موثوقة في مكان واحد", body: "اعثر على المعارض والمصنّعين والموردين وقارن بينهم قبل أن تتواصل.", cta: { label: "تصفح الدليل", href: "#roles" }, image: { src: "/landing-brand/role_company.jpg", alt: "معرض خامات وديكور" } },
