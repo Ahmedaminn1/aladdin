@@ -76,7 +76,7 @@ function Section({ title, open, count, children }: { title: string; open: boolea
  * option filters / counts come from `marketplace_public_facets`. Nothing here
  * invents products, offers, ratings or delivery promises.
  */
-export function LiveCatalog({ locale, dir, params, page, facets }: { locale: Locale; dir: "rtl" | "ltr"; params: CatalogParams; page: PublicPage | null; facets: Facets }) {
+export function LiveCatalog({ locale, dir, params, page, facets, afterStrip }: { locale: Locale; dir: "rtl" | "ltr"; params: CatalogParams; page: PublicPage | null; facets: Facets; afterStrip?: ReactNode }) {
   const t = liveCopy[locale];
   const d = deliveryCopy[locale];
   const router = useRouter();
@@ -209,6 +209,8 @@ export function LiveCatalog({ locale, dir, params, page, facets }: { locale: Loc
           </div>
         ))}
       </div>
+
+      {afterStrip}
 
       <div className={store.body}>
         <aside className={store.side} aria-label={t.filters}>

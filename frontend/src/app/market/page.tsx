@@ -95,8 +95,16 @@ export default async function MarketplacePage({ searchParams }: { searchParams: 
     <I18nProvider locale={locale} dir={dir}>
       <MarketplaceShell>
         <MarketplaceImagesProvider images={images}>
-          {home ? <MarketplaceHome locale={locale} content={home.content} categories={home.categories} newest={home.newest} rows={home.rows} flashItems={home.flashItems} showrooms={home.showrooms} /> : null}
-          <div id="catalog"><LiveCatalog locale={locale} dir={dir} params={params} page={page} facets={facets} /></div>
+          <div id="catalog">
+            <LiveCatalog
+              locale={locale}
+              dir={dir}
+              params={params}
+              page={page}
+              facets={facets}
+              afterStrip={home ? <MarketplaceHome locale={locale} content={home.content} newest={home.newest} rows={home.rows} flashItems={home.flashItems} showrooms={home.showrooms} /> : null}
+            />
+          </div>
         </MarketplaceImagesProvider>
       </MarketplaceShell>
     </I18nProvider>
