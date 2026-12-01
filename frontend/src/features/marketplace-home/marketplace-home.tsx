@@ -4,8 +4,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { useNow } from "./use-now";
 import { ProductCard } from "../marketplace/live/product-card";
-import type { FacetCategory, PublicCard } from "../marketplace/live/public-contract";
+import type { PublicCard } from "../marketplace/live/public-contract";
 import type { Locale } from "../marketplace/marketplace-types";
+import { Rail } from "./rail";
 import { RecentlyViewedRail } from "./recently-viewed";
 import { isActive, remaining, type MarketplaceHomeContent } from "./marketplace-sections";
 import styles from "./marketplace-home.module.css";
@@ -15,7 +16,6 @@ export type HomeRow = { category: { key: string; name_ar: string; name_en: strin
 export type MarketplaceHomeProps = {
   locale: Locale;
   content: MarketplaceHomeContent;
-  categories: FacetCategory[];
   newest: PublicCard[];
   rows: HomeRow[];
   flashItems: PublicCard[];
@@ -23,8 +23,8 @@ export type MarketplaceHomeProps = {
 };
 
 const copy = {
-  ar: { search: "ابحث عن منتج أو خامة", go: "بحث", categories: "التصنيفات", shop: "تسوّق حسب التصنيف", newest: "وصل حديثًا", showrooms: "معارض موثّقة", more: "عرض المزيد", ends: "ينتهي خلال", d: "يوم", h: "ساعة", m: "دقيقة", s: "ثانية", ended: "انتهى العرض", count: (n: number) => `${n} منتج`, all: "كل المنتجات", shortcuts: "اختصارات" },
-  en: { search: "Search products and materials", go: "Search", categories: "Categories", shop: "Shop by category", newest: "New arrivals", showrooms: "Verified showrooms", more: "See more", ends: "Ends in", d: "d", h: "h", m: "m", s: "s", ended: "Offer ended", count: (n: number) => `${n} products`, all: "All products", shortcuts: "Shortcuts" },
+  ar: { prev: "السابق", next: "التالي", newest: "وصل حديثًا", showrooms: "معارض موثّقة", more: "عرض المزيد", ends: "ينتهي خلال", d: "يوم", h: "ساعة", m: "دقيقة", s: "ثانية", ended: "انتهى العرض", count: (n: number) => `${n} منتج`, all: "كل المنتجات", shortcuts: "اختصارات" },
+  en: { prev: "Previous", next: "Next", newest: "New arrivals", showrooms: "Verified showrooms", more: "See more", ends: "Ends in", d: "d", h: "h", m: "m", s: "s", ended: "Offer ended", count: (n: number) => `${n} products`, all: "All products", shortcuts: "Shortcuts" },
 } as const;
 
 const label = (o: { ar: string; en: string }, locale: Locale) => o[locale] || o.ar;
@@ -50,7 +50,7 @@ function Countdown({ endsAt, locale }: { endsAt: string; locale: Locale }) {
  * showrooms (Change Proposal §11). Catalog sections use real data; campaign sections appear only while their scheduled
  * window is open. Sections with nothing to show are omitted rather than faked.
  */
-export function MarketplaceHome({ locale, content, categories, newest, rows, flashItems, showrooms }: MarketplaceHomeProps) {
+export function MarketplaceHome({ locale, content, newest, rows, flashItems, showrooms }: MarketplaceHomeProps) {
   const t = copy[locale];
   const now = useNow();
   // Campaign surfaces depend on the clock, so they appear after hydration (never a server/client mismatch).
@@ -59,24 +59,16 @@ export function MarketplaceHome({ locale, content, categories, newest, rows, fla
   const hero = live(content.campaignHero) ? content.campaignHero : null;
   const banner = live(content.collectionBanner) ? content.collectionBanner : null;
   const flash = content.flash && now && isActive({ startsAt: content.flash.startsAt, endsAt: content.flash.endsAt }, now) ? content.flash : null;
-  const visibleCategories = categories.filter((c) => c.count > 0);
+  const dir = locale === "ar" ? "rtl" : "ltr";
+  const rail = (items: PublicCard[], label: string) => (
+    <Rail label={label} prev={t.prev} next={t.next} dir={dir}>
+      {items.map((item) => <li key={item.slug}><ProductCard item={item} locale={locale} /></li>)}
+    </Rail>
+  );
 
   return (
     <div className={styles.home}>
       {bar ? <Link href={bar.href} className={styles.dealsBar}>{label(bar.text, locale)}</Link> : null}
-
-      <form action="/market" method="get" role="search" className={styles.search}>
-        <input type="search" name="q" maxLength={100} placeholder={t.search} aria-label={t.search} />
-        <button type="submit">{t.go}</button>
-      </form>
-
-      {visibleCategories.length > 0 ? (
-        <nav aria-label={t.categories} className={styles.catNav}>
-          <ul>
-            {visibleCategories.map((c) => <li key={c.key}><Link href={`/market?category=${c.key}#catalog`}>{name(c, locale)}</Link></li>)}
-          </ul>
-        </nav>
-      ) : null}
 
       {hero ? (
         <section className={styles.hero} aria-label={label(hero.title, locale)}>
@@ -101,18 +93,7 @@ export function MarketplaceHome({ locale, content, categories, newest, rows, fla
       {flash && flashItems.length > 0 ? (
         <section className={`${styles.block} ${styles.flash}`} aria-labelledby="mh-flash">
           <div className={styles.head}><h2 id="mh-flash">{label(flash.title, locale)}</h2><Countdown endsAt={flash.endsAt} locale={locale} /></div>
-          <div className={styles.grid}>{flashItems.map((item) => <ProductCard key={item.slug} item={item} locale={locale} />)}</div>
-        </section>
-      ) : null}
-
-      {visibleCategories.length > 0 ? (
-        <section className={styles.block} aria-labelledby="mh-shop">
-          <h2 id="mh-shop">{t.shop}</h2>
-          <ul className={styles.tiles}>
-            {visibleCategories.map((c) => (
-              <li key={c.key}><Link href={`/market?category=${c.key}#catalog`}><strong>{name(c, locale)}</strong><span>{t.count(c.count)}</span></Link></li>
-            ))}
-          </ul>
+          {rail(flashItems, label(flash.title, locale))}
         </section>
       ) : null}
 
@@ -129,15 +110,15 @@ export function MarketplaceHome({ locale, content, categories, newest, rows, fla
 
       {newest.length > 0 ? (
         <section className={styles.block} aria-labelledby="mh-new">
-          <div className={styles.head}><h2 id="mh-new">{t.newest}</h2><Link href="/market?sort=newest#catalog">{t.more}</Link></div>
-          <div className={styles.grid}>{newest.map((item) => <ProductCard key={item.slug} item={item} locale={locale} />)}</div>
+          <div className={styles.head}><h2 id="mh-new">{t.newest}</h2><Link href="/market?sort=newest#catalog" className={styles.seeAll}>{t.more}</Link></div>
+          {rail(newest, t.newest)}
         </section>
       ) : null}
 
       {rows.map((row) => (
         <section key={row.category.key} className={styles.block} aria-label={name(row.category, locale)}>
-          <div className={styles.head}><h2>{name(row.category, locale)}</h2><Link href={`/market?category=${row.category.key}#catalog`}>{t.more}</Link></div>
-          <div className={styles.grid}>{row.items.map((item) => <ProductCard key={item.slug} item={item} locale={locale} />)}</div>
+          <div className={styles.head}><h2>{name(row.category, locale)}</h2><Link href={`/market?category=${row.category.key}#catalog`} className={styles.seeAll}>{t.more}</Link></div>
+          {rail(row.items, name(row.category, locale))}
         </section>
       ))}
 
