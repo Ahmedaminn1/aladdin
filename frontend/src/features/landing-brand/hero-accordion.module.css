@@ -36,6 +36,12 @@
 .glyph { fill: none; stroke: var(--lb-cream); stroke-width: 2.6; stroke-linecap: round; transform: rotate(90deg); transform-origin: 18px 18px; }
 .glyphFill { fill: var(--lb-cream); transform: rotate(90deg); transform-origin: 18px 18px; }
 .toggle:disabled { opacity: 0.5; cursor: default; }
+/* The timer shows only while the pointer is on the panel or keyboard focus is inside it. Touch screens have no hover, so
+ * there it stays visible on the open panel (the autoplay pause control must remain reachable). */
+.toggle { opacity: 0; transition: opacity 0.2s ease; }
+.panel:hover .toggle, .panel:focus-within .toggle { opacity: 1; }
+.panel:hover .toggle:disabled, .panel:focus-within .toggle:disabled { opacity: 0.5; }
+@media (hover: none) { .panel[data-open] .toggle { opacity: 1; } }
 @keyframes ring { from { stroke-dashoffset: 94.25; } to { stroke-dashoffset: 0; } }
 
 /* Forced layouts. `auto` follows the phone rules below; `vertical` stacks at every width. */
