@@ -68,6 +68,18 @@ describe("hero accordion", () => {
     expect(screen.getAllByRole("button", { name: HERO_ACCORDION.play })).toHaveLength(5);
   });
 
+  it("keeps counting after the pointer leaves the open panel, and holds while it is on it", () => {
+    vi.useFakeTimers();
+    render(<HeroAccordion content={{ ...HERO_ACCORDION, autoplayMs: 3000 }} />);
+    const open = headers()[0]!.closest("li")!;
+    fireEvent.pointerEnter(open, { pointerType: "mouse" });
+    act(() => { vi.advanceTimersByTime(9000); });
+    expect(headers()[0]).toHaveAttribute("aria-expanded", "true");
+    fireEvent.pointerLeave(open, { pointerType: "mouse" });
+    act(() => { vi.advanceTimersByTime(3100); });
+    expect(headers()[1]).toHaveAttribute("aria-expanded", "true");
+  });
+
   it("shows a timer control on every panel", () => {
     render(<HeroAccordion content={HERO_ACCORDION} />);
     expect(screen.getAllByRole("button", { name: HERO_ACCORDION.pause })).toHaveLength(5);

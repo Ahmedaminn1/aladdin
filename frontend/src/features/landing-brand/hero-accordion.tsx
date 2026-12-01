@@ -23,7 +23,8 @@ export function HeroAccordion({ content, priorityImage = false }: { content: Her
   const [active, setActive] = useState(Math.min(Math.max(content.startIndex, 0), panels.length - 1));
   const [playing, setPlaying] = useState(content.autoplay);
   const [reduced, setReduced] = useState(false);
-  const [engaged, setEngaged] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const [hovered, setHovered] = useState(-1);
   const hoverTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const headers = useRef<(HTMLButtonElement | null)[]>([]);
 
@@ -35,7 +36,8 @@ export function HeroAccordion({ content, priorityImage = false }: { content: Her
     return () => query.removeEventListener("change", sync);
   }, []);
 
-  const running = playing && !reduced && !engaged && panels.length > 1;
+  // Counting pauses only while the pointer is on the open panel (so its text can be read) or focus is inside the group.
+  const running = playing && !reduced && !focused && hovered !== active && panels.length > 1;
   useEffect(() => {
     if (!running) return;
     const timer = setTimeout(() => setActive((i) => (i + 1) % panels.length), content.autoplayMs);
@@ -99,10 +101,8 @@ export function HeroAccordion({ content, priorityImage = false }: { content: Her
       role="group"
       aria-roledescription="carousel"
       aria-label={content.label}
-      onPointerEnter={() => setEngaged(true)}
-      onPointerLeave={() => setEngaged(false)}
-      onFocusCapture={() => setEngaged(true)}
-      onBlurCapture={() => setEngaged(false)}
+      onFocusCapture={() => setFocused(true)}
+      onBlurCapture={() => setFocused(false)}
     >
       <ul className={styles.track}>
         {panels.map((panel, index) => {
@@ -110,7 +110,7 @@ export function HeroAccordion({ content, priorityImage = false }: { content: Her
           const buttonId = `${uid}-h${index}`;
           const regionId = `${uid}-r${index}`;
           return (
-            <li key={panel.id} className={styles.panel} data-open={open || undefined} onPointerMove={drift} onPointerEnter={(event) => hoverOpen(event, index, open)} onPointerLeave={(event) => { clearHover(); settle(event); }}>
+            <li key={panel.id} className={styles.panel} data-open={open || undefined} onPointerMove={drift} onPointerEnter={(event) => { setHovered(index); hoverOpen(event, index, open); }} onPointerLeave={(event) => { setHovered(-1); clearHover(); settle(event); }}>
               <Image src={panel.image.src} alt={open ? panel.image.alt : ""} fill sizes="(max-width: 700px) 100vw, 60vw" className={styles.img} priority={priorityImage && index === 0} />
               {content.autoplay ? (
                 <button type="button" className={styles.toggle} aria-pressed={!playing} aria-label={playing ? content.pause : content.play} onClick={() => setPlaying((p) => !p)} disabled={reduced}>
