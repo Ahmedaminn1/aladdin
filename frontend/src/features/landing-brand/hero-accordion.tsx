@@ -81,6 +81,14 @@ export function HeroAccordion({ content, priorityImage = false }: { content: Her
     event.currentTarget.style.setProperty("--py", "0");
   };
 
+  // Hovering anywhere on a panel opens it (mouse only), after the configured delay.
+  const hoverOpen = (event: PointerEvent<HTMLLIElement>, index: number, open: boolean) => {
+    if (event.pointerType !== "mouse" || open) return;
+    clearHover();
+    if (content.hoverDelayMs <= 0) setActive(index);
+    else hoverTimer.current = setTimeout(() => setActive(index), content.hoverDelayMs);
+  };
+
   const vars = { "--ha-radius": `${content.radius}px`, "--ha-gap": `${content.gap}px` } as CSSProperties;
 
   return (
@@ -102,8 +110,17 @@ export function HeroAccordion({ content, priorityImage = false }: { content: Her
           const buttonId = `${uid}-h${index}`;
           const regionId = `${uid}-r${index}`;
           return (
-            <li key={panel.id} className={styles.panel} data-open={open || undefined} onPointerMove={drift} onPointerLeave={settle}>
+            <li key={panel.id} className={styles.panel} data-open={open || undefined} onPointerMove={drift} onPointerEnter={(event) => hoverOpen(event, index, open)} onPointerLeave={(event) => { clearHover(); settle(event); }}>
               <Image src={panel.image.src} alt={open ? panel.image.alt : ""} fill sizes="(max-width: 700px) 100vw, 60vw" className={styles.img} priority={priorityImage && index === 0} />
+              {content.autoplay ? (
+                <button type="button" className={styles.toggle} aria-pressed={!playing} aria-label={playing ? content.pause : content.play} onClick={() => setPlaying((p) => !p)} disabled={reduced}>
+                  <svg viewBox="0 0 36 36" aria-hidden="true">
+                    <circle className={styles.ringTrack} cx="18" cy="18" r="15" />
+                    {running && open ? <circle key={active} className={styles.ring} cx="18" cy="18" r="15" strokeDasharray={RING} style={{ animationDuration: `${content.autoplayMs}ms` }} /> : null}
+                    {playing ? <path d="M14 12v12M22 12v12" className={styles.glyph} /> : <path d="M15 12l9 6-9 6z" className={styles.glyphFill} />}
+                  </svg>
+                </button>
+              ) : null}
               <div className={styles.dock}>
                 <button
                   type="button"
@@ -114,13 +131,6 @@ export function HeroAccordion({ content, priorityImage = false }: { content: Her
                   aria-controls={regionId}
                   onClick={() => toggle(index)}
                   onKeyDown={(event) => onKeyDown(event, index)}
-                  onPointerEnter={(event) => {
-                    if (event.pointerType !== "mouse" || open) return;
-                    clearHover();
-                    if (content.hoverDelayMs <= 0) setActive(index);
-                    else hoverTimer.current = setTimeout(() => setActive(index), content.hoverDelayMs);
-                  }}
-                  onPointerLeave={clearHover}
                 >
                   <b aria-hidden="true">{String(index + 1).padStart(2, "0")}</b>
                   <span>{panel.title}</span>
@@ -135,15 +145,6 @@ export function HeroAccordion({ content, priorityImage = false }: { content: Her
           );
         })}
       </ul>
-      {content.autoplay ? (
-        <button type="button" className={styles.toggle} aria-pressed={!playing} aria-label={playing ? content.pause : content.play} onClick={() => setPlaying((p) => !p)} disabled={reduced}>
-          <svg viewBox="0 0 36 36" aria-hidden="true">
-            <circle className={styles.ringTrack} cx="18" cy="18" r="15" />
-            {running ? <circle key={active} className={styles.ring} cx="18" cy="18" r="15" strokeDasharray={RING} style={{ animationDuration: `${content.autoplayMs}ms` }} /> : null}
-            {playing ? <path d="M14 12v12M22 12v12" className={styles.glyph} /> : <path d="M15 12l9 6-9 6z" className={styles.glyphFill} />}
-          </svg>
-        </button>
-      ) : null}
     </div>
   );
 }

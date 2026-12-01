@@ -43,13 +43,14 @@ describe("hero accordion", () => {
     expect(headers().filter((h) => h.getAttribute("aria-expanded") === "true")).toHaveLength(0);
   });
 
-  it("opens on mouse hover after the delay, and never on touch", () => {
+  it("opens when the mouse is anywhere on a panel, after the delay, and never on touch", () => {
     vi.useFakeTimers();
     render(<HeroAccordion content={{ ...still, hoverDelayMs: 200 }} />);
-    fireEvent.pointerEnter(headers()[2]!, { pointerType: "touch" });
+    const panel = headers()[2]!.closest("li")!;
+    fireEvent.pointerEnter(panel, { pointerType: "touch" });
     act(() => { vi.advanceTimersByTime(500); });
     expect(headers()[2]).toHaveAttribute("aria-expanded", "false");
-    fireEvent.pointerEnter(headers()[2]!, { pointerType: "mouse" });
+    fireEvent.pointerEnter(panel, { pointerType: "mouse" });
     act(() => { vi.advanceTimersByTime(100); });
     expect(headers()[2]).toHaveAttribute("aria-expanded", "false");
     act(() => { vi.advanceTimersByTime(150); });
@@ -61,10 +62,15 @@ describe("hero accordion", () => {
     render(<HeroAccordion content={{ ...HERO_ACCORDION, autoplayMs: 3000 }} />);
     act(() => { vi.advanceTimersByTime(3100); });
     expect(headers()[1]).toHaveAttribute("aria-expanded", "true");
-    fireEvent.click(screen.getByRole("button", { name: HERO_ACCORDION.pause }));
+    fireEvent.click(screen.getAllByRole("button", { name: HERO_ACCORDION.pause })[0]!);
     act(() => { vi.advanceTimersByTime(10000); });
     expect(headers()[1]).toHaveAttribute("aria-expanded", "true");
-    expect(screen.getByRole("button", { name: HERO_ACCORDION.play })).toBeInTheDocument();
+    expect(screen.getAllByRole("button", { name: HERO_ACCORDION.play })).toHaveLength(5);
+  });
+
+  it("shows a timer control on every panel", () => {
+    render(<HeroAccordion content={HERO_ACCORDION} />);
+    expect(screen.getAllByRole("button", { name: HERO_ACCORDION.pause })).toHaveLength(5);
   });
 
   it("forces the vertical layout through its data attribute", () => {
