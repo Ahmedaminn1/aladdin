@@ -99,7 +99,7 @@ export function MarketplaceHome({ locale, content, categories, newest, rows, fla
       <RecentlyViewedRail locale={locale} />
 
       {flash && flashItems.length > 0 ? (
-        <section className={styles.block} aria-labelledby="mh-flash">
+        <section className={`${styles.block} ${styles.flash}`} aria-labelledby="mh-flash">
           <div className={styles.head}><h2 id="mh-flash">{label(flash.title, locale)}</h2><Countdown endsAt={flash.endsAt} locale={locale} /></div>
           <div className={styles.grid}>{flashItems.map((item) => <ProductCard key={item.slug} item={item} locale={locale} />)}</div>
         </section>
