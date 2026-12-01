@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useMemo, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { categoryOrder, landingMarketplaceContent, previewProducts, type CategoryFilter } from "../landing-marketplace/landing-marketplace-content";
 import { CategoryIcon } from "../landing-marketplace/landing-marketplace-icons";
 import { isMarketplaceOrderingEnabled } from "@/lib/env";
@@ -14,6 +14,9 @@ import { BrandIcon } from "./landing-brand-icons";
 import styles from "./landing-brand.module.css";
 
 const MAX_CARDS = 6;
+
+/** Where a category chip or a sample card leads: the store, filtered to that product type (the keys are the database ones). */
+const storeHref = (key: CategoryFilter) => (key === "all" ? "/market#catalog" : `/market?type=${key}#catalog`);
 
 /**
  * A real Marketplace product (shown while the Marketplace is open): name, price and stock come from the public
@@ -49,12 +52,8 @@ export function LandingBrandMarket({ live = [] }: { live?: PublicCard[] } = {}) 
   const showLive = live.length > 0;
   const t = brandContent.market;
   const cat = landingMarketplaceContent.ar;
-  const [filter, setFilter] = useState<CategoryFilter>("all");
   const [favs, setFavs] = useState<Record<string, boolean>>({});
-  const products = useMemo(
-    () => (filter === "all" ? previewProducts.filter((p) => p.featured) : previewProducts.filter((p) => p.type === filter)).slice(0, MAX_CARDS),
-    [filter],
-  );
+  const products = previewProducts.filter((p) => p.featured).slice(0, MAX_CARDS);
   const row = useRef<HTMLUListElement>(null);
   // Scroll by one card; in RTL scrollLeft runs negative, so "next" moves the other way.
   const step = (dir: 1 | -1) => {
@@ -67,15 +66,13 @@ export function LandingBrandMarket({ live = [] }: { live?: PublicCard[] } = {}) 
 
   return (
     <>
-      {showLive ? null : (
-      <div className={styles.chips} role="group" aria-label={cat.filterLabel}>
+      <nav className={styles.chips} aria-label={cat.filterLabel}>
         {(["all", ...categoryOrder] as CategoryFilter[]).map((key) => (
-          <button key={key} type="button" aria-pressed={filter === key} className={filter === key ? styles.chipOn : undefined} onClick={() => setFilter(key)}>
+          <a key={key} href={storeHref(key)} className={key === "all" ? styles.chipOn : undefined}>
             <CategoryIcon type={key} /><span>{cat.categories[key]}</span>
-          </button>
+          </a>
         ))}
-      </div>
-      )}
+      </nav>
       <div className={styles.carousel}>
       <button type="button" className={styles.arrow} aria-label="السابق" onClick={() => step(-1)}><BrandIcon name="chevron" size={18} className={styles.chevPrev} /></button>
       <ul className={styles.cards} ref={row}>
@@ -85,14 +82,15 @@ export function LandingBrandMarket({ live = [] }: { live?: PublicCard[] } = {}) 
           return (
             <li key={p.id} className={styles.card}>
               <div className={styles.cardImg}>
-                <Image src={p.image} alt={copy.title} fill sizes="(max-width: 900px) 33vw, 260px" />
+                <Image src={p.image} alt="" fill sizes="(max-width: 900px) 33vw, 260px" />
+                <a href={storeHref(p.type)} className={styles.cardLink} aria-label={copy.title} />
                 <button type="button" className={styles.heart} aria-pressed={on} aria-label={copy.title} onClick={() => setFavs({ ...favs, [p.id]: !on })}>
                   <BrandIcon name="heart" size={26} fill={on ? "currentColor" : "none"} />
                 </button>
               </div>
               <div className={styles.cardBody}>
-                <div><strong>{copy.title}</strong><span>{nf.format(p.priceEgp)} <small>{t.currency}</small></span></div>
-                {isMarketplaceOrderingEnabled() ? <a href="/market" aria-label={cat.addToCart} className={styles.cartBtn}><BrandIcon name="cart" size={18} /></a> : null}
+                <div><strong><a href={storeHref(p.type)}>{copy.title}</a></strong><span>{nf.format(p.priceEgp)} <small>{t.currency}</small></span></div>
+                {isMarketplaceOrderingEnabled() ? <a href={storeHref(p.type)} aria-label={cat.addToCart} className={styles.cartBtn}><BrandIcon name="cart" size={18} /></a> : null}
               </div>
             </li>
           );

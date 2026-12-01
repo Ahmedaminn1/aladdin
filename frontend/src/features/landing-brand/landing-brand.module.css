@@ -123,8 +123,8 @@ a.registerItem:hover { background: color-mix(in srgb, var(--lb-cream) 60%, trans
 .marketHead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
 .marketHead > div { flex: 1 1 480px; display: flex; flex-direction: column; gap: 6px; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 6px; background: var(--lb-cream); border: 1px solid var(--lb-sand-line); border-radius: 999px; }
-.chips button { flex: 1 1 auto; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 9px 16px; border: 0; border-radius: 999px; background: transparent; color: var(--lb-ink); font-size: 14px; font-weight: 700; transition: background 0.25s, color 0.25s; }
-.chips button.chipOn { background: var(--lb-navy); color: var(--lb-cream); }
+.chips :is(button, a) { flex: 1 1 auto; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 9px 16px; border: 0; border-radius: 999px; background: transparent; color: var(--lb-ink); font-size: 14px; font-weight: 700; transition: background 0.25s, color 0.25s; }
+.chips :is(button, a).chipOn { background: var(--lb-navy); color: var(--lb-cream); }
 .carousel { display: flex; align-items: center; gap: 14px; }
 .carousel .cards { flex: 1; min-width: 0; }
 .arrow { flex: none; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--lb-sand); background: var(--lb-sand-soft); color: var(--lb-ink); display: flex; align-items: center; justify-content: center; }
@@ -235,7 +235,7 @@ a.registerItem:hover { background: color-mix(in srgb, var(--lb-cream) 60%, trans
   .faqImg { display: none; }
   .faqIntro { max-width: 260px; }
   .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
-  .chips button { flex: 1 0 auto; }
+  .chips :is(button, a) { flex: 1 0 auto; }
   .serviceItems { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 @media (max-width: 960px) {
@@ -303,8 +303,8 @@ a.registerItem:hover { background: color-mix(in srgb, var(--lb-cream) 60%, trans
   .market h2 { order: 2; font-size: 20px; line-height: 1.45; }
   .market .lead { display: none; }
   .market .chips { order: 3; flex-wrap: nowrap; overflow-x: auto; gap: 8px; padding: 2px 16px; margin-inline: -16px; background: none; border: 0; border-radius: 0; scrollbar-width: none; }
-  .market .chips button { flex: none; min-height: 40px; padding: 6px 14px; font-size: 13px; background: var(--lb-cream); }
-  .market .chips button.chipOn { background: var(--lb-navy); color: var(--lb-cream); }
+  .market .chips :is(button, a) { flex: none; min-height: 40px; padding: 6px 14px; font-size: 13px; background: var(--lb-cream); }
+  .market .chips :is(button, a).chipOn { background: var(--lb-navy); color: var(--lb-cream); }
   .market .carousel { order: 4; }
   .market .btnDark { order: 5; justify-content: center; min-height: 46px; border: 1.5px solid var(--lb-sand); background: color-mix(in srgb, var(--lb-cream) 40%, transparent); color: var(--lb-ink); font-size: 14.5px; }
   .devices { border-radius: 28px; flex-basis: 100%; }
@@ -358,3 +358,7 @@ a.registerItem:hover { background: color-mix(in srgb, var(--lb-cream) 60%, trans
 .cartAdd { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 0 12px; border: 0; border-radius: 12px; background: var(--lb-terra); color: var(--lb-cream); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
 .cartAdd:disabled { opacity: 0.55; cursor: not-allowed; }
 .cartAddDone { background: var(--lb-navy-2); }
+
+/* Sample-card image link (covers the photo; the heart sits above it). */
+.cardLink { position: absolute; inset: 0; z-index: 1; }
+.heart { z-index: 2; }

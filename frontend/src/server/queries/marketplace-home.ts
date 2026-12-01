@@ -31,5 +31,5 @@ export async function loadMarketplaceHomeData(facets: Facets, newest: PublicCard
   const cards = [...newest, ...rows.flatMap((r) => r.items), ...flashItems];
   const seen = new Map<string, string>();
   for (const card of cards) if (card.seller_official && card.seller_slug && !seen.has(card.seller_slug)) seen.set(card.seller_slug, card.seller_name);
-  return { content, categories: facets.categories, newest, rows, flashItems, showrooms: [...seen].slice(0, 12).map(([slug, name]) => ({ slug, name })), cards };
+  return { content, newest, rows, flashItems, showrooms: [...seen].slice(0, 12).map(([slug, name]) => ({ slug, name })), cards };
 }

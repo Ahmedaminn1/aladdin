@@ -25,6 +25,12 @@ export const heroAccordionSchema = z.object({
   hoverDelayMs: z.number().int().min(0).max(1000),
   pause: text(60),
   play: text(60),
+  collapsible: z.boolean(),
+  startIndex: z.number().int().min(0).max(4),
+  layout: z.enum(["auto", "horizontal", "vertical"]),
+  pointerMotion: z.boolean(),
+  radius: z.number().int().min(0).max(48),
+  gap: z.number().int().min(0).max(32),
   panels: z.array(heroPanelSchema).length(5),
 });
 

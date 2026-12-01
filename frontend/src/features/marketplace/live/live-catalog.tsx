@@ -8,7 +8,9 @@ import type { BuyerPlace, Facets, PublicPage, PublicSort } from "./public-contra
 import { PUBLIC_PAGE_SIZE } from "./public-contract";
 import type { Locale } from "../marketplace-types";
 import { fmtNum, liveCopy } from "./live-copy";
-import { ALL_PRODUCTS_TYPES, HERO_TYPES, typeCover } from "./type-covers";
+import { HERO_TYPES, typeCover } from "./type-covers";
+import { CategoryIcon } from "@/features/landing-marketplace/landing-marketplace-icons";
+import { categoryOrder, type CategoryFilter } from "@/features/landing-marketplace/landing-marketplace-content";
 import { deliveryCopy } from "./live-delivery-copy";
 import { PlacePicker } from "./place-picker";
 import { ProductCard } from "./product-card";
@@ -76,7 +78,7 @@ function Section({ title, open, count, children }: { title: string; open: boolea
  * option filters / counts come from `marketplace_public_facets`. Nothing here
  * invents products, offers, ratings or delivery promises.
  */
-export function LiveCatalog({ locale, dir, params, page, facets }: { locale: Locale; dir: "rtl" | "ltr"; params: CatalogParams; page: PublicPage | null; facets: Facets }) {
+export function LiveCatalog({ locale, dir, params, page, facets, afterStrip }: { locale: Locale; dir: "rtl" | "ltr"; params: CatalogParams; page: PublicPage | null; facets: Facets; afterStrip?: ReactNode }) {
   const t = liveCopy[locale];
   const d = deliveryCopy[locale];
   const router = useRouter();
@@ -131,46 +133,35 @@ export function LiveCatalog({ locale, dir, params, page, facets }: { locale: Loc
 
   const heroArt = HERO_TYPES.map(typeCover).filter((x): x is string => Boolean(x));
 
+  const allOn = !params.type && !params.category;
+  const pillKeys = new Set<string>(categoryOrder);
   const stripItems = [
     <button
       key="all"
       type="button"
-      className={`${store.stripItem} ${!params.type && !params.category ? store.stripItemActive : ""}`}
-      aria-pressed={!params.type && !params.category}
+      className={`${store.pill} ${allOn ? store.pillActive : ""}`}
+      aria-pressed={allOn}
       onClick={() => go({ type: "", category: "", attrs: {} })}
     >
-      <span className={`${store.stripMedia} ${store.stripMosaic}`}>
-        {ALL_PRODUCTS_TYPES.map((k) => {
-          const src = typeCover(k);
-          return src ? (
-            <span key={k} className={store.mosaicCell}>
-              <Image src={src} alt="" fill unoptimized sizes="60px" />
-            </span>
-          ) : null;
-        })}
-      </span>
+      <CategoryIcon type="all" />
       <span>{t.allProducts}</span>
     </button>,
     ...types.map((ty) => {
-      const src = typeCover(ty.key);
       const on = params.type === ty.key;
       return (
         <button
           key={ty.key}
           type="button"
-          className={`${store.stripItem} ${on ? store.stripItemActive : ""}`}
+          className={`${store.pill} ${on ? store.pillActive : ""}`}
           aria-pressed={on}
           onClick={() => go({ type: ty.key, category: ty.category, attrs: {} })}
         >
-          <span className={store.stripMedia}>{src ? <Image src={src} alt="" fill unoptimized sizes="120px" /> : <PackageIcon size={26} aria-hidden="true" />}</span>
-          <span>
-            {name(ty, locale)} <span className="text-[var(--stone)]">({fmtNum(ty.count, locale)})</span>
-          </span>
+          {pillKeys.has(ty.key) ? <CategoryIcon type={ty.key as CategoryFilter} /> : <PackageIcon size={22} aria-hidden="true" />}
+          <span>{name(ty, locale)}</span>
         </button>
       );
     }),
   ];
-  const stripRows = [stripItems.slice(0, Math.ceil(stripItems.length / 2)), stripItems.slice(Math.ceil(stripItems.length / 2))];
 
   return (
     <div className={styles.browser} dir={dir}>
@@ -201,14 +192,12 @@ export function LiveCatalog({ locale, dir, params, page, facets }: { locale: Loc
         </div>
       </section>
 
-      {/* Every type is visible at once: two centred rows (the second is the shorter one), wrapping further on narrow screens — nothing scrolls out of sight. */}
-      <div className={store.stripRows} role="group" aria-label={t.categories}>
-        {stripRows.map((row, i) => (
-          <div key={i} className={store.stripRow}>
-            {row}
-          </div>
-        ))}
+      {/* One pill bar with an icon per type (same look as the landing market section); scrolls sideways on narrow screens. */}
+      <div className={store.pillBar} role="group" aria-label={t.categories}>
+        {stripItems}
       </div>
+
+      {afterStrip}
 
       <div className={store.body}>
         <aside className={store.side} aria-label={t.filters}>
