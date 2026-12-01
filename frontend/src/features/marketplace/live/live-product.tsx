@@ -1,5 +1,6 @@
 "use client";
 
+import { RecentlyViewedTracker } from "../../marketplace-home/recently-viewed";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { ChevronLeftIcon, ChevronRightIcon, PackageIcon } from "@/components/ui/icons";
@@ -55,6 +56,7 @@ export function LiveProduct({ product, terms = null, place = null }: { product: 
 
   return (
     <div className={styles.detail}>
+      <RecentlyViewedTracker slug={product.slug} name={label(product, locale)} />
       <nav className={styles.crumbs} aria-label={t.back}>
         <Link href="/market">{t.back}</Link>
         <Sep size={14} className={v2.crumbIcon} aria-hidden="true" />

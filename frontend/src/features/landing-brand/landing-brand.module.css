@@ -10,9 +10,14 @@
   --lb-navy-3: color-mix(in srgb, var(--lb-navy) 84%, var(--lb-cream));
   --lb-sand-soft: color-mix(in srgb, var(--lb-sand) 45%, var(--lb-cream));
   --lb-sand-line: color-mix(in srgb, var(--lb-sand) 80%, var(--lb-cream));
-  --lb-terra-text: color-mix(in srgb, var(--lb-terra) 62%, var(--lb-navy));
+  --lb-terra-text: var(--landing-accent-text);
   --lb-ink: var(--lb-navy);
-  --lb-ink-2: color-mix(in srgb, var(--lb-navy) 72%, var(--lb-cream));
+  --lb-ink-2: var(--landing-muted);
+  --lb-raised: var(--landing-raised);
+  --lb-success: var(--landing-success);
+  --lb-warning: var(--landing-warning);
+  --lb-danger: var(--landing-danger);
+  --lb-control-border: var(--landing-control-border);
   --lb-shadow-sm: 0 4px 18px color-mix(in srgb, var(--lb-navy) 8%, transparent);
   --lb-shadow-lg: 0 22px 44px color-mix(in srgb, var(--lb-navy) 16%, transparent);
   --lb-font: var(--font-hurme), var(--font-bukra), system-ui, sans-serif;
@@ -103,7 +108,7 @@ a.registerItem:hover { background: color-mix(in srgb, var(--lb-cream) 60%, trans
 .pills i { flex: none; width: 46px; height: 46px; border-radius: 50%; background: var(--lb-cream); color: var(--lb-terra); display: flex; align-items: center; justify-content: center; }
 
 /* ---- roles ---- */
-.roles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; }
+.roles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 22px; }
 .role { display: flex; flex-direction: column; overflow: hidden; border-radius: 18px; background: var(--lb-cream); border: 1px solid var(--lb-sand-line); box-shadow: var(--lb-shadow-sm); transition: transform 0.3s, box-shadow 0.3s; }
 .role:hover { transform: translateY(-6px); box-shadow: 0 22px 44px color-mix(in srgb, var(--lb-navy) 16%, transparent); }
 .roleImg { position: relative; height: 110px; }
@@ -182,13 +187,22 @@ a.registerItem:hover { background: color-mix(in srgb, var(--lb-cream) 60%, trans
 
 /* ---- partners / faq / cta ---- */
 .partnersWrap { padding: 0 24px; }
-.partners {  margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 28px; padding: 22px 44px; border-radius: 24px; background: var(--lb-sand-soft); }
+.partners { margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 28px; padding: 22px 44px; border-radius: 24px; background: var(--lb-sand-soft); }
 .partners > div:first-child { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
 .partners p { max-width: 320px; font-size: 13px; line-height: 1.7; color: var(--lb-ink-2); }
-.marquee { flex: 1 1 480px; min-width: 0; overflow: hidden; direction: ltr; -webkit-mask-image: linear-gradient(90deg, transparent 0, var(--lb-navy) 6%, var(--lb-navy) 94%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0, var(--lb-navy) 6%, var(--lb-navy) 94%, transparent 100%); }
-.track { display: flex; align-items: center; width: max-content; animation: marquee 28s linear infinite; }
-.track span { margin-inline-end: 56px; font-size: 22px; font-weight: 800; letter-spacing: 1px; color: var(--lb-ink-2); }
-@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.marquee { --partner-gap: 56px; flex: 1 1 480px; min-width: 0; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent 0, var(--lb-navy) 6%, var(--lb-navy) 94%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0, var(--lb-navy) 6%, var(--lb-navy) 94%, transparent 100%); }
+.marqueeStatic { overflow: visible; -webkit-mask-image: none; mask-image: none; }
+.track { display: flex; align-items: center; width: max-content; will-change: transform; }
+.marqueeStatic .track { width: 100%; }
+.trackAnimated { animation: marqueeShift var(--marquee-duration, 28s) linear infinite; }
+.marquee:hover .trackAnimated, .marquee:focus-within .trackAnimated { animation-play-state: paused; }
+.marqueeGroup { flex: none; display: flex; align-items: center; gap: var(--partner-gap); padding-inline-end: var(--partner-gap); }
+.marqueeGroupStatic { flex-wrap: wrap; justify-content: center; width: 100%; gap: 16px 32px; padding-inline-end: 0; }
+.partnerItem { flex: none; display: inline-flex; align-items: center; justify-content: center; }
+.partnerLink { display: inline-flex; align-items: center; justify-content: center; min-height: 36px; border-radius: 8px; }
+.partnerName { white-space: nowrap; font-size: 22px; font-weight: 800; letter-spacing: 1px; color: var(--lb-ink-2); }
+.partnerLogo { display: block; height: 32px; width: auto; max-width: 140px; object-fit: contain; }
+@keyframes marqueeShift { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(var(--marquee-shift, 0px), 0, 0); } }
 .faq { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 28px; padding-top: 64px; padding-bottom: 60px; }
 .faqIntro { flex: 0 0 auto; max-width: 230px; display: flex; flex-direction: column; gap: 8px; }
 .faqIntro p { font-size: 14px; line-height: 1.8; color: var(--lb-ink-2); }
@@ -314,8 +328,10 @@ a.registerItem:hover { background: color-mix(in srgb, var(--lb-cream) 60%, trans
   .partners > div:first-child { display: block; }
   .partners h2 { font-size: 13.5px; line-height: 1.5; color: var(--lb-terra-text); font-weight: 700; }
   .partners p { display: none; }
-  .marquee { flex: none; padding: 14px 0; border-radius: 18px; background: var(--lb-sand-soft); }
-  .track span { margin-inline-end: 38px; font-size: 13px; letter-spacing: 0.5px; }
+  .marquee { --partner-gap: 38px; flex: none; padding: 14px 0; border-radius: 18px; background: var(--lb-sand-soft); }
+  .marqueeStatic { padding: 14px 16px; }
+  .partnerName { font-size: 13px; letter-spacing: 0.5px; }
+  .partnerLogo { height: 24px; max-width: 110px; }
   .marketHead, .marketHead > div { display: contents; }
   .marketHead .eyebrow { order: 1; font-size: 13.5px; }
   .market h2 { order: 2; font-size: 20px; line-height: 1.45; }
@@ -348,6 +364,10 @@ a.registerItem:hover { background: color-mix(in srgb, var(--lb-cream) 60%, trans
 }
 @media (prefers-reduced-motion: reduce) {
   .track, .videoBtn i { animation: none; }
+  .marquee { overflow: visible; -webkit-mask-image: none; mask-image: none; }
+  .track { width: 100%; transform: none !important; }
+  .marqueeGroup { flex-wrap: wrap; justify-content: center; width: 100%; gap: 16px 32px; padding-inline-end: 0; }
+  .marqueeGroup[aria-hidden="true"] { display: none; }
   .role, .btnLight, .btnOutline, .btnDark { transition: none; }
 }
 

@@ -135,6 +135,17 @@
   --landing-sand: #d8c7a6;
   --landing-terra: #b96f52;
   --landing-cream: #f2e9d8;
+  /* Supporting colours (Change Proposal §15). One definition; features read these, never raw hex. */
+  --landing-accent-text: #8e4a31;
+  --landing-raised: #fbf6ec;
+  --landing-navy-raised: #0f2a44;
+  --landing-muted: #4f5f72;
+  --landing-success: #265a42;
+  --landing-warning: #7a4f0e;
+  --landing-danger: #a8321f;
+  --landing-control-border: #8f7f63;
+  /* Spacing scale (§16): 4, 8, 12, 16, 24, 32, 48, 64, 96 px. */
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px; --space-6: 32px; --space-7: 48px; --space-8: 64px; --space-9: 96px;
 
   --quartz: #f4f3f0;
   --quartz-raised: #fdfcfb;
