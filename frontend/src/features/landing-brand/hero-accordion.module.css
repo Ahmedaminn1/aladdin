@@ -15,17 +15,18 @@
 .header span { font-size: 15px; writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; }
 
 .body { display: none; }
-.panel[data-open] .dock { align-items: stretch; padding: var(--space-5, 24px) var(--space-6, 32px) var(--space-6, 32px); background: var(--lb-navy); }
+.panel[data-open] .dock { animation: dockIn 0.6s ease both; align-items: stretch; padding: var(--space-5, 24px) var(--space-6, 32px) var(--space-6, 32px); background: var(--lb-navy); }
 .panel[data-open] .header { flex-direction: row; align-self: flex-start; gap: 0; margin: 0 0 var(--space-3, 12px); padding: 0; background: transparent; pointer-events: none; }
 .panel[data-open] .header b { color: var(--lb-sand); }
 .panel[data-open] .header b::after { content: "·"; margin-inline: var(--space-2, 8px); }
 .panel[data-open] .header span { writing-mode: horizontal-tb; transform: none; font-size: var(--brand-text-caption, 13px); letter-spacing: 0.04em; }
-.panel[data-open] .body { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-3, 12px); max-width: 520px; animation: reveal 0.4s ease both; }
+.panel[data-open] .body { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-3, 12px); max-width: 520px; animation: reveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both; }
 .body h2 { margin: 0; font-size: clamp(24px, 2.6vw, var(--brand-text-page, 36px)); line-height: 1.4; font-weight: 800; }
 .body p { margin: 0; font-size: var(--brand-text-body, 16px); line-height: var(--brand-leading-body-ar, 1.9); }
 .cta { display: inline-flex; align-items: center; min-height: 48px; padding: 0 var(--space-5, 24px); border-radius: var(--brand-radius-md, 12px); background: var(--landing-accent-text); color: var(--lb-cream); font-size: 15px; font-weight: 800; text-decoration: none; }
 .cta:hover { background: color-mix(in srgb, var(--landing-accent-text) 88%, var(--lb-navy)); }
-@keyframes reveal { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes dockIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes reveal { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 .header:focus-visible, .cta:focus-visible, .toggle:focus-visible { outline: 3px solid var(--lb-sand); outline-offset: 2px; }
 
 /* Autoplay control: a progress circle around the pause / play glyph, over the top corner of the row. */
@@ -38,8 +39,8 @@
 .toggle:disabled { opacity: 0.5; cursor: default; }
 /* The open panel always shows its counting timer; the others show theirs only on hover or focus. Touch screens have no hover, so
  * there it stays visible on the open panel (the autoplay pause control must remain reachable). */
-.toggle { opacity: 0; transition: opacity 0.2s ease; }
-.panel:hover .toggle, .panel:focus-within .toggle, .panel[data-open] .toggle { opacity: 1; }
+.toggle { opacity: 0; transform: scale(0.85); transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+.panel:hover .toggle, .panel:focus-within .toggle, .panel[data-open] .toggle { opacity: 1; transform: none; }
 .panel .toggle:disabled { opacity: 0.5; }
 @media (hover: none) { .panel[data-open] .toggle { opacity: 1; } }
 @keyframes ring { from { stroke-dashoffset: 94.25; } to { stroke-dashoffset: 0; } }
@@ -47,7 +48,9 @@
 /* Forced layouts. `auto` follows the phone rules below; `vertical` stacks at every width. */
 .root[data-layout="vertical"] .track { flex-direction: column; height: auto; }
 .root[data-layout="vertical"] .panel { flex: none; height: 64px; --panel-r: var(--brand-radius-lg, 20px); border-radius: var(--panel-r); transition: height 0.5s cubic-bezier(0.65, 0, 0.35, 1); }
-.root[data-layout="vertical"] .panel[data-open] { height: 420px; }
+.root[data-layout="vertical"] .panel[data-open] { height: auto; }
+.root[data-layout="vertical"] .panel[data-open]::before { content: ""; display: block; aspect-ratio: 4 / 3; }
+.root[data-layout="vertical"] .panel[data-open] .dock { position: relative; }
 .root[data-layout="vertical"] .header { flex-direction: row; gap: var(--space-2, 8px); margin: var(--space-2, 8px); padding: var(--space-3, 12px) var(--space-4, 16px); }
 .root[data-layout="vertical"] .header span { writing-mode: horizontal-tb; transform: none; font-size: var(--brand-text-body, 16px); }
 .root[data-layout="vertical"] .dock { inset-block: auto 0; align-items: flex-start; }
@@ -58,7 +61,10 @@
   .root:not([data-layout="horizontal"]) .track { flex-direction: column; height: auto; gap: var(--space-2, 8px); }
   .toggle { width: 40px; height: 40px; inset-block-start: 12px; }
   .root:not([data-layout="horizontal"]) .panel { flex: none; height: 64px; --panel-r: var(--brand-radius-lg, 20px); border-radius: var(--panel-r); transition: height 0.5s cubic-bezier(0.65, 0, 0.35, 1); }
-  .root:not([data-layout="horizontal"]) .panel[data-open] { height: 420px; }
+  /* The open panel is a photo on top and the navy text card below it (not over it), so the photo is not cut by the card. */
+  .root:not([data-layout="horizontal"]) .panel[data-open] { height: auto; }
+  .root:not([data-layout="horizontal"]) .panel[data-open]::before { content: ""; display: block; aspect-ratio: 4 / 3; }
+  .root:not([data-layout="horizontal"]) .panel[data-open] .dock { position: relative; }
   .header { flex-direction: row; gap: var(--space-2, 8px); margin: var(--space-2, 8px); padding: var(--space-3, 12px) var(--space-4, 16px); }
   .header span { writing-mode: horizontal-tb; transform: none; font-size: var(--brand-text-body, 16px); }
   .dock { inset-block: auto 0; align-items: flex-start; }
@@ -69,7 +75,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .panel, .img, .panel[data-open] .img, .panel[data-open] .body { transition: none; animation: none; }
+  .panel, .img, .panel[data-open] .img, .panel[data-open] .body, .panel[data-open] .dock, .toggle { transition: none; animation: none; }
   .panel[data-open] .img { transform: scale(1.06); }
   .ring { animation: none; }
 }
