@@ -40,6 +40,7 @@ export function AudiencePage({ slug, signedIn = false, content = AUDIENCE_PAGES[
         <section className={styles.block} aria-label="ملخص">
           <dl className={styles.facts}>
             <div><dt>لمن؟</dt><dd>{content.whoFor}</dd></div>
+            <div><dt>نوع الحساب</dt><dd>{accounts.map((a) => a.title).join(" · ")}</dd></div>
             <div><dt>احتياجهم</dt><dd>{content.need}</dd></div>
             <div><dt>ماذا يحصلون عليه</dt><dd>{content.gets}</dd></div>
           </dl>
@@ -59,8 +60,8 @@ export function AudiencePage({ slug, signedIn = false, content = AUDIENCE_PAGES[
               <li key={a.choiceKey}>
                 <h3>{a.title}</h3>
                 <p>{a.body}</p>
-                {isChoiceComingSoon(a.choiceKey) ? <small>التسجيل لهذا النوع يفتح قريبًا.</small> : null}
-                <a className={landing.btnDark} href={signedIn ? "/home" : signUpHref(a.choiceKey)}>{signedIn ? "حسابي" : `سجّل كـ ${a.title}`}</a>
+                {isChoiceComingSoon(a.choiceKey) ? <span className={styles.badgePending}>التسجيل يفتح قريبًا</span> : null}
+                <a className={styles.btnAccent} href={signedIn ? "/home" : signUpHref(a.choiceKey)}>{signedIn ? "حسابي" : `سجّل كـ ${a.title}`}</a>
               </li>
             ))}
           </ul>
@@ -96,7 +97,7 @@ export function AudiencePage({ slug, signedIn = false, content = AUDIENCE_PAGES[
         <section className={styles.final}>
           <h2>{content.title}</h2>
           <p>{content.intro}</p>
-          <a className={landing.btnLight} href={joinHref}>{signedIn ? "حسابي" : content.cta}</a>
+          <a className={styles.btnLight} href={joinHref}>{signedIn ? "حسابي" : content.cta}</a>
         </section>
       </main>
 
