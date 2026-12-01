@@ -12,6 +12,7 @@ import { PartnersMarquee } from "./partners-marquee";
 import { MarketplaceImagesProvider } from "../marketplace/live/image-urls";
 import type { PublicCard } from "../marketplace/live/public-contract";
 import type { MarketplaceImageMap } from "@/lib/storage/marketplace-images";
+import { AUDIENCES } from "@/lib/taxonomy/audiences";
 import { HeroAccordion } from "./hero-accordion";
 import { AUDIENCE_CARDS, HERO_ACCORDION } from "./landing-sections";
 import styles from "./landing-brand.module.css";

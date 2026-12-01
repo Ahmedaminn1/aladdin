@@ -109,13 +109,14 @@ a.registerItem:hover { background: color-mix(in srgb, var(--lb-cream) 60%, trans
 
 /* ---- roles ---- */
 .roles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 22px; }
-.role { display: flex; flex-direction: column; overflow: hidden; border-radius: 18px; background: var(--lb-cream); border: 1px solid var(--lb-sand-line); box-shadow: var(--lb-shadow-sm); transition: transform 0.3s, box-shadow 0.3s; }
+.role { display: flex; flex-direction: column; overflow: hidden; border-radius: var(--brand-radius-lg); background: var(--lb-raised); border: 1px solid var(--lb-sand-line); transition: transform 0.3s, box-shadow 0.3s; }
 .role:hover { transform: translateY(-6px); box-shadow: 0 22px 44px color-mix(in srgb, var(--lb-navy) 16%, transparent); }
 .roleImg { position: relative; height: 110px; }
 .roleImg img { object-fit: cover; }
 .roleImg i { position: absolute; inset-block-start: 14px; inset-inline-start: 18px; width: 46px; height: 46px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--lb-cream); border: 1px solid var(--lb-sand); color: var(--lb-terra); }
 .roleBody { display: flex; flex: 1; flex-direction: column; gap: 8px; padding: 18px 22px 20px; }
-.roleBody h3 { font-size: 18px; font-weight: 800; }
+.roleBody h3 { font-size: var(--brand-text-card); line-height: var(--brand-leading-card); font-weight: 800; }
+.roleTypes { font-size: var(--brand-text-caption); line-height: var(--brand-leading-caption); color: var(--lb-ink-2); }
 .roleBody p { flex: 1; font-size: 14px; line-height: 1.85; color: var(--lb-ink-2); }
 .more { display: inline-flex; align-items: center; gap: 6px; padding-top: 10px; font-size: 14px; font-weight: 700; color: var(--lb-terra-text); }
 .flip { transform: scaleX(1); }
