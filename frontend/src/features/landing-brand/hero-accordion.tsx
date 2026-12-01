@@ -81,30 +81,31 @@ export function HeroAccordion({ content, priorityImage = false }: { content: Her
           return (
             <li key={panel.id} className={styles.panel} data-open={open || undefined}>
               <Image src={panel.image.src} alt={open ? panel.image.alt : ""} fill sizes="(max-width: 700px) 100vw, 60vw" className={styles.img} priority={priorityImage && index === 0} />
-              <span className={styles.shade} aria-hidden="true" />
-              <button
-                type="button"
-                id={buttonId}
-                ref={(node) => { headers.current[index] = node; }}
-                className={styles.header}
-                aria-expanded={open}
-                aria-controls={regionId}
-                onClick={() => { clearHover(); setActive(index); }}
-                onKeyDown={(event) => onKeyDown(event, index)}
-                onPointerEnter={(event) => {
-                  if (event.pointerType !== "mouse" || open) return;
-                  clearHover();
-                  hoverTimer.current = setTimeout(() => setActive(index), content.hoverDelayMs);
-                }}
-                onPointerLeave={clearHover}
-              >
-                <b aria-hidden="true">{String(index + 1).padStart(2, "0")}</b>
-                <span>{panel.title}</span>
-              </button>
-              <div id={regionId} role="region" aria-labelledby={buttonId} className={styles.body} inert={!open}>
-                <h2>{panel.headline}</h2>
-                <p>{panel.body}</p>
-                <a className={styles.cta} href={panel.cta.href} tabIndex={open ? 0 : -1}>{panel.cta.label}</a>
+              <div className={styles.dock}>
+                <button
+                  type="button"
+                  id={buttonId}
+                  ref={(node) => { headers.current[index] = node; }}
+                  className={styles.header}
+                  aria-expanded={open}
+                  aria-controls={regionId}
+                  onClick={() => { clearHover(); setActive(index); }}
+                  onKeyDown={(event) => onKeyDown(event, index)}
+                  onPointerEnter={(event) => {
+                    if (event.pointerType !== "mouse" || open) return;
+                    clearHover();
+                    hoverTimer.current = setTimeout(() => setActive(index), content.hoverDelayMs);
+                  }}
+                  onPointerLeave={clearHover}
+                >
+                  <b aria-hidden="true">{String(index + 1).padStart(2, "0")}</b>
+                  <span>{panel.title}</span>
+                </button>
+                <div id={regionId} role="region" aria-labelledby={buttonId} className={styles.body} inert={!open}>
+                  <h2>{panel.headline}</h2>
+                  <p>{panel.body}</p>
+                  <a className={styles.cta} href={panel.cta.href} tabIndex={open ? 0 : -1}>{panel.cta.label}</a>
+                </div>
               </div>
             </li>
           );
