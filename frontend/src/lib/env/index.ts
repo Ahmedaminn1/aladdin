@@ -139,6 +139,14 @@ export function isMarketplaceOrderingEnabled(): boolean {
   return process.env.NEXT_PUBLIC_MARKETPLACE_ORDERING === "true";
 }
 
+/**
+ * Sample campaign content of the Marketplace home (offers, countdown, sample cards), for local design review only.
+ * It needs the exact value "true" AND a non-production build, so a deployed site can never show invented offers.
+ */
+export function isMarketplaceDemoEnabled(): boolean {
+  return process.env.NODE_ENV !== "production" && process.env.NEXT_PUBLIC_MARKETPLACE_DEMO === "true";
+}
+
 export function readPublicEnv(): PublicEnv {
   return parsePublicEnv({
     NEXT_PUBLIC_APP_ENV: process.env.NEXT_PUBLIC_APP_ENV,

@@ -56,7 +56,7 @@ export function LiveProduct({ product, terms = null, place = null }: { product: 
 
   return (
     <div className={styles.detail}>
-      <RecentlyViewedTracker slug={product.slug} name={label(product, locale)} />
+      <RecentlyViewedTracker slug={product.slug} name={label(product, locale)} imageId={product.cover_image_id} priceEgp={variant ? Number(variant.price_egp) : null} />
       <nav className={styles.crumbs} aria-label={t.back}>
         <Link href="/market">{t.back}</Link>
         <Sep size={14} className={v2.crumbIcon} aria-hidden="true" />

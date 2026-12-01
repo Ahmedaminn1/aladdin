@@ -21,5 +21,7 @@ describe("marketplace home schedule", () => {
     expect(DEFAULT_MARKETPLACE_HOME.campaignHero).toBeNull();
     expect(DEFAULT_MARKETPLACE_HOME.flash).toBeNull();
     expect(DEFAULT_MARKETPLACE_HOME.collectionBanner).toBeNull();
+    expect(DEFAULT_MARKETPLACE_HOME.percentBanner).toBeNull();
+    expect(DEFAULT_MARKETPLACE_HOME.newsletter).toBeNull();
   });
 });
