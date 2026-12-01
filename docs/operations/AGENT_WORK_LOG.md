@@ -1,3 +1,41 @@
+## 2026-12-01 - PR 320 review fixes
+
+- A non-default sort now opens the catalog instead of the storefront home.
+- The Phosphor exception is recorded in `design/icons/README.md`, `design/CHANGELOG.md`, `frontend/AGENTS.md` and the UI/UX guide, closing the policy conflict noted below.
+
+## 2026-12-01 - /market categories, hover panels and category pages (local demo)
+
+- Footer keeps only the social links in use and drops the four entries without a page. Newsletter band and "See All" pill matched to the owner's pictures.
+- Demo categories are now the owner's 15 product types, each with a hover panel. The "All categories" pill is removed.
+- Category page redesigned after the reference: categories in a menu beside the logo, lead banner with up to 3 products, offer tiles, top picks, flash sales, filtered list.
+- Checked: tsc, marketplace Vitest, Arabic desktop in the browser. Not checked: mobile, English. Only 4 types have sample products. A signed-in viewer can now sign out from the account menu.
+
+## 2026-12-01 - /market sections matched to the owner's close-ups; new hero photo
+- Percentage banner (layered wave), recently-viewed cards, deals strip, campaign hero (arch, hourglass), two-tone icons (`market-icons.tsx`), taller category cards.
+- New `home/hero-lounge.webp` generated on Higgsfield (Seedream 5.0 lite, Unlimited mode, no credits) replaces `hero.webp`.
+- Checks: typecheck passed; market home tests passed before the hero photo change; viewed on desktop in Arabic only. Not committed.
+
+## 2026-12-01 - Flash deals band matched to the owner's close-up
+- Terracotta band (brand colour, not the picture's orange), one-line title, countdown with separators, shorter cards with a framed photo, `--danger` red for the discount mark and price. Styling only plus the countdown separators. Typecheck and market tests passed; viewed at 1460, 1024 and mobile width. Not committed.
+
+## 2026-12-01 - /market brought close to the reference picture, with generated photos
+- 18 sample images generated on Higgsfield (owner's account, Seedream 5.0 lite, Unlimited mode, no credits) and added, resized, under `public/assets/pages/marketplace/home/` (about 1.2 MB). They illustrate the local demo only; they are not real products.
+- Layout: two-tone campaign hero, offer glyphs, filled shortcut tiles, curved percentage panel, two-line cards, account and help menus, text directly on the collection banner, the picture's eight categories.
+- Demo only, with no backend: wishlist hearts (forgotten on reload), FAQs / Shipping / Wishlist / Bulk orders as plain text, social marks without links.
+- Checks: typecheck passed, lint 0 errors. Full suite 5687 passed, 3 failed (returnability toggle and two image quality-step tests); those three files pass when run alone with the market tests (401 passed). Viewed locally in Arabic, English and mobile width. Not committed.
+
+## 2026-12-01 - Owner's Aladdin Design System applied to /market
+- Source: the owner's "Aladdin Design System" artifact (v2.0.0). On `/market` only: Hurme + Bukra (already in the repo), Phosphor icons in the new header and home, brand mark files, radii 8/12/20/32, card shadows, weights up to 700, 2px focus ring, sunk search field.
+- New dependency `@phosphor-icons/react` 2.1.10 (MIT), approved by the owner. It conflicts with `frontend/AGENTS.md` and `design/GOVERNANCE.md` (Lucide only); those documents are not changed yet.
+- Arabic marketplace numbers and delivery dates now use Western digits (also cart and product pages). Orders, returns and checkout dates are unchanged.
+- Not applied: dark mode (the market stays forced light) and React Aria. Open: web licence for the two commercial fonts.
+- Checks: typecheck passed, lint 0 errors, market tests 379 passed. Full suite: 5688 passed, 1 timing failure in `own-products-ui` that passes alone, plus the `/market` page test, fixed afterwards. Viewed locally in Arabic, English and mobile width. Not committed.
+
+## 2026-12-01 - /market home restyled to the owner's reference picture
+- New storefront header, home sections and footer on `/market` (brand palette, owner's choice). The filtered catalog moved to `/market?view=all` and any search or filter. Product, cart and order pages keep the old frame.
+- Sample offers and cards show only with `NEXT_PUBLIC_MARKETPLACE_DEMO="true"` in a non-production build; otherwise empty sections are omitted.
+- Not built (no backend or data): wishlist hearts, newsletter subscription, discounts, vouchers, reward points, FAQ / shipping pages, social links. Not committed.
+
 ## 2026-11-30 - PR #317 merged; open PRs brought up to date
 - Merge commit `7e03a318` on the owner's approval after all checks passed. Nothing applied or deployed. #296 still conflicts.
 

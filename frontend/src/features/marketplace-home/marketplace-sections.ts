@@ -15,10 +15,15 @@ export type Schedule = { startsAt?: string; endsAt?: string };
 export type Localized = { ar: string; en: string };
 
 export type DealsBar = Schedule & { text: Localized; href: string };
-export type CampaignHero = Schedule & { eyebrow: Localized; title: Localized; body: Localized; cta: Localized; href: string; image: { src: string; alt: Localized } };
-export type Shortcut = { id: string; label: Localized; href: string };
+export type CampaignHero = Schedule & { eyebrow: Localized; title: Localized; body: Localized; cta: Localized; href: string; image: { src: string; alt: Localized }; offers?: SideOffer[] };
+export type SideOffer = { id: string; title: Localized; body: Localized; href: string; icon?: "stock" | "home" };
+export type ShortcutIcon = "deals" | "flash" | "discount" | "play" | "voucher" | "reward" | "pros" | "all" | "cart" | "orders" | "returns";
+export type Shortcut = { id: ShortcutIcon; label: Localized; href: string };
+export type PercentBanner = Schedule & { lead: Localized; percent: number; off: Localized; body: Localized; cta: Localized; href: string; images: string[] };
+/** No subscription backend exists yet, so this appears only when content publishes it. */
+export type Newsletter = { title: Localized; body: Localized };
 /** A time-boxed featured rail: real catalog products of one category, with a countdown to `endsAt`. */
-export type FlashWindow = { title: Localized; categoryKey: string; endsAt: string; startsAt?: string };
+export type FlashWindow = { title: Localized; body?: Localized; categoryKey: string; endsAt: string; startsAt?: string };
 export type CollectionBanner = Schedule & { title: Localized; body: Localized; cta: Localized; href: string; image: { src: string; alt: Localized } };
 
 export type MarketplaceHomeContent = {
@@ -27,19 +32,23 @@ export type MarketplaceHomeContent = {
   shortcuts: Shortcut[];
   flash: FlashWindow | null;
   collectionBanner: CollectionBanner | null;
+  percentBanner: PercentBanner | null;
+  newsletter: Newsletter | null;
 };
 
 export const DEFAULT_MARKETPLACE_HOME: MarketplaceHomeContent = {
   dealsBar: null,
   campaignHero: null,
   shortcuts: [
-    { id: "all", label: { ar: "كل المنتجات", en: "All products" }, href: "/market#catalog" },
+    { id: "all", label: { ar: "كل المنتجات", en: "All products" }, href: "/market?view=all" },
     { id: "cart", label: { ar: "السلة", en: "Cart" }, href: "/market/cart" },
     { id: "orders", label: { ar: "طلباتي", en: "My orders" }, href: "/market/orders" },
     { id: "returns", label: { ar: "المرتجعات", en: "Returns" }, href: "/market/returns" },
   ],
   flash: null,
   collectionBanner: null,
+  percentBanner: null,
+  newsletter: null,
 };
 
 /** True while `now` is inside the (open-ended) window. Invalid dates never activate a surface. */

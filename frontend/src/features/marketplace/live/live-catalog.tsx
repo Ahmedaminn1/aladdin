@@ -34,6 +34,8 @@ export type CatalogParams = {
   place: BuyerPlace | null;
   /** attribute key → option keys */
   attrs: Record<string, string[]>;
+  /** "all" keeps an unfiltered catalog on the catalog: plain `/market` is the storefront home */
+  view?: "all";
 };
 
 export function catalogHref(p: CatalogParams, patch: Partial<CatalogParams> = {}) {
@@ -54,7 +56,8 @@ export function catalogHref(p: CatalogParams, patch: Partial<CatalogParams> = {}
   for (const [k, v] of Object.entries(n.attrs)) if (v.length) sp.set(`f.${k}`, v.join(","));
   if (n.page > 1) sp.set("page", String(n.page));
   const s = sp.toString();
-  return s ? `/market?${s}` : "/market";
+  if (s) return `/market?${s}`;
+  return n.view ? `/market?view=${n.view}` : "/market";
 }
 
 const name = (o: { name_ar: string; name_en: string }, locale: Locale) => (locale === "ar" ? o.name_ar : o.name_en) || o.name_ar || o.name_en;
@@ -78,7 +81,8 @@ function Section({ title, open, count, children }: { title: string; open: boolea
  * option filters / counts come from `marketplace_public_facets`. Nothing here
  * invents products, offers, ratings or delivery promises.
  */
-export function LiveCatalog({ locale, dir, params, page, facets, afterStrip }: { locale: Locale; dir: "rtl" | "ltr"; params: CatalogParams; page: PublicPage | null; facets: Facets; afterStrip?: ReactNode }) {
+/** `bare`: the page frame already has the search box and the category bar, so the hero and the pill bar are left out. */
+export function LiveCatalog({ locale, dir, params, page, facets, bare = false }: { locale: Locale; dir: "rtl" | "ltr"; params: CatalogParams; page: PublicPage | null; facets: Facets; bare?: boolean }) {
   const t = liveCopy[locale];
   const d = deliveryCopy[locale];
   const router = useRouter();
@@ -165,6 +169,8 @@ export function LiveCatalog({ locale, dir, params, page, facets, afterStrip }: {
 
   return (
     <div className={styles.browser} dir={dir}>
+      {bare ? <h1 className={store.srOnly}>{t.title}</h1> : (
+      <>
       <section className={store.hero} dir={dir} aria-labelledby="mp-hero-title">
         <div className={store.heroText}>
           <h1 id="mp-hero-title" className={store.heroTitle}>{t.title}</h1>
@@ -197,7 +203,8 @@ export function LiveCatalog({ locale, dir, params, page, facets, afterStrip }: {
         {stripItems}
       </div>
 
-      {afterStrip}
+      </>
+      )}
 
       <div className={store.body}>
         <aside className={store.side} aria-label={t.filters}>
@@ -308,7 +315,7 @@ export function LiveCatalog({ locale, dir, params, page, facets, afterStrip }: {
             </label>
 
             <div className={store.sideActions}>
-              <button type="button" className={store.resetBtn} disabled={!filtered} onClick={() => router.push(pathname, { scroll: false })}>
+              <button type="button" className={store.resetBtn} disabled={!filtered} onClick={() => router.push(params.view ? `${pathname}?view=${params.view}` : pathname, { scroll: false })}>
                 {t.reset}
               </button>
             </div>

@@ -9,6 +9,13 @@ Each entry uses: Added · Changed · Fixed · Deprecated · Removed · Migration
 
 ---
 
+## 1.2.1 — 2026-12-01 — Storefront icon exception
+
+### Changed
+- Recorded the owner-approved exception to the single-icon-library rule: `@phosphor-icons/react` for the `/market` storefront only ([`icons/README.md`](./icons/README.md#approved-exceptions)). Lucide stays the default everywhere else.
+
+---
+
 ## 1.2.0 — 2026-11-15 — Brand-landing palette registered
 
 ### Added
