@@ -1,3 +1,8 @@
+## 2026-12-01 - PR 320 review fixes
+
+- A non-default sort now opens the catalog instead of the storefront home.
+- The Phosphor exception is recorded in `design/icons/README.md`, `design/CHANGELOG.md`, `frontend/AGENTS.md` and the UI/UX guide, closing the policy conflict noted below.
+
 ## 2026-12-01 - /market categories, hover panels and category pages (local demo)
 
 - Footer keeps only the social links in use and drops the four entries without a page. Newsletter band and "See All" pill matched to the owner's pictures.

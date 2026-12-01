@@ -85,8 +85,8 @@ export default async function MarketplacePage({ searchParams }: { searchParams: 
   const store = await cookies();
   const locale = resolveLocale(store.get(LOCALE_COOKIE)?.value);
   const dir = directionFor(locale);
-  // The storefront home is the unfiltered first page; any search, filter, page change or "view=all" is the catalog.
-  const isHome = !params.q && !params.type && !params.category && !params.freeShipping && params.maxDays === null && params.place === null && params.priceMin === null && params.priceMax === null && params.page === 1 && Object.keys(params.attrs).length === 0;
+  // The storefront home is the unfiltered first page; any search, filter, sort, page change or "view=all" is the catalog.
+  const isHome = !params.q && !params.type && !params.category && !params.freeShipping && params.maxDays === null && params.place === null && params.priceMin === null && params.priceMax === null && params.page === 1 && params.sort === "newest" && Object.keys(params.attrs).length === 0;
   const demo = isMarketplaceDemoEnabled();
   const anyPublished = facets.categories.some((c) => c.count > 0);
   const showHome = isHome && sp.view !== "all" && page?.open !== false && (demo || anyPublished);
