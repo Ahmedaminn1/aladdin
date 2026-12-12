@@ -45,7 +45,8 @@
 .exploreText svg { flex: none; color: var(--landing-accent-text); }
 .exploreText b { font-weight: 700; }
 .exploreText strong { color: var(--landing-accent-text); font-weight: 700; }
-.explore:hover strong { text-decoration: underline; }
+.explore { transition: box-shadow .15s ease; }
+.explore:hover { box-shadow: 0 3px 10px color-mix(in srgb, var(--landing-navy) 14%, transparent); }
 .meta { margin: 0; font-size: 1rem; color: var(--pdp-muted); }
 .variants { margin: 0; padding: 16px 0 0; border: 0; border-block-start: 1px solid var(--pdp-line); display: grid; gap: 8px; }
 .variants legend { float: none; padding: 0; margin-block-end: 8px; font-weight: 400; font-size: 1rem; color: var(--pdp-muted); text-transform: uppercase; letter-spacing: .02em; }
@@ -85,7 +86,8 @@
 
 /* showroom and buy box */
 .seller { display: flex; align-items: center; gap: 14px; padding: 14px 16px; color: inherit; }
-a.seller:hover { background: var(--pdp-tint); }
+a.seller { transition: box-shadow .15s ease, border-color .15s ease; }
+a.seller:hover { border-color: color-mix(in srgb, var(--landing-sand) 100%, var(--landing-navy) 12%); box-shadow: 0 4px 14px color-mix(in srgb, var(--landing-navy) 14%, transparent); }
 a.seller:focus-visible { outline: 2px solid var(--landing-accent-text); outline-offset: 2px; }
 .sellerIcon { flex: none; display: grid; place-items: center; width: 56px; height: 56px; overflow: hidden; border: 1px solid var(--pdp-line); border-radius: 12px; background: var(--landing-raised); color: var(--landing-navy); }
 .sellerIcon img { width: 100%; height: 100%; object-fit: cover; }
