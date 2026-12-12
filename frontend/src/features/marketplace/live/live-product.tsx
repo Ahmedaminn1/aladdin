@@ -33,8 +33,8 @@ import ratingStyles from "./rating.module.css";
 import type { VideoPlayback } from "@/server/video/playback";
 
 const copy = {
-  ar: { know: "اعرف قبل", knowRest: "أن تشتري", returns: "إرجاع سهل خلال 14 يومًا", returnsHow: "اطلب الإرجاع من صفحة طلباتك خلال 14 يومًا من الاستلام.", address: "عنوان المعرض", noAddress: "لم يضف المعرض عنوانه بعد.", allSpecs: "عرض كل المواصفات", lessSpecs: "عرض أقل", explore: "استكشف المزيد من", knowSub: "ما يخص هذا المنتج", video: "فيديو المنتج", playVideo: (v: string) => `تشغيل ${v}`, videoUnavailable: "تعذّر تشغيل الفيديو", files: "ملفات المنتج", openPdf: "افتح ملف PDF للمنتج", home: "الرئيسية", soldBy: "البائع", details: "وصف المنتج", specsTab: "المواصفات", related: "منتجات ذات صلة", also: "قد يعجبك أيضًا", noDescription: "لم يضف المعرض وصفًا لهذا المنتج بعد.", fromSeller: "المزيد من هذا المعرض", type: "النوع", category: "القسم", currency: "ج.م", freeShip: "توصيل مجاني", freeFrom: (v: string) => `توصيل مجاني للطلبات من ${v}`, pickup: "استلام من المعرض", official: "متجر رسمي موثّق", overview: "نظرة عامة على المنتج", ratingsTab: "التقييمات والمراجعات", tabs: "أقسام الصفحة", deliveryInfo: "معلومات التوصيل", fee: "رسوم التوصيل", choosePlace: "اختر منطقتك في السلة لتعرف موعد الوصول.", chosen: "المختار" },
-  en: { know: "Know before", knowRest: "you buy", returns: "Easy returns within 14 days", returnsHow: "Ask for a return from My orders within 14 days of receiving it.", address: "Showroom address", noAddress: "The showroom has not added its address yet.", allSpecs: "Show all specifications", lessSpecs: "Show fewer", explore: "Explore more in", knowSub: "What applies to this item", video: "Product video", playVideo: (v: string) => `Play ${v}`, videoUnavailable: "The video could not be played", files: "Product files", openPdf: "Open the product PDF", home: "Home", soldBy: "Sold by", details: "Product description", specsTab: "Specifications", related: "Related products", also: "You may also like", noDescription: "The showroom has not added a description yet.", fromSeller: "View more from this seller", type: "Type", category: "Category", currency: "EGP", freeShip: "Free delivery", freeFrom: (v: string) => `Free delivery on orders from ${v}`, pickup: "Pickup from the showroom", official: "Verified official store", overview: "Product overview", ratingsTab: "Ratings & reviews", tabs: "Page sections", deliveryInfo: "Delivery information", fee: "Delivery fee", choosePlace: "Choose your area at checkout to see the arrival date.", chosen: "Selected" },
+  ar: { descriptionTitle: "الوصف", readMore: "اقرأ المزيد", readLess: "عرض أقل", know: "اعرف قبل", knowRest: "أن تشتري", returns: "إرجاع سهل خلال 14 يومًا", returnsHow: "اطلب الإرجاع من صفحة طلباتك خلال 14 يومًا من الاستلام.", address: "عنوان المعرض", noAddress: "لم يضف المعرض عنوانه بعد.", allSpecs: "عرض كل المواصفات", lessSpecs: "عرض أقل", explore: "استكشف المزيد من", knowSub: "ما يخص هذا المنتج", video: "فيديو المنتج", playVideo: (v: string) => `تشغيل ${v}`, videoUnavailable: "تعذّر تشغيل الفيديو", files: "ملفات المنتج", openPdf: "افتح ملف PDF للمنتج", home: "الرئيسية", soldBy: "البائع", details: "وصف المنتج", specsTab: "المواصفات", related: "منتجات ذات صلة", also: "قد يعجبك أيضًا", noDescription: "لم يضف المعرض وصفًا لهذا المنتج بعد.", fromSeller: "المزيد من هذا المعرض", type: "النوع", category: "القسم", currency: "ج.م", freeShip: "توصيل مجاني", freeFrom: (v: string) => `توصيل مجاني للطلبات من ${v}`, pickup: "استلام من المعرض", official: "متجر رسمي موثّق", overview: "نظرة عامة على المنتج", ratingsTab: "التقييمات والمراجعات", tabs: "أقسام الصفحة", deliveryInfo: "معلومات التوصيل", fee: "رسوم التوصيل", choosePlace: "اختر منطقتك في السلة لتعرف موعد الوصول.", chosen: "المختار" },
+  en: { descriptionTitle: "Description", readMore: "Read more", readLess: "Read less", know: "Know before", knowRest: "you buy", returns: "Easy returns within 14 days", returnsHow: "Ask for a return from My orders within 14 days of receiving it.", address: "Showroom address", noAddress: "The showroom has not added its address yet.", allSpecs: "Show all specifications", lessSpecs: "Show fewer", explore: "Explore more in", knowSub: "What applies to this item", video: "Product video", playVideo: (v: string) => `Play ${v}`, videoUnavailable: "The video could not be played", files: "Product files", openPdf: "Open the product PDF", home: "Home", soldBy: "Sold by", details: "Product description", specsTab: "Specifications", related: "Related products", also: "You may also like", noDescription: "The showroom has not added a description yet.", fromSeller: "View more from this seller", type: "Type", category: "Category", currency: "EGP", freeShip: "Free delivery", freeFrom: (v: string) => `Free delivery on orders from ${v}`, pickup: "Pickup from the showroom", official: "Verified official store", overview: "Product overview", ratingsTab: "Ratings & reviews", tabs: "Page sections", deliveryInfo: "Delivery information", fee: "Delivery fee", choosePlace: "Choose your area at checkout to see the arrival date.", chosen: "Selected" },
 } as const;
 
 /** Large price: accent currency label, navy figure, raised piastres. */
@@ -62,6 +62,47 @@ function Price({ value, locale, className = "" }: { value: number; locale: Local
  * Every offer and benefit shown comes from the product, its delivery terms or its stated warranty; there are no ratings,
  * instalments or bank offers to show.
  */
+/** Noon's "Read more": the content is held to a short height with a fade, and the button opens it (and closes it again). */
+function ReadMore({ children, more, less, long }: { children: ReactNode; more: string; less: string; long: boolean }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <div className={`${styles.clamp} ${long && !open ? styles.clamped : ""}`}>{children}</div>
+      {long ? (
+        <button type="button" className={styles.readMore} aria-expanded={open} onClick={() => setOpen((o) => !o)}>
+          {open ? <MinusIcon size={16} aria-hidden="true" /> : <PlusIcon size={16} aria-hidden="true" />}
+          {open ? less : more}
+        </button>
+      ) : null}
+    </>
+  );
+}
+
+/** The specifications as Noon draws them: a card of tiles, label above value, six to start with and "Read more" for the rest. */
+function SpecCard({ title, label, rows, more, less }: { title: string; label: string; rows: { key: string; name: string; value: ReactNode }[]; more: string; less: string }) {
+  const [open, setOpen] = useState(false);
+  const shown = open ? rows : rows.slice(0, 6);
+  return (
+    <section id="pdp-spec-rows" className={styles.ovCard}>
+      <h2>{title}</h2>
+      <dl className={styles.specTiles} aria-label={label}>
+        {shown.map((r) => (
+          <div key={r.key}>
+            <dt>{r.name}</dt>
+            <dd>{r.value}</dd>
+          </div>
+        ))}
+      </dl>
+      {rows.length > 6 ? (
+        <button type="button" className={styles.readMore} aria-expanded={open} onClick={() => setOpen((o) => !o)}>
+          {open ? <MinusIcon size={16} aria-hidden="true" /> : <PlusIcon size={16} aria-hidden="true" />}
+          {open ? less : more}
+        </button>
+      ) : null}
+    </section>
+  );
+}
+
 export function LiveProduct({ product, terms = null, warrantyMonths = null, similar = [], pdfUrl = null, video = null, reviews = null, sellerLogo = null }: { sellerLogo?: string | null; reviews?: PublicReviews | null; product: PublicProduct; terms?: DeliveryTerms | null; warrantyMonths?: number | null; similar?: PublicCard[]; pdfUrl?: string | null; video?: VideoPlayback | null }) {
   const { locale, t: tr } = useI18n();
   const t = liveCopy[locale];
@@ -178,18 +219,6 @@ export function LiveProduct({ product, terms = null, warrantyMonths = null, simi
       <div id={`pdp-${key}`} className={styles.panel} hidden={openRow !== key}>{body}</div>
     </li>
   );
-
-  // the sticky tab bar marks the section in view
-  const [tab, setTab] = useState<"overview" | "reviews">("overview");
-  useEffect(() => {
-    if (typeof IntersectionObserver === "undefined") return;
-    const sections = (["overview", "reviews"] as const).map((k) => [k, document.getElementById(`pdp-${k}`)] as const);
-    const observer = new IntersectionObserver((entries) => {
-      for (const e of entries) if (e.isIntersecting) setTab(e.target.id === "pdp-reviews" ? "reviews" : "overview");
-    }, { rootMargin: "-25% 0px -65% 0px" });
-    for (const [, node] of sections) if (node) observer.observe(node);
-    return () => observer.disconnect();
-  }, []);
 
   // phones: a bottom purchase bar while the real button is off screen
   const actions = useRef<HTMLDivElement>(null);
@@ -323,6 +352,15 @@ export function LiveProduct({ product, terms = null, warrantyMonths = null, simi
             </span>
             <Sep size={18} aria-hidden="true" />
           </Link>
+
+          {/* Noon: the description and the specifications continue down this column while the picture and the buy box stay in view */}
+          <section id="pdp-overview" className={styles.ovCard}>
+            <h2>{p.descriptionTitle}</h2>
+            <ReadMore more={p.readMore} less={p.readLess} long={(description?.length ?? 0) > 260}>
+              <p className={description ? styles.description : styles.meta}>{description || p.noDescription}</p>
+            </ReadMore>
+          </section>
+          <SpecCard title={p.specsTab} label={t.specs} rows={rows} more={p.readMore} less={p.readLess} />
         </div>
 
         <aside className={styles.buy}>
@@ -404,27 +442,7 @@ export function LiveProduct({ product, terms = null, warrantyMonths = null, simi
 
       </div>
 
-      {/* the tab bar sticks only while its own sections are in view, so it leaves once the ratings are passed */}
-      <div className={styles.tabbed}>
-      <nav className={styles.tabs} aria-label={p.tabs}>
-        <a href="#pdp-overview" aria-current={tab === "overview" ? "true" : undefined}>{p.overview}</a>
-        <a href="#pdp-reviews" aria-current={tab === "reviews" ? "true" : undefined}>{p.ratingsTab}</a>
-      </nav>
-
       <div className={styles.sections}>
-        <section id="pdp-overview" className={`${styles.column} ${styles.box}`}>
-          <h2>{p.overview}</h2>
-          <p className={description ? styles.description : styles.meta}>{description || p.noDescription}</p>
-          <h3 className={styles.subhead}>{p.specsTab}</h3>
-          <dl id="pdp-spec-rows" className={styles.specs} aria-label={t.specs}>
-            {rows.map((r) => (
-              <div key={r.key}>
-                <dt>{r.name}</dt>
-                <dd>{r.value}</dd>
-              </div>
-            ))}
-          </dl>
-        </section>
           {pdfUrl ? (
             <section id="pdp-files" className={styles.column}>
               <h2>{p.files}</h2>
@@ -434,10 +452,6 @@ export function LiveProduct({ product, terms = null, warrantyMonths = null, simi
             </section>
           ) : null}
           <ReviewsSection id="pdp-reviews" className={`${styles.column} ${styles.box}`} reviews={reviews} locale={locale} />
-      </div>
-      </div>
-
-      <div className={styles.sections}>
           {([["pdp-related", p.related, related], ["pdp-also", p.also, also]] as const).map(([id, heading, items]) => (
             <Shelf key={id} id={id} title={heading} locale={locale} dir={locale === "ar" ? "rtl" : "ltr"} items={items.map((item) => ({ key: item.slug, node: <ProductCard item={item} locale={locale} /> }))} />
           ))}

@@ -20,6 +20,7 @@
 .galleryCell { position: relative; grid-area: gallery; align-self: stretch; min-width: 0; }
 /* 96px = the pinned header (about 80px once its category row has folded) + 16px */
 .pinned { position: static; }
+@media (min-width: 1025px) { .pinned { position: sticky; inset-block-start: 96px; } .buy { position: sticky; inset-block-start: 96px; align-self: start; } }
 /* the picture is released 96px before the information column ends (about the last specification rows) instead of at its very end */
 .info { grid-area: info; display: grid; gap: 14px; min-width: 0; }
 .buy { grid-area: buy; display: grid; gap: 16px; min-width: 0; }
@@ -217,3 +218,17 @@ a.seller:focus-visible { outline: 2px solid var(--landing-accent-text); outline-
   .slide, .cards a, .main[data-zoomed="on"] .slideOn { transition: none; }
   .slideBefore, .slideAfter { transform: none; }
 }
+
+/* the description and specifications continue down the information column (Noon) */
+.ovCard { display: grid; gap: 10px; padding: 16px 18px; border: 1px solid var(--pdp-line); border-radius: 12px; background: var(--landing-raised); }
+.ovCard h2 { margin: 0; font-size: 1.125rem; font-weight: 700; }
+.clamp { position: relative; }
+.clamped { max-height: 7.2em; overflow: hidden; }
+.clamped::after { content: ""; position: absolute; inset-inline: 0; inset-block-end: 0; height: 3.2em; background: linear-gradient(to bottom, transparent, var(--landing-raised)); pointer-events: none; }
+.readMore { display: inline-flex; align-items: center; gap: 8px; justify-self: start; padding: 4px 0; border: 0; background: none; color: var(--landing-accent-text); font: inherit; font-weight: 700; cursor: pointer; }
+.readMore:hover { text-decoration: underline; }
+.readMore:focus-visible { outline: 2px solid var(--landing-accent-text); outline-offset: 2px; }
+.specTiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0; }
+.specTiles > div { display: grid; gap: 4px; padding: 10px 14px; border-radius: 8px; background: var(--pdp-tint); }
+.specTiles dt { margin: 0; color: var(--pdp-muted); font-size: .875rem; }
+.specTiles dd { margin: 0; font-weight: 700; overflow-wrap: anywhere; }
