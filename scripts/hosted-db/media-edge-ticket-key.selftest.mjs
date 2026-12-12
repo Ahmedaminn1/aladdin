@@ -42,6 +42,11 @@ function serve(w) {
         }
         if (req.method === "DELETE") { delete w.secrets[name][sec]; w.writes.push(`DEL ${name} ${sec}`); return send(200, { success: true }); }
       }
+      const v = p.match(/^\/accounts\/[^/]+\/workers\/scripts\/([^/]+)\/(deployments|versions)$/);
+      if (v) {
+        if (v[2] === "versions") return send(200, { success: true, result: { items: [{ id: "old", number: 1 }, { id: w.latest ?? "live", number: 2 }] } });
+        return send(200, { success: true, result: { deployments: [{ versions: [{ version_id: "live", percentage: 100 }] }] } });
+      }
       send(404, { success: false, errors: [{ message: `no route ${p}` }] });
     });
     s.listen(0, "127.0.0.1", () => res(s));
@@ -98,5 +103,22 @@ await scenario("NODE_OPTIONS refused", {}, ["--apply"], "install\n", noWrites, {
 await scenario("TLS off refused", {}, ["--apply"], "install\n", noWrites, { NODE_TLS_REJECT_UNAUTHORIZED: "0" });
 await scenario("non-loopback test API refused", {}, ["--apply"], "install\n", noWrites, { MEDIA_EDGE_KEY_TEST_API: "http://example.com/v4" });
 await scenario("no token refused", {}, ["--apply"], "install\n", noWrites, { CF_MEDIA_KEY_TOKEN: null });
+const HD = "a".repeat(32);
+const prod = (over = {}) => ({
+  scripts: ["aladdin-media-edge", "aladdin-frontend-production"],
+  media: [{ type: "r2_bucket", name: "MEDIA_BUCKET", bucket_name: "aladdin-media-private" }, { type: "hyperdrive", name: "HYPERDRIVE", id: HD }],
+  front: [{ type: "plain_text", name: "R2_PRIVATE_BUCKET", text: "aladdin-media-private" }, { type: "plain_text", name: "APP_PUBLIC_ORIGIN", text: "https://aladdindecore.com" }],
+  secrets: { "aladdin-media-edge": {}, "aladdin-frontend-production": { SUPABASE_SERVICE_ROLE_KEY: "x" } }, ...over,
+});
+const PENV = { MEDIA_EDGE_KEY_TEST_HYPERDRIVE: HD };
+await scenario("production apply: production Workers only", prod(), ["--production", "--apply"], "install production\n", (r, w) => r.code === 0 && w.writes.join("|") === "PUT aladdin-media-edge TICKET_KEYS|PUT aladdin-frontend-production MEDIA_EDGE_TICKET_SECRET|PUT aladdin-frontend-production MEDIA_EDGE_TICKET_KID", PENV);
+await scenario("production: the acceptance confirmation word is refused", prod(), ["--production", "--apply"], "install\n", noWrites, PENV);
+await scenario("production: undeployed latest version refused", prod({ latest: "uploaded" }), ["--production", "--apply"], "install production\n", noWrites, PENV);
+await scenario("production: Acceptance bucket refused", prod({ front: [{ type: "plain_text", name: "R2_PRIVATE_BUCKET", text: "aladdin-r2-acceptance-20261011-private" }] }), ["--production", "--apply"], "install production\n", noWrites, PENV);
+{
+  const { productionHyperdriveId } = await import("./media-edge-ticket-key.mjs");
+  const cfg = (id) => `[[hyperdrive]]\nbinding = "HYPERDRIVE"\nid = "${id}"\n[env.preview]\n[[env.preview.hyperdrive]]\nbinding = "HYPERDRIVE"\nid = "${"b".repeat(32)}"\n`;
+  check("production Hyperdrive id comes from the top level only; the placeholder is not an id", productionHyperdriveId(cfg("<hyperdrive-config-id>")) === null && productionHyperdriveId(cfg(HD)) === HD);
+}
 console.log(failures ? `${failures} FAILED` : "ALL PASS");
 process.exit(failures ? 1 : 0);
