@@ -244,7 +244,7 @@ export function LiveProduct({ product, terms = null, warrantyMonths = null, simi
           ) : null}
           <h1 className={styles.title} data-plain>{title}</h1>
           {reviews && reviews.count > 0 && reviews.average !== null ? (
-            <a href="#pdp-reviews" className={ratingStyles.line} aria-label={ratingCopy[locale].chipLabel(fmtNum(reviews.average, locale), fmtNum(reviews.count, locale))}>
+            <a href="#pdp-reviews" className={`${ratingStyles.line} ${ratingStyles.pdpLine}`} aria-label={ratingCopy[locale].chipLabel(fmtNum(reviews.average, locale), fmtNum(reviews.count, locale))}>
               <strong>{fmtNum(reviews.average, locale)}</strong>
               <Stars value={reviews.average} size={18} />
               <span>{ratingCopy[locale].ratingsLink(fmtNum(reviews.count, locale))}</span>
