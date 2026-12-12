@@ -13,22 +13,19 @@ type Answer = { items: PublicCard[]; images: MarketplaceImageMap };
 
 /**
  * "Previously browsed products" (Noon): the products this browser opened before, newest first, without the one on the
- * page, drawn with the same card as every other shelf. The browser remembers only a slug and a name (localStorage, never
- * sent anywhere else); the full cards are read from the public catalogue through `/market/recent`. Until the browser has
+ * page, drawn with the same card as every other shelf. The browser keeps them in localStorage and sends only the slugs (never
+ * anywhere else); the full cards are read from the public catalogue through `/market/recent`. Until the browser has
  * opened another product the shelf is not drawn.
  */
 export function RecentShelf({ currentSlug, title, locale }: { currentSlug: string; title: string; locale: Locale }) {
   const viewed = useRecentlyViewed().filter((i) => i.slug !== currentSlug);
-  const key = viewed.map((i) => `${i.slug}\n${i.name}`).join("\n\n");
+  const key = viewed.map((i) => i.slug).join("\n");
   const [answer, setAnswer] = useState<{ key: string; data: Answer } | null>(null);
   useEffect(() => {
     if (!key) return;
     const controller = new AbortController();
     const qs = new URLSearchParams();
-    for (const i of viewed) {
-      qs.append("s", i.slug);
-      qs.append("n", i.name);
-    }
+    for (const i of viewed) qs.append("s", i.slug);
     fetch(`/market/recent?${qs.toString()}`, { signal: controller.signal })
       .then((r) => (r.ok ? (r.json() as Promise<Answer>) : null))
       .then((data) => (data ? setAnswer({ key, data }) : undefined))

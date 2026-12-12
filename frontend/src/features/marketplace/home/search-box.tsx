@@ -1,6 +1,6 @@
 "use client";
 
-import { ClockCounterClockwiseIcon, MagnifyingGlassIcon, XIcon } from "@phosphor-icons/react";
+import { MagnifyingGlassIcon, XIcon } from "@phosphor-icons/react";
 import Link from "next/link";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import type { Locale } from "../marketplace-types";
@@ -90,7 +90,10 @@ export function SearchBox({ q, locale, placeholder, buttonLabel, clearLabel, rec
     const id = window.setTimeout(() => {
       fetch(`/market/suggest?q=${encodeURIComponent(term)}`, { signal: controller.signal })
         .then((r) => (r.ok ? r.json() : { items: [] }))
-        .then((d: { items?: Suggestion[] }) => setItems(d.items ?? []))
+        .then((d: { items?: Suggestion[] }) => {
+          setItems(d.items ?? []);
+          setActive(-1); // the rows changed under the arrow keys
+        })
         .catch(() => undefined);
     }, 220);
     return () => {
@@ -127,9 +130,11 @@ export function SearchBox({ q, locale, placeholder, buttonLabel, clearLabel, rec
       if (!suggestOpen) return;
       e.preventDefault();
       setActive((a) => (e.key === "ArrowDown" ? (a + 1) % rows.length : (a - 1 + rows.length) % rows.length));
-    } else if (e.key === "Enter" && active >= 0 && suggestOpen) {
+    } else if (e.key === "Enter" && suggestOpen) {
+      const row = rows[active];
+      if (!row) return; // nothing selected: the form submits the words typed
       e.preventDefault();
-      pick(rows[active]!);
+      pick(row);
     }
   };
 
