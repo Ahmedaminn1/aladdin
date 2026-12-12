@@ -3,7 +3,7 @@ import { getPageContext } from "@/server/queries/page-context";
 import { getMessages } from "@/lib/i18n/translate";
 import {
   getRfq,
-  listRfqItems,
+  listRfqItems, localizeRfqItemNames,
   getRfqDisplay,
   listCatalog,
   getLiveQuotationForRfq,
@@ -61,7 +61,7 @@ export default async function RfqDetailPage({
         rfq={rfq}
         requesterName={display.requester_name ?? "—"}
         supplierName={display.supplier_name ?? "—"}
-        items={items}
+        items={await localizeRfqItemNames(supabase, org.organizationId, items, locale)}
         role={{ isRequester, isSupplier, canRfq, canRespond }}
         supplierProducts={supplierProducts}
         liveQuotation={live ? { id: live.id, status: live.status } : null}
