@@ -20,7 +20,8 @@
 .galleryCell { position: relative; grid-area: gallery; align-self: stretch; min-width: 0; }
 /* 96px = the pinned header (about 80px once its category row has folded) + 16px */
 .pinned { position: static; }
-@media (min-width: 1025px) { .pinned { position: sticky; inset-block-start: 96px; } .buy { position: sticky; inset-block-start: 96px; align-self: start; } }
+/* only the picture stays in view while the information scrolls; the buy column scrolls with the page */
+@media (min-width: 1025px) { .pinned { position: sticky; inset-block-start: 96px; } }
 /* the picture is released 96px before the information column ends (about the last specification rows) instead of at its very end */
 .info { grid-area: info; display: grid; gap: 14px; min-width: 0; }
 .buy { grid-area: buy; display: grid; gap: 16px; min-width: 0; }

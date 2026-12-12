@@ -1,6 +1,7 @@
 "use client";
 
-import { AngleIcon, CaretDownIcon, CaretLeftIcon, CaretRightIcon, DoorIcon, GridFourIcon, HeadsetIcon, HeartIcon, ImageIcon, ListIcon, LockKeyIcon, MagnifyingGlassIcon, PackageIcon, PaintRollerIcon, RowsIcon, RulerIcon, ScrollIcon, ShoppingCartSimpleIcon, SignOutIcon, StackIcon, TagIcon, UserIcon, WallIcon, type Icon } from "@phosphor-icons/react";
+import { SearchBox } from "./search-box";
+import { AngleIcon, CaretDownIcon, CaretLeftIcon, CaretRightIcon, DoorIcon, GridFourIcon, HeadsetIcon, HeartIcon, ImageIcon, ListIcon, LockKeyIcon, PackageIcon, PaintRollerIcon, RowsIcon, RulerIcon, ScrollIcon, ShoppingCartSimpleIcon, SignOutIcon, StackIcon, TagIcon, UserIcon, WallIcon, type Icon } from "@phosphor-icons/react";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState, type ComponentType, type MouseEvent } from "react";
@@ -22,8 +23,8 @@ import { useNow } from "./use-now";
 import styles from "./market-frame.module.css";
 
 const copy = {
-  ar: { home: "الصفحة الرئيسية لعلاء الدين", search: "ابحث بالاسم أو الكود", searchButton: "بحث", account: "حسابي", signIn: "تسجيل الدخول", help: "المساعدة", cart: "السلة", wishlist: "المفضلة", categories: "الأقسام", myAccount: "حسابي", signOut: "تسجيل الخروج", register: "إنشاء حساب", orders: "طلباتي", returns: "المرتجعات", support: "تواصل معنا", privacy: "الخصوصية", terms: "الشروط", prev: "أقسام سابقة", next: "أقسام تانية" },
-  en: { home: "Aladdin home", search: "Search by name or code", searchButton: "Search", account: "Account", signIn: "Sign in", help: "Help", cart: "Cart", wishlist: "Wishlist", categories: "Categories", myAccount: "My account", signOut: "Sign out", register: "Create account", orders: "My orders", returns: "Returns", support: "Contact us", privacy: "Privacy", terms: "Terms", prev: "Previous categories", next: "More categories" },
+  ar: { home: "الصفحة الرئيسية لعلاء الدين", search: "ابحث بالاسم أو الكود", searchButton: "بحث", clear: "مسح", account: "حسابي", signIn: "تسجيل الدخول", help: "المساعدة", cart: "السلة", wishlist: "المفضلة", categories: "الأقسام", myAccount: "حسابي", signOut: "تسجيل الخروج", register: "إنشاء حساب", orders: "طلباتي", returns: "المرتجعات", support: "تواصل معنا", privacy: "الخصوصية", terms: "الشروط", prev: "أقسام سابقة", next: "أقسام تانية" },
+  en: { home: "Aladdin home", search: "Search by name or code", searchButton: "Search", clear: "Clear", account: "Account", signIn: "Sign in", help: "Help", cart: "Cart", wishlist: "Wishlist", categories: "Categories", myAccount: "My account", signOut: "Sign out", register: "Create account", orders: "My orders", returns: "Returns", support: "Contact us", privacy: "Privacy", terms: "Terms", prev: "Previous categories", next: "More categories" },
 } as const;
 
 /** One glyph per product type; a type without one shows the package. */
@@ -147,12 +148,7 @@ export function MarketHeader({ locale, q, categories, activeType, dealsBar, deal
             <span>ALADDIN</span>
           </Link>
         </div>
-        {/* A plain GET form: search works before (and without) JavaScript. `key` refreshes the box when the URL changes. */}
-        <form className={styles.search} role="search" action="/market">
-          <MagnifyingGlassIcon size={20} aria-hidden="true" />
-          <input key={q} type="search" name="q" defaultValue={q} maxLength={100} placeholder={t.search} aria-label={t.search} required />
-          <button type="submit">{t.searchButton}</button>
-        </form>
+        <SearchBox key={q} q={q} locale={locale} placeholder={t.search} buttonLabel={t.searchButton} clearLabel={t.clear} />
         <div className={styles.actions}>
           <Menu icon={UserIcon} title={signedIn ? t.myAccount : t.account} links={accountLinks} signOutLabel={signedIn ? t.signOut : undefined} onPick={auth.open} />
           {auth.gate}

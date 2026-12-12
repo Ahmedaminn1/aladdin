@@ -19,6 +19,14 @@ div.ds.ds h1:not([data-plain]), div.ds.ds h2:not([data-plain]) { font-family: va
 .logo { display: inline-flex; align-items: center; gap: var(--space-2); margin: 0; color: inherit; font-family: var(--font-archivo), var(--font-readex), sans-serif; font-size: 26px; font-weight: 700; text-decoration: none; }
 .logo img { width: auto; height: 52px; }
 .search { display: flex; align-items: center; gap: var(--space-2); min-height: 48px; padding-inline-start: 16px; border: 1px solid var(--landing-control-border); border-radius: 999px; background: var(--landing-raised); }
+.search { position: relative; }
+.search input::-webkit-search-cancel-button { display: none; }
+.searchClear { align-self: center !important; min-width: 0 !important; width: 28px; height: 28px; padding: 0; border-radius: 50% !important; background: var(--landing-sand) !important; color: var(--landing-navy) !important; display: grid; place-items: center; }
+.suggest { position: absolute; z-index: 40; inset-inline: 0; inset-block-start: calc(100% + 6px); display: grid; margin: 0; padding: 8px; list-style: none; border: 1px solid var(--landing-control-border); border-radius: 18px; background: var(--landing-raised); box-shadow: 0 18px 40px color-mix(in srgb, var(--landing-navy) 18%, transparent); }
+.suggest a { display: flex; align-items: center; gap: 12px; padding: 8px 10px; border-radius: 12px; color: var(--landing-navy); font-size: 1rem; text-decoration: none; }
+.suggest a:hover, .suggestActive { background: var(--landing-sand-soft, color-mix(in srgb, var(--landing-sand) 35%, transparent)); }
+.suggest img, .suggestIcon { flex: none; width: 36px; height: 36px; border: 1px solid var(--landing-control-border); border-radius: 8px; object-fit: cover; background: var(--landing-raised); }
+.suggestIcon { display: grid; place-items: center; color: var(--landing-navy); }
 .search:focus-within { outline: 2px solid var(--landing-accent-text); outline-offset: 2px; }
 .search input { flex: 1; min-width: 0; min-height: 44px; border: 0; outline: 0; background: transparent; color: inherit; font: inherit; font-size: 15px; }
 .search button { align-self: stretch; min-width: 108px; border: 0; border-radius: 999px; background: var(--landing-navy); color: var(--landing-cream); font: inherit; font-weight: 700; cursor: pointer; }
