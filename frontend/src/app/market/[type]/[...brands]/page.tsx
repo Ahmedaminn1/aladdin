@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { canonicalBrands } from "@/lib/marketplace/brand-slug";
-import { loadPublicFacets } from "@/server/queries/marketplace-public";
+import { loadPublicFacets, loadPublicOpen } from "@/server/queries/marketplace-public";
 import MarketplacePage from "../../page";
 
 export const dynamic = "force-dynamic";
@@ -27,8 +27,8 @@ export default async function MarketplaceBrandsPage({ params, searchParams }: { 
   const asked = firstIsType ? segments.slice(1) : segments;
   const brands = canonicalBrands(asked);
   if (brands.length !== asked.length || brands.length === 0) notFound();
-  // An empty catalogue (closed or unreadable) knows no brands; the catalogue page answers that itself.
-  if (facets.categories.length > 0 && !brands.every((brand) => facets.brands.some((b) => b.key === brand))) notFound();
+  // A closed Marketplace or an unreadable catalogue knows no brands; the catalogue page answers that itself.
+  if (facets.categories.length > 0 && !brands.every((brand) => facets.brands.some((b) => b.key === brand)) && (await loadPublicOpen())) notFound();
   const canonical = `/${[...(type ? [type] : []), ...brands].join("/")}`;
   if (canonical !== `/${segments.join("/")}`) {
     const query = new URLSearchParams(Object.entries(await searchParams).filter((e): e is [string, string] => typeof e[1] === "string")).toString();

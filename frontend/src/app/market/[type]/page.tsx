@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { BRAND_SLUG_RE } from "@/lib/marketplace/brand-slug";
-import { loadPublicFacets, loadPublicSeller } from "@/server/queries/marketplace-public";
+import { loadPublicFacets, loadPublicOpen, loadPublicSeller } from "@/server/queries/marketplace-public";
 import { renderSellerStorefront } from "@/features/marketplace/live/seller-page";
 import MarketplacePage from "../page";
 
@@ -35,7 +35,8 @@ export default async function MarketplaceTypePage({ params, searchParams }: { pa
   if (facets.brands.some((b) => b.key === type)) {
     return MarketplacePage({ searchParams: Promise.resolve({ ...(await searchParams), brand: type }) });
   }
-  // No catalogue at all means the Marketplace is closed or could not be read: the storefront says which.
-  if (facets.categories.length === 0) return renderSellerStorefront({ params: Promise.resolve({ slug: type }), searchParams });
+  // A closed Marketplace hides every seller, and an unreadable catalogue knows none: neither makes a link "gone", so the
+  // storefront answers with its own state. (The facets still list the categories while the Marketplace is closed.)
+  if (facets.categories.length === 0 || !(await loadPublicOpen())) return renderSellerStorefront({ params: Promise.resolve({ slug: type }), searchParams });
   notFound();
 }
