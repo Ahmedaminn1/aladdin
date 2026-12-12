@@ -14,10 +14,10 @@
 .crumbs a[aria-current] { color: var(--landing-navy); font-weight: 700; }
 
 /* Noon's order: one white block with picture, facts and buy box; then a sticky tab bar; then overview, reviews and other products, each in its own block */
-.grid { display: grid; grid-template-columns: minmax(0, 42fr) minmax(0, 36fr) minmax(290px, 23fr); grid-template-areas: "gallery info buy"; column-gap: 32px; row-gap: 20px; align-items: start; }
+.grid { display: grid; grid-template-columns: minmax(0, 49fr) minmax(0, 30fr) minmax(290px, 22fr); grid-template-areas: "gallery info buy"; column-gap: 32px; row-gap: 20px; align-items: start; }
 /* the picture stays in view until the information column (it ends with the specifications) has passed */
 /* the cell is as tall as its row, so the picture inside it is released where the specifications end */
-.galleryCell { grid-area: gallery; align-self: stretch; min-width: 0; }
+.galleryCell { position: relative; grid-area: gallery; align-self: stretch; min-width: 0; }
 /* 96px = the pinned header (about 80px once its category row has folded) + 16px */
 .pinned { position: static; }
 /* the picture is released 96px before the information column ends (about the last specification rows) instead of at its very end */
@@ -53,7 +53,7 @@
 /* Noon's "Delivery information": icon rows under the price */
 .delivery { display: grid; gap: 10px; padding-block-start: 16px; border-block-start: 1px solid var(--pdp-line); }
 .delivery h2 { margin: 0; font-size: .9375rem; font-weight: 700; color: var(--pdp-muted); text-transform: uppercase; letter-spacing: .02em; }
-.delivery ul { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.delivery ul { display: grid; gap: 8px; margin: 0; padding: 12px 14px; border: 1px solid var(--pdp-line); border-radius: 12px; background: var(--landing-raised); list-style: none; }
 .delivery li { display: flex; align-items: center; gap: 10px; font-size: 1rem; }
 .delivery li svg { flex: none; color: var(--landing-accent-text); }
 .delivery li.stockWarn svg { color: var(--landing-warning); }
@@ -135,7 +135,7 @@ a.seller:focus-visible { outline: 2px solid var(--landing-accent-text); outline-
 /* gallery */
 .gallery { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 12px; align-items: start; }
 .single { grid-template-columns: minmax(0, 1fr); }
-.thumbs { display: flex; flex-direction: column; gap: 10px; max-height: 600px; margin: 0; padding: 2px; overflow: auto; list-style: none; scrollbar-width: thin; }
+.thumbs { display: flex; flex-direction: column; gap: 10px; max-height: 640px; margin: 0; padding: 2px; overflow: auto; list-style: none; scrollbar-width: thin; }
 .thumbs li { flex: none; width: 60px; }
 .thumbs button { display: block; width: 60px; height: 60px; padding: 0; border: 1px solid var(--pdp-line); border-radius: 8px; overflow: hidden; background: var(--pdp-surface); cursor: pointer; }
 .thumbs button[aria-pressed="true"] { border: 2px solid var(--landing-navy); }
@@ -146,7 +146,7 @@ a.seller:focus-visible { outline: 2px solid var(--landing-accent-text); outline-
 /* the video sits on the same surface as the pictures: the player's own black frame and dimming are cleared here */
 .videoStage { position: absolute; inset: 0; background: var(--pdp-surface); }
 .videoStage > div, .videoStage > div > button { background: transparent; }
-.main { position: relative; aspect-ratio: 5 / 4; border-radius: 8px; overflow: hidden; background: var(--pdp-surface); }
+.main { position: relative; aspect-ratio: 1 / 1; border-radius: 8px; overflow: hidden; background: var(--pdp-surface); }
 /* all images are stacked and only the active one is opaque, which makes the dissolve */
 .slide { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; transition: opacity .45s ease, transform .55s cubic-bezier(.22, .61, .36, 1); }
 /* flipping: the image leaves and arrives along the thumbnail strip (down for a later thumbnail, up for an earlier one) while it fades */

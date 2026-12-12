@@ -213,6 +213,8 @@ export function LiveProduct({ product, terms = null, warrantyMonths = null, simi
 
       <div className={styles.grid}>
         <div className={styles.galleryCell}>
+          {/* Noon keeps the heart in the corner of the picture */}
+          <WishlistButton key={product.slug} slug={product.slug} title={title} locale={locale} />
           <div className={styles.pinned}>
             <ProductGallery images={images} index={index} onSelect={setIndex} title={title} video={video}
               videoLabels={{ name: p.video, play: video ? p.playVideo(video.title) : "", unavailable: p.videoUnavailable }} />
@@ -241,7 +243,6 @@ export function LiveProduct({ product, terms = null, warrantyMonths = null, simi
             )
           ) : null}
           <h1 className={styles.title} data-plain>{title}</h1>
-          <WishlistButton key={product.slug} slug={product.slug} title={title} locale={locale} wide />
           {reviews && reviews.count > 0 && reviews.average !== null ? (
             <a href="#pdp-reviews" className={ratingStyles.line} aria-label={ratingCopy[locale].chipLabel(fmtNum(reviews.average, locale), fmtNum(reviews.count, locale))}>
               <strong>{fmtNum(reviews.average, locale)}</strong>
