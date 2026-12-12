@@ -40,7 +40,11 @@
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .chips li { display: flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 6px; background: var(--pdp-tint); font-size: .9375rem; }
 .chips li.stockWarn { background: color-mix(in srgb, var(--landing-warning) 10%, var(--landing-raised)); color: var(--landing-warning); }
-.explore { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border-radius: 8px; background: var(--pdp-tint); color: inherit; font-size: 1rem; }
+.explore { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 36px; padding: 6px 12px; border-radius: 8px; background: var(--pdp-tint); color: inherit; font-size: .9375rem; }
+.exploreText { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
+.exploreText svg { flex: none; color: var(--landing-accent-text); }
+.exploreText b { font-weight: 700; }
+.exploreText strong { color: var(--landing-accent-text); font-weight: 700; }
 .explore:hover strong { text-decoration: underline; }
 .meta { margin: 0; font-size: 1rem; color: var(--pdp-muted); }
 .variants { margin: 0; padding: 16px 0 0; border: 0; border-block-start: 1px solid var(--pdp-line); display: grid; gap: 8px; }

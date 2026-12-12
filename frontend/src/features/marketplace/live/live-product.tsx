@@ -347,10 +347,11 @@ export function LiveProduct({ product, terms = null, warrantyMonths = null, from
             </fieldset>
           ) : null}
           <Link href={typeHref} className={styles.explore}>
-            <span>
-              {p.explore} <strong>{typeName}</strong>
+            <span className={styles.exploreText}>
+              <PackageIcon size={18} aria-hidden="true" />
+              <b>{p.explore}</b> <strong>{typeName}</strong>
             </span>
-            <Sep size={18} aria-hidden="true" />
+            <Sep size={16} aria-hidden="true" />
           </Link>
 
           {/* Noon: the description and the specifications continue down this column while the picture and the buy box stay in view */}
@@ -453,7 +454,7 @@ export function LiveProduct({ product, terms = null, warrantyMonths = null, from
           ) : null}
           <ReviewsSection id="pdp-reviews" className={`${styles.column} ${styles.box}`} reviews={reviews} locale={locale} />
           {product.brand ? (
-            <Shelf id="pdp-brand" title={p.moreFrom(product.brand)} locale={locale} dir={locale === "ar" ? "rtl" : "ltr"} items={moreFromBrand.map((item) => ({ key: item.slug, node: <ProductCard item={item} locale={locale} /> }))} />
+            <Shelf id="pdp-brand" six title={p.moreFrom(product.brand)} locale={locale} dir={locale === "ar" ? "rtl" : "ltr"} items={moreFromBrand.map((item) => ({ key: item.slug, node: <ProductCard item={item} locale={locale} /> }))} />
           ) : null}
           <RecentShelf currentSlug={product.slug} title={p.recent} locale={locale} />
       </div>
