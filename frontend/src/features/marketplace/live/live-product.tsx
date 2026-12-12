@@ -9,6 +9,7 @@ import { ProductGallery } from "./product-gallery";
 import { WishlistButton } from "./wishlist-button";
 import { ProductCard } from "./product-card";
 import { Shelf } from "./product-shelf";
+import { RecentShelf } from "./recent-shelf";
 import { ChevronLeftIcon, ChevronRightIcon, CartCheckIcon, MinusIcon, PlusIcon, TrashIcon, ChevronDownIcon, StorefrontIcon, TruckIcon, PackageIcon, BadgeCheckIcon, RefreshIcon, ShieldIcon } from "@/components/ui/icons";
 import { isMarketplaceOrderingEnabled } from "@/lib/env";
 import { useI18n } from "@/lib/i18n/context";
@@ -33,8 +34,8 @@ import ratingStyles from "./rating.module.css";
 import type { VideoPlayback } from "@/server/video/playback";
 
 const copy = {
-  ar: { descriptionTitle: "الوصف", readMore: "اقرأ المزيد", readLess: "عرض أقل", know: "اعرف قبل", knowRest: "أن تشتري", returns: "إرجاع سهل خلال 14 يومًا", returnsHow: "اطلب الإرجاع من صفحة طلباتك خلال 14 يومًا من الاستلام.", address: "عنوان المعرض", noAddress: "لم يضف المعرض عنوانه بعد.", allSpecs: "عرض كل المواصفات", lessSpecs: "عرض أقل", explore: "استكشف المزيد من", knowSub: "ما يخص هذا المنتج", video: "فيديو المنتج", playVideo: (v: string) => `تشغيل ${v}`, videoUnavailable: "تعذّر تشغيل الفيديو", files: "ملفات المنتج", openPdf: "افتح ملف PDF للمنتج", home: "الرئيسية", soldBy: "البائع", details: "وصف المنتج", specsTab: "المواصفات", related: "منتجات ذات صلة", also: "قد يعجبك أيضًا", noDescription: "لم يضف المعرض وصفًا لهذا المنتج بعد.", fromSeller: "المزيد من هذا المعرض", type: "النوع", category: "القسم", currency: "ج.م", freeShip: "توصيل مجاني", freeFrom: (v: string) => `توصيل مجاني للطلبات من ${v}`, pickup: "استلام من المعرض", official: "متجر رسمي موثّق", overview: "نظرة عامة على المنتج", ratingsTab: "التقييمات والمراجعات", tabs: "أقسام الصفحة", deliveryInfo: "معلومات التوصيل", fee: "رسوم التوصيل", choosePlace: "اختر منطقتك في السلة لتعرف موعد الوصول.", chosen: "المختار" },
-  en: { descriptionTitle: "Description", readMore: "Read more", readLess: "Read less", know: "Know before", knowRest: "you buy", returns: "Easy returns within 14 days", returnsHow: "Ask for a return from My orders within 14 days of receiving it.", address: "Showroom address", noAddress: "The showroom has not added its address yet.", allSpecs: "Show all specifications", lessSpecs: "Show fewer", explore: "Explore more in", knowSub: "What applies to this item", video: "Product video", playVideo: (v: string) => `Play ${v}`, videoUnavailable: "The video could not be played", files: "Product files", openPdf: "Open the product PDF", home: "Home", soldBy: "Sold by", details: "Product description", specsTab: "Specifications", related: "Related products", also: "You may also like", noDescription: "The showroom has not added a description yet.", fromSeller: "View more from this seller", type: "Type", category: "Category", currency: "EGP", freeShip: "Free delivery", freeFrom: (v: string) => `Free delivery on orders from ${v}`, pickup: "Pickup from the showroom", official: "Verified official store", overview: "Product overview", ratingsTab: "Ratings & reviews", tabs: "Page sections", deliveryInfo: "Delivery information", fee: "Delivery fee", choosePlace: "Choose your area at checkout to see the arrival date.", chosen: "Selected" },
+  ar: { moreFrom: (brand: string) => `المزيد من ${brand}`, recent: "منتجات تصفحتها من قبل", descriptionTitle: "الوصف", readMore: "اقرأ المزيد", readLess: "عرض أقل", know: "اعرف قبل", knowRest: "أن تشتري", returns: "إرجاع سهل خلال 14 يومًا", returnsHow: "اطلب الإرجاع من صفحة طلباتك خلال 14 يومًا من الاستلام.", address: "عنوان المعرض", noAddress: "لم يضف المعرض عنوانه بعد.", allSpecs: "عرض كل المواصفات", lessSpecs: "عرض أقل", explore: "استكشف المزيد من", knowSub: "ما يخص هذا المنتج", video: "فيديو المنتج", playVideo: (v: string) => `تشغيل ${v}`, videoUnavailable: "تعذّر تشغيل الفيديو", files: "ملفات المنتج", openPdf: "افتح ملف PDF للمنتج", home: "الرئيسية", soldBy: "البائع", details: "وصف المنتج", specsTab: "المواصفات", related: "منتجات ذات صلة", also: "قد يعجبك أيضًا", noDescription: "لم يضف المعرض وصفًا لهذا المنتج بعد.", fromSeller: "المزيد من هذا المعرض", type: "النوع", category: "القسم", currency: "ج.م", freeShip: "توصيل مجاني", freeFrom: (v: string) => `توصيل مجاني للطلبات من ${v}`, pickup: "استلام من المعرض", official: "متجر رسمي موثّق", overview: "نظرة عامة على المنتج", ratingsTab: "التقييمات والمراجعات", tabs: "أقسام الصفحة", deliveryInfo: "معلومات التوصيل", fee: "رسوم التوصيل", choosePlace: "اختر منطقتك في السلة لتعرف موعد الوصول.", chosen: "المختار" },
+  en: { moreFrom: (brand: string) => `More from ${brand}`, recent: "Previously browsed products", descriptionTitle: "Description", readMore: "Read more", readLess: "Read less", know: "Know before", knowRest: "you buy", returns: "Easy returns within 14 days", returnsHow: "Ask for a return from My orders within 14 days of receiving it.", address: "Showroom address", noAddress: "The showroom has not added its address yet.", allSpecs: "Show all specifications", lessSpecs: "Show fewer", explore: "Explore more in", knowSub: "What applies to this item", video: "Product video", playVideo: (v: string) => `Play ${v}`, videoUnavailable: "The video could not be played", files: "Product files", openPdf: "Open the product PDF", home: "Home", soldBy: "Sold by", details: "Product description", specsTab: "Specifications", related: "Related products", also: "You may also like", noDescription: "The showroom has not added a description yet.", fromSeller: "View more from this seller", type: "Type", category: "Category", currency: "EGP", freeShip: "Free delivery", freeFrom: (v: string) => `Free delivery on orders from ${v}`, pickup: "Pickup from the showroom", official: "Verified official store", overview: "Product overview", ratingsTab: "Ratings & reviews", tabs: "Page sections", deliveryInfo: "Delivery information", fee: "Delivery fee", choosePlace: "Choose your area at checkout to see the arrival date.", chosen: "Selected" },
 } as const;
 
 /** Large price: accent currency label, navy figure, raised piastres. */
@@ -103,7 +104,7 @@ function SpecCard({ title, label, rows, more, less }: { title: string; label: st
   );
 }
 
-export function LiveProduct({ product, terms = null, warrantyMonths = null, similar = [], pdfUrl = null, video = null, reviews = null, sellerLogo = null }: { sellerLogo?: string | null; reviews?: PublicReviews | null; product: PublicProduct; terms?: DeliveryTerms | null; warrantyMonths?: number | null; similar?: PublicCard[]; pdfUrl?: string | null; video?: VideoPlayback | null }) {
+export function LiveProduct({ product, terms = null, warrantyMonths = null, fromBrand = [], pdfUrl = null, video = null, reviews = null, sellerLogo = null }: { sellerLogo?: string | null; reviews?: PublicReviews | null; product: PublicProduct; terms?: DeliveryTerms | null; warrantyMonths?: number | null; fromBrand?: PublicCard[]; pdfUrl?: string | null; video?: VideoPlayback | null }) {
   const { locale, t: tr } = useI18n();
   const t = liveCopy[locale];
   const d = deliveryCopy[locale];
@@ -144,9 +145,8 @@ export function LiveProduct({ product, terms = null, warrantyMonths = null, simi
   const chips = specs.filter((a) => a.data_type !== "measurement" && a.value !== false).slice(0, 3);
   // one row of "know before you buy" is open at a time
   const [openRow, setOpenRow] = useState<"returns" | "pickup" | null>(null);
-  // same type first; the rest of the category fills "you may also like"
-  const related = similar.filter((i) => i.product_type_key === product.product_type_key).slice(0, 6);
-  const also = similar.filter((i) => !related.includes(i)).slice(0, 6);
+  // the other products of the same brand
+  const moreFromBrand = fromBrand.filter((i) => i.slug !== product.slug).slice(0, 12);
   const rows = [
     product.brand ? { key: "brand", name: t.brand, value: product.brand } : null,
     ...specs.map((a, i) => ({ key: `${i}:${a.key}`, name: label(a, locale), value: valueText(a, locale) })),
@@ -452,9 +452,10 @@ export function LiveProduct({ product, terms = null, warrantyMonths = null, simi
             </section>
           ) : null}
           <ReviewsSection id="pdp-reviews" className={`${styles.column} ${styles.box}`} reviews={reviews} locale={locale} />
-          {([["pdp-related", p.related, related], ["pdp-also", p.also, also]] as const).map(([id, heading, items]) => (
-            <Shelf key={id} id={id} title={heading} locale={locale} dir={locale === "ar" ? "rtl" : "ltr"} items={items.map((item) => ({ key: item.slug, node: <ProductCard item={item} locale={locale} /> }))} />
-          ))}
+          {product.brand ? (
+            <Shelf id="pdp-brand" title={p.moreFrom(product.brand)} locale={locale} dir={locale === "ar" ? "rtl" : "ltr"} items={moreFromBrand.map((item) => ({ key: item.slug, node: <ProductCard item={item} locale={locale} /> }))} />
+          ) : null}
+          <RecentShelf currentSlug={product.slug} title={p.recent} locale={locale} />
       </div>
 
       {scrolledPast && variant && canOrder ? (

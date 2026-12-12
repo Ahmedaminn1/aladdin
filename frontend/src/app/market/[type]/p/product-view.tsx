@@ -1,3 +1,4 @@
+import { brandSlug } from "@/lib/marketplace/brand-slug";
 import { getServerSupabase } from "@/lib/supabase/server";
 import { withUnits } from "@/features/marketplace/live/live-format";
 import { MarketplaceImagesProvider } from "@/features/marketplace/live/image-urls";
@@ -48,7 +49,8 @@ export async function ProductView({ params, searchParams, typeKey }: { params: P
   // One address per product: a missing or wrong type moves to the right one, keeping the query.
   if (product.product_type_key !== typeKey) redirect(withQuery(productPagePath(product.slug, product.product_type_key), sp));
   const [related, frame] = await Promise.all([
-    loadPublicCatalogPage({ category: product.category_key, sort: "newest", page: 1, place }),
+    // "More from <brand>": the other published products with the same brand (none when the product has no brand address)
+    brandSlug(product.brand) ? loadPublicCatalogPage({ brands: [brandSlug(product.brand)!], sort: "newest", page: 1, limit: 12, place }) : Promise.resolve(null),
     loadMarketFrame(locale, { activeType: product.product_type_key, contained: true }),
   ]);
   const similar = (related?.items ?? []).filter((item) => item.slug !== product.slug);
@@ -59,7 +61,7 @@ export async function ProductView({ params, searchParams, typeKey }: { params: P
       <MarketplaceShell {...frame}>
         <MarketplaceImagesProvider images={images}>
           {/* keyed: moving to another product must restart the gallery and the variant choice */}
-          <LiveProduct key={product.slug} reviews={reviews} product={withUnits(product, units)} terms={terms} warrantyMonths={warrantyMonths} similar={similar} pdfUrl={hasPdf ? `/market/pdf/${slug}` : null} video={video} sellerLogo={sellerLogo} />
+          <LiveProduct key={product.slug} reviews={reviews} product={withUnits(product, units)} terms={terms} warrantyMonths={warrantyMonths} fromBrand={similar} pdfUrl={hasPdf ? `/market/pdf/${slug}` : null} video={video} sellerLogo={sellerLogo} />
         </MarketplaceImagesProvider>
       </MarketplaceShell>
     </I18nProvider>
