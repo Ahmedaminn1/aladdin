@@ -616,7 +616,8 @@ export async function localizeRfqItemNames(
   );
   return items.map((item) => {
     const p = names.get(productOf(item) ?? "");
-    if (!p || (item.product_name !== p.name_ar && item.product_name !== p.name_en)) return item;
+    // `add_rfq_item` stores the first 160 characters (Postgres `left`, so code points).
+    if (!p || ![p.name_ar, p.name_en].some((n) => Array.from(n ?? "").slice(0, 160).join("") === item.product_name)) return item;
     return { ...item, product_name: (locale === "ar" ? p.name_ar : p.name_en) || item.product_name };
   });
 }

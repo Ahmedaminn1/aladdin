@@ -19,4 +19,11 @@ describe("localizeRfqItemNames", () => {
     expect(out.map((i) => i.product_name)).toEqual(["Wall panel", "اسم قديم", "مخفي", "يدوي"]);
     expect(rpc).toHaveBeenCalledTimes(2);
   });
+
+  it("matches a long name by the 160 characters the line keeps", async () => {
+    const long = "ب".repeat(180);
+    const rpc = vi.fn(async () => ({ data: { name_ar: long, name_en: "Long panel" } }));
+    const out = await localizeRfqItemNames({ rpc } as unknown as Client, "org", [line(long.slice(0, 160), "p1")], "en");
+    expect(out[0]?.product_name).toBe("Long panel");
+  });
 });
