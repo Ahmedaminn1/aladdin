@@ -1,7 +1,7 @@
 # Gallery, Marketplace additions, View-As and the unified product: PRODUCTION plan (282 -> 312) - 2026-12-10, updated 2026-12-12
 
-Status: **not applied.** Nothing on Production has changed. The release scripts have the plan `prod-unified-product`; a restore-tested
-snapshot is still missing (see "Blockers"). Every step that writes needs the owner's own GO.
+Status: **not applied.** Nothing on Production has changed. The release scripts have the plan `prod-unified-product` and a restore-tested
+snapshot is pinned (video is still open, see "Blockers"). Every step that writes needs the owner's own GO.
 
 ## Where things stand
 
@@ -54,7 +54,6 @@ upload on.
 
 ## Blockers (work before any apply)
 
-- **No Production snapshot** is pinned for 282. Take one, restore-test it, pin it in `PRODUCTION_RESTORE_VERIFIED_SNAPSHOTS`.
 - **No forward-fix** exists for these migrations. They create tables and change data, so recovery after the push is a snapshot
   restore, which **loses everything written after the snapshot**.
 - **Video:** tested on Acceptance (upload, transcode, attach, approval 2026-12-10; deleted 2026-12-12; buyer playback not in the logs).
@@ -69,7 +68,8 @@ CI workflow `unified-product-apply-proof` on a throwaway database.
 ## Order of the release
 
 1. Merge the gate plan (CI green).
-2. Back up Production and restore-test the backup; pin the label.
+2. Done 2026-12-12: snapshot `aladdin-production-20261212T143007Z` (backup run 48985686403, restore run 48988515959 PASS) is pinned. Everything
+   written on Production after 14:30Z that day is lost if it is restored; take a newer one right before the apply if that matters.
 3. Preflight, read-only:
    ```powershell
    & "C:\Program Files\Git\bin\bash.exe" scripts/hosted-db/production-preflight.sh prod-unified-product

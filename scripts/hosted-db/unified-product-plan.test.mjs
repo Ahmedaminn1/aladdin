@@ -43,6 +43,7 @@ test("recovery is a snapshot restore only: no label, or a snapshot taken before 
   assert.ok(checkRecovery({ plan: NAME, label: "" }).some((x) => /needs --backup-label/.test(x)));
   const stale = Object.keys(PRODUCTION_RESTORE_VERIFIED_SNAPSHOTS).find((k) => PRODUCTION_RESTORE_VERIFIED_SNAPSHOTS[k].migrations < 282);
   assert.ok(checkRecovery({ plan: NAME, label: stale }).some((x) => /needs one taken at 282 or later/.test(x)));
+  assert.deepEqual(checkRecovery({ plan: NAME, label: "aladdin-production-20261212T143007Z" }), [], "the pinned 282 snapshot satisfies the gate");
 });
 
 test("the measured catalog changes are pinned", () => {

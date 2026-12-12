@@ -200,7 +200,7 @@ describe("LiveProduct brand line", () => {
 });
 
 describe("LiveProduct information order", () => {
-  it("lists name, the free delivery, the showroom, then the description and specifications", () => {
+  it("lists name, the free delivery, the description and specifications down the information column, then the showroom", () => {
     const full: PublicProduct = { ...product, description_en: "A fine trim", ships_free: true };
     render(
       <I18nProvider locale="en" dir="ltr">
@@ -210,10 +210,10 @@ describe("LiveProduct information order", () => {
     const inOrder = [
       screen.getByRole("heading", { level: 1, name: "Corner trim" }),
       screen.getByText("Free delivery"),
-      screen.getByText("Sold by"),
-      screen.getByRole("heading", { name: "Product overview" }),
+      screen.getByRole("heading", { name: "Description" }),
       screen.getByText("A fine trim"),
       screen.getByRole("heading", { name: "Specifications" }),
+      screen.getByText("Sold by"),
     ];
     inOrder.slice(1).forEach((node, i) => {
       expect(inOrder[i]!.compareDocumentPosition(node) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
@@ -221,17 +221,31 @@ describe("LiveProduct information order", () => {
   });
 });
 
-describe("LiveProduct specification table", () => {
-  it("lists every row at once, with no show-all toggle", () => {
+describe("LiveProduct specification card", () => {
+  it("starts with six tiles and opens the rest with Read more", () => {
     const many: PublicProduct = { ...product, attributes: [1, 2, 3, 4, 5, 6].map((n) => length(n * 100)) };
     const { container } = render(
       <I18nProvider locale="en" dir="ltr">
         <LiveProduct product={many} />
       </I18nProvider>,
     );
-    expect(container.querySelectorAll("#pdp-spec-rows > div").length).toBeGreaterThan(6);
-    expect(container.querySelectorAll("#pdp-spec-rows > div[hidden]").length).toBe(0);
-    expect(screen.queryByRole("button", { name: "Show all specifications" })).toBeNull();
+    expect(container.querySelectorAll("#pdp-spec-rows dl > div").length).toBe(6);
+    fireEvent.click(screen.getByRole("button", { name: "Read more" }));
+    expect(container.querySelectorAll("#pdp-spec-rows dl > div").length).toBeGreaterThan(6);
+    expect(screen.getByRole("button", { name: "Read less" })).toBeInTheDocument();
+  });
+
+  it("holds a long description short and opens it with Read more", () => {
+    const long: PublicProduct = { ...product, description_en: "word ".repeat(80) };
+    render(
+      <I18nProvider locale="en" dir="ltr">
+        <LiveProduct product={long} />
+      </I18nProvider>,
+    );
+    const toggle = screen.getAllByRole("button", { name: "Read more" })[0]!;
+    expect(toggle).toHaveAttribute("aria-expanded", "false");
+    fireEvent.click(toggle);
+    expect(screen.getByRole("button", { name: "Read less" })).toHaveAttribute("aria-expanded", "true");
   });
 });
 

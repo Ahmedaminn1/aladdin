@@ -9239,6 +9239,10 @@ Update (same day, step 5 part 2): migration `20261209200001` adds `marketplace_s
 - Migration `20261212100001_marketplace_brand_pages.sql`: `app.marketplace_brand_slug`, `marketplace_public_browse` gains `p_brands text[]` (the 14-argument form is dropped, not overloaded), `marketplace_public_facets` gains `brands`. Permission contract `20261212100001.json` derived by hand; pgTAP `481`. NOT applied to any hosted database and not run locally (no Docker): until it is applied the catalogue brand filter returns nothing and the product pages work as before. CI `supabase-rls` is the authority.
 - Brand slug is ASCII only (mirrored in `lib/marketplace/brand-slug.ts`); an Arabic-only brand shows as text with no page. A shared product link made before this change (`/market/products/<type>/<code>`) stops working. The brand filter in the side filters writes the brands into the address.
 
+- Product page gallery after Noon: wider gallery column (49/30/22), square picture stage, taller thumbnail strip; the wishlist heart sits in the corner of the picture (it was a wide button under the title); the delivery information is a bordered card.
+
+- Search address like Noon: a search is `/market/search?q=words` (old `/market?q=` moves there); choosing a type or brand turns it into `/market/<type>/<brand>?q=words`. The search box lists suggestions from the third letter and, when empty and focused, "Recently searched" chips (picture, words, remove), kept in this browser only. `/market/suggest` and `/market/recent` read the public catalogue (rate limited per visitor).
+
 ## 2026-12-12 - Production video setup prepared (code only)
 
 - Media Worker production config, transcode `env.production`, manual workflow `cloudflare-video-production.yml`, ticket key script `--production`, guide `docs/guides/video-production-setup.md`. Nothing deployed, no secret set, no app flag changed.

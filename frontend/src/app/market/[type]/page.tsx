@@ -3,7 +3,7 @@ import { notFound, redirect } from "next/navigation";
 import { BRAND_SLUG_RE } from "@/lib/marketplace/brand-slug";
 import { loadPublicFacets, loadPublicOpen, loadPublicSeller } from "@/server/queries/marketplace-public";
 import { renderSellerStorefront } from "@/features/marketplace/live/seller-page";
-import MarketplacePage from "../page";
+import { renderMarketplace as MarketplacePage } from "../_render";
 
 export const dynamic = "force-dynamic";
 

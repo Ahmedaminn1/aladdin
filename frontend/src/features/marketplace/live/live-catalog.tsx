@@ -4,6 +4,7 @@ import { catalogPath } from "@/lib/marketplace/product-link";
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { useState, type FormEvent, type ReactNode } from "react";
+import { Select } from "@/components/ui/controls";
 import { FilterIcon, PackageIcon } from "@/components/ui/icons";
 import type { BuyerPlace, Facets, PublicPage, PublicSort } from "./public-contract";
 import { PUBLIC_PAGE_SIZE } from "./public-contract";
@@ -246,7 +247,7 @@ export function LiveCatalog({ locale, dir, params, page, facets, bare = false }:
             {chips.length ? ` (${chips.length})` : ""}
           </button>
           <div className={`${store.sideBody} ${panelOpen ? store.sideBodyOpen : ""}`}>
-            <Section title={t.price} open count={params.priceMin !== null || params.priceMax !== null ? 1 : 0}>
+            <Section title={t.price} open={params.priceMin !== null || params.priceMax !== null} count={params.priceMin !== null || params.priceMax !== null ? 1 : 0}>
               <form
                 className={store.priceRow}
                 onSubmit={(e) => {
@@ -279,7 +280,7 @@ export function LiveCatalog({ locale, dir, params, page, facets, bare = false }:
             </Section>
 
             {facets.brands.length > 0 || params.brands.length > 0 ? (
-              <Section title={t.brand} open count={params.brands.length}>
+              <Section title={t.brand} open={params.brands.length > 0} count={params.brands.length}>
                 <BrandList
                   brands={facets.brands}
                   selected={params.brands}
@@ -297,7 +298,7 @@ export function LiveCatalog({ locale, dir, params, page, facets, bare = false }:
                 go({ attrs: { ...params.attrs, [f.key]: selected.includes(key) ? selected.filter((x) => x !== key) : [...selected, key] } });
               const isColor = f.options.some((o) => o.swatch_hex);
               return (
-                <Section key={f.key} title={name(f, locale)} open count={selected.length}>
+                <Section key={f.key} title={name(f, locale)} open={selected.length > 0} count={selected.length}>
                   {isColor ? (
                     <ul className={store.colors}>
                       {f.options.map((o) => {
@@ -336,11 +337,11 @@ export function LiveCatalog({ locale, dir, params, page, facets, bare = false }:
               );
             })}
 
-            <Section title={d.deliverToFilter} open count={params.place ? 1 : 0}>
+            <Section title={d.deliverToFilter} open={params.place !== null} count={params.place ? 1 : 0}>
               <PlacePicker locale={locale} place={params.place} idPrefix="mp-place" onChange={(place) => go({ place })} />
             </Section>
 
-            <Section title={d.speedTitle} open count={params.maxDays !== null ? 1 : 0}>
+            <Section title={d.speedTitle} open={params.maxDays !== null} count={params.maxDays !== null ? 1 : 0}>
               <div className={store.typeList} role="radiogroup" aria-label={d.speedTitle}>
                 {[null, 2, 3, 5, 7].map((n) => (
                   <label key={n ?? "any"} className={styles.checkRow}>
@@ -371,8 +372,15 @@ export function LiveCatalog({ locale, dir, params, page, facets, bare = false }:
 
           <div className={styles.resultsHead}>
             <p role="status" aria-live="polite">
-              {t.results(fmtNum(total, locale))}
+              {params.q ? t.resultsFor(fmtNum(total, locale), params.q) : t.results(fmtNum(total, locale))}
             </p>
+            <div className={styles.sortBy}>
+              <Select aria-label={t.sortBy} value={params.sort} onChange={(e) => go({ sort: e.target.value as PublicSort })}>
+                <option value="newest">{t.sortBy}: {t.sortNewest}</option>
+                <option value="price_asc">{t.sortBy}: {t.sortPriceAsc}</option>
+                <option value="price_desc">{t.sortBy}: {t.sortPriceDesc}</option>
+              </Select>
+            </div>
             {chips.length ? (
               <ul className={styles.chips} aria-label={t.filters}>
                 {chips.map((c) => (

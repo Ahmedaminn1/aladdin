@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { canonicalBrands } from "@/lib/marketplace/brand-slug";
 import { loadPublicFacets, loadPublicOpen } from "@/server/queries/marketplace-public";
-import MarketplacePage from "../../page";
+import { renderMarketplace as MarketplacePage } from "../../_render";
 
 export const dynamic = "force-dynamic";
 
