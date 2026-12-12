@@ -1,4 +1,4 @@
-# The top level is PRODUCTION (docs/guides/video-production-setup.md); [env.preview] is Acceptance. The one placeholder left, the
+# The top level is PRODUCTION (docs/guides/video-production-setup.md); the preview environment below is Acceptance. The one placeholder left, the
 # Hyperdrive id, is filled after the owner creates that config. No secret or connection string belongs in this file;
 # TICKET_KEYS is a Worker secret.
 name = "aladdin-media-edge"

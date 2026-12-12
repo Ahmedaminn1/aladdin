@@ -65,8 +65,11 @@ jobs:
       - name: Refuse to deploy without the owner's switch, or with the media config unfinished
         if: inputs.stage == 'deploy'
         env:
-          ENABLED: ${{ inputs.target == 'media' && vars.CLOUDFLARE_MEDIA_PRODUCTION_ENABLED || vars.CLOUDFLARE_TRANSCODE_PRODUCTION_ENABLED }}
+          MEDIA_ENABLED: ${{ vars.CLOUDFLARE_MEDIA_PRODUCTION_ENABLED }}
+          TRANSCODE_ENABLED: ${{ vars.CLOUDFLARE_TRANSCODE_PRODUCTION_ENABLED }}
         run: |
+          # each target reads only its own switch: a missing one never inherits the other's
+          case "$TARGET" in media) ENABLED=$MEDIA_ENABLED ;; transcode) ENABLED=$TRANSCODE_ENABLED ;; *) ENABLED= ;; esac
           [ "$ENABLED" = "true" ] || { echo "The $TARGET production switch is not \"true\"; nothing was deployed."; exit 1; }
           if [ "$TARGET" = "media" ] && grep -q '<hyperdrive-config-id>' edge/media-worker/wrangler.toml; then
             echo "edge/media-worker/wrangler.toml still has the Hyperdrive placeholder"; exit 1
