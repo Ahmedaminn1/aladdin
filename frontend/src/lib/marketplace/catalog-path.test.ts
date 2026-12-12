@@ -9,7 +9,7 @@ describe("catalogPath", () => {
   });
   it("has no category pages", () => {
     expect(catalogPath("category=finishing_accessories")).toBe("/market");
-    expect(catalogPath("category=walls&q=oak")).toBe("/market?q=oak");
+    expect(catalogPath("category=walls&q=oak")).toBe("/market/search?q=oak");
   });
   it("keeps everything else on /market", () => {
     expect(catalogPath()).toBe("/market");

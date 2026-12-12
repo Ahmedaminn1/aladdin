@@ -23,8 +23,8 @@ import { useNow } from "./use-now";
 import styles from "./market-frame.module.css";
 
 const copy = {
-  ar: { home: "الصفحة الرئيسية لعلاء الدين", search: "ابحث بالاسم أو الكود", searchButton: "بحث", clear: "مسح", account: "حسابي", signIn: "تسجيل الدخول", help: "المساعدة", cart: "السلة", wishlist: "المفضلة", categories: "الأقسام", myAccount: "حسابي", signOut: "تسجيل الخروج", register: "إنشاء حساب", orders: "طلباتي", returns: "المرتجعات", support: "تواصل معنا", privacy: "الخصوصية", terms: "الشروط", prev: "أقسام سابقة", next: "أقسام تانية" },
-  en: { home: "Aladdin home", search: "Search by name or code", searchButton: "Search", clear: "Clear", account: "Account", signIn: "Sign in", help: "Help", cart: "Cart", wishlist: "Wishlist", categories: "Categories", myAccount: "My account", signOut: "Sign out", register: "Create account", orders: "My orders", returns: "Returns", support: "Contact us", privacy: "Privacy", terms: "Terms", prev: "Previous categories", next: "More categories" },
+  ar: { home: "الصفحة الرئيسية لعلاء الدين", search: "ابحث بالاسم أو الكود", searchButton: "بحث", clear: "مسح", recentSearches: "عمليات البحث الأخيرة", clearAll: "حذف", account: "حسابي", signIn: "تسجيل الدخول", help: "المساعدة", cart: "السلة", wishlist: "المفضلة", categories: "الأقسام", myAccount: "حسابي", signOut: "تسجيل الخروج", register: "إنشاء حساب", orders: "طلباتي", returns: "المرتجعات", support: "تواصل معنا", privacy: "الخصوصية", terms: "الشروط", prev: "أقسام سابقة", next: "أقسام تانية" },
+  en: { home: "Aladdin home", search: "Search by name or code", searchButton: "Search", clear: "Clear", recentSearches: "Recently searched", clearAll: "Remove", account: "Account", signIn: "Sign in", help: "Help", cart: "Cart", wishlist: "Wishlist", categories: "Categories", myAccount: "My account", signOut: "Sign out", register: "Create account", orders: "My orders", returns: "Returns", support: "Contact us", privacy: "Privacy", terms: "Terms", prev: "Previous categories", next: "More categories" },
 } as const;
 
 /** One glyph per product type; a type without one shows the package. */
@@ -148,7 +148,7 @@ export function MarketHeader({ locale, q, categories, activeType, dealsBar, deal
             <span>ALADDIN</span>
           </Link>
         </div>
-        <SearchBox key={q} q={q} locale={locale} placeholder={t.search} buttonLabel={t.searchButton} clearLabel={t.clear} />
+        <SearchBox key={q} q={q} locale={locale} placeholder={t.search} buttonLabel={t.searchButton} clearLabel={t.clear} recentLabel={t.recentSearches} clearRecentLabel={t.clearAll} />
         <div className={styles.actions}>
           <Menu icon={UserIcon} title={signedIn ? t.myAccount : t.account} links={accountLinks} signOutLabel={signedIn ? t.signOut : undefined} onPick={auth.open} />
           {auth.gate}

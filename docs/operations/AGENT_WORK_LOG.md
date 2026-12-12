@@ -9240,3 +9240,5 @@ Update (same day, step 5 part 2): migration `20261209200001` adds `marketplace_s
 - Brand slug is ASCII only (mirrored in `lib/marketplace/brand-slug.ts`); an Arabic-only brand shows as text with no page. A shared product link made before this change (`/market/products/<type>/<code>`) stops working. The brand filter in the side filters writes the brands into the address.
 
 - Product page gallery after Noon: wider gallery column (49/30/22), square picture stage, taller thumbnail strip; the wishlist heart sits in the corner of the picture (it was a wide button under the title); the delivery information is a bordered card.
+
+- Search address like Noon: a search is `/market/search?q=words` (old `/market?q=` moves there); choosing a type or brand turns it into `/market/<type>/<brand>?q=words`. The search box lists suggestions from the third letter and, when empty and focused, "Recently searched" chips (picture, words, remove), kept in this browser only. `/market/suggest` and `/market/recent` read the public catalogue (rate limited per visitor).

@@ -17,6 +17,11 @@ describe("product link", () => {
     expect(catalogPath("brand=apple")).toBe("/market/apple");
     expect(catalogPath("type=sheeboard")).toBe("/market/sheeboard");
     expect(catalogPath("")).toBe("/market");
+    expect(catalogPath("q=iphone")).toBe("/market/search?q=iphone");
+    expect(catalogPath("q=iphone&sort=price_asc")).toBe("/market/search?q=iphone&sort=price_asc");
+    expect(catalogPath("q=iphone&brand=apple&sort=price_asc")).toBe("/market/apple?q=iphone&sort=price_asc");
+    expect(catalogPath("q=iphone&type=sheeboard")).toBe("/market/sheeboard?q=iphone");
+    expect(catalogPath("q=%20")).toBe("/market");
     expect(catalogPath("brand=Bad Slug,x_y")).toBe("/market");
   });
 

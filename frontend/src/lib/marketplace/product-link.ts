@@ -28,7 +28,7 @@ export function withQuery(path: string, searchParams: Record<string, string | un
 const TYPE_KEY = /^[a-z0-9_]{1,64}$/;
 
 /**
- * The catalogue: `/market`, `/market/<type>`, `/market/<brand>/<brand>` or `/market/<type>/<brand>/<brand>`. The type and the
+ * The catalogue: `/market`, `/market/search?q=` (a search), `/market/<type>`, `/market/<brand>/<brand>` or `/market/<type>/<brand>/<brand>`. The type and the
  * brands are part of the path (brands in alphabetical order, as in Noon), never a query. Categories have no page of their
  * own, so `category` is dropped. Every other filter stays in the query.
  */
@@ -39,7 +39,11 @@ export function catalogPath(query: URLSearchParams | string = "", hash = ""): st
   sp.delete("type");
   sp.delete("category");
   sp.delete("brand");
+  if ((sp.get("q") ?? "").trim() === "") sp.delete("q");
   const rest = sp.toString();
   const segments = [...(TYPE_KEY.test(type) ? [type] : []), ...brands];
+  // a search with nothing else in the path is `/market/search?q=` (as Noon's `/search/?q=`); pick a type or a brand and the
+  // address becomes the usual one, `/market/<type>/<brand>?q=`, with the words kept in the query
+  if (segments.length === 0 && (sp.get("q") ?? "").trim() !== "") return `/market/search${rest ? `?${rest}` : ""}${hash}`;
   return `/market${segments.map((s) => `/${s}`).join("")}${rest ? `?${rest}` : ""}${hash}`;
 }
