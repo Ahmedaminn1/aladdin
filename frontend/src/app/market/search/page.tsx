@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
-import MarketplacePage from "../page";
+import { renderMarketplace as MarketplacePage } from "../_render";
 
 export const dynamic = "force-dynamic";
 

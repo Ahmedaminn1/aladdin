@@ -8,7 +8,7 @@ vi.mock("next/navigation", () => ({
 }));
 vi.mock("@/server/queries/marketplace-public", () => ({ loadPublicFacets: facets, loadPublicSeller: seller }));
 vi.mock("@/features/marketplace/live/seller-page", () => ({ renderSellerStorefront: vi.fn(async ({ params }: { params: Promise<{ slug: string }> }) => `SELLER:${(await params).slug}`) }));
-vi.mock("../page", () => ({ default: vi.fn(async ({ searchParams }: { searchParams: Promise<Record<string, string>> }) => `CATALOGUE:${JSON.stringify(await searchParams)}`) }));
+vi.mock("../_render", () => ({ renderMarketplace: vi.fn(async ({ searchParams }: { searchParams: Promise<Record<string, string>> }) => `CATALOGUE:${JSON.stringify(await searchParams)}`) }));
 
 import Page from "./page";
 

@@ -111,7 +111,7 @@ export function SearchBox({ q, locale, placeholder, buttonLabel, clearLabel, rec
   const shown = term.length >= SUGGEST_FROM ? items : [];
   const name = (s: Suggestion) => (locale === "ar" ? s.name_ar : s.name_en) || s.name_ar || s.name_en;
   const suggestOpen = open && term.length >= SUGGEST_FROM;
-  const recentOpen = open && term.length === 0 && recent.length > 0;
+  const recentOpen = open && term.length < SUGGEST_FROM && recent.length > 0;
   const rows = [{ key: "q", href: `/market/search?q=${encodeURIComponent(term)}`, label: term, image: null as string | null }, ...shown.map((s) => ({ key: s.slug, href: s.href, label: name(s), image: s.image }))];
 
   // choosing a row remembers what was looked for and goes there
@@ -146,6 +146,11 @@ export function SearchBox({ q, locale, placeholder, buttonLabel, clearLabel, rec
           setActive(-1);
         }}
         onFocus={() => {
+          setRecent(readRecent());
+          setOpen(true);
+        }}
+        onClick={() => {
+          // a click on a box that already has focus (after Escape, say) opens the list again
           setRecent(readRecent());
           setOpen(true);
         }}
