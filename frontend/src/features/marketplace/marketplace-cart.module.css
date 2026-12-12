@@ -187,3 +187,10 @@
 .modal p { margin: 0; color: var(--stone); }
 .modalActions { display: grid; gap: 8px; margin-block-start: 8px; }
 .notice { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 8px 16px; border: 1px solid var(--lumen); border-radius: 12px; background: color-mix(in srgb, var(--sand) 35%, var(--plaster)); font-size: 1rem; font-weight: 600; color: var(--ink); }
+
+/* the product page's shelves hold six cards in a row (Noon): fewer as the shelf narrows */
+.rail[data-six] .track > li { flex-basis: calc((100% - 60px) / 6); }
+.rail[data-six] > button { inset-block-start: calc(100cqw / 12 - 18px); }
+@container (max-width: 900px) { .rail[data-six] .track > li { flex-basis: calc((100% - 36px) / 4); } .rail[data-six] > button { inset-block-start: calc(100cqw / 8 - 18px); } }
+@container (max-width: 660px) { .rail[data-six] .track > li { flex-basis: calc((100% - 24px) / 3); } }
+@container (max-width: 480px) { .rail[data-six] .track > li { flex-basis: calc((100% - 12px) / 2); } }

@@ -7,7 +7,7 @@ vi.mock("next/navigation", () => ({
   redirect: (to: string) => { throw new Error(`REDIRECT:${to}`); },
 }));
 vi.mock("@/server/queries/marketplace-public", () => ({ loadPublicFacets: facets, loadPublicOpen: open }));
-vi.mock("../../page", () => ({ default: vi.fn(async ({ searchParams }: { searchParams: Promise<Record<string, string>> }) => `CATALOGUE:${JSON.stringify(await searchParams)}`) }));
+vi.mock("../../_render", () => ({ renderMarketplace: vi.fn(async ({ searchParams }: { searchParams: Promise<Record<string, string>> }) => `CATALOGUE:${JSON.stringify(await searchParams)}`) }));
 
 import Page from "./page";
 

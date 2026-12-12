@@ -12,6 +12,9 @@
 .line { display: inline-flex; align-items: center; gap: 8px; color: var(--landing-navy); font-size: 1rem; text-decoration: none; }
 .line strong { font-weight: 700; }
 .line a, a.line { color: inherit; }
+/* the product page's own line, as Noon draws it: score, stars, a hairline, then the underlined count */
+.pdpLine { gap: 10px; font-size: 1.0625rem; }
+.pdpLine > span:last-child { padding-inline-start: 12px; border-inline-start: 1px solid var(--pdp-line, currentColor); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 a.line:hover span:last-child { text-decoration: underline; }
 
 /* reviews section: the summary on one side, the reviews on the other (stacked on narrow screens) */
