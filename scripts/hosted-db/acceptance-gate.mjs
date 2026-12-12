@@ -1395,6 +1395,10 @@ export const PRODUCTION_RESTORE_VERIFIED_SNAPSHOTS = {
   // schema fingerprint exact, 234 tables / 34671 rows exact, R2 media inventory exact: 1380 files, 21 of 21 sampled restored, site bucket 0 objects) with Production at 272 migrations (latest 20261205090001). The snapshot the prod-engineer-site-media plan needs.
   // A restore loses everything written after 01:14Z on 2026-12-07.
   "aladdin-production-20261207T011500Z": { backupRun: "47727688772", restoreRun: "47810245070", tables: 234, rows: 34671, migrations: 272 },
+  // 2026-12-12: taken (manual backup run 48985686403 in aladdin-backups, 14:30Z, sha256 c3a40c5a6d4ac687916193c7620af9e4381f05065d4b7d36d01fd79cf6006793) and restore-tested (restore run 48988515959:
+  // RESULT PASS, 243 tables / 35280 rows exact, R2 media inventory exact: 1385 files, 21 of 21 sampled restored, site bucket 0 objects) with Production at 282 migrations (latest 20261206120001).
+  // The snapshot the prod-unified-product plan needs. A restore loses everything written after 14:30Z on 2026-12-12.
+  "aladdin-production-20261212T143007Z": { backupRun: "48985686403", restoreRun: "48988515959", tables: 243, rows: 35280, migrations: 282 },
   // 2026-12-05: taken (daily backup run 47471592621) and restore-tested (restore run 47527345113: RESULT PASS, sha256 6fdc6e5723ea770280dd937e23ede8dc1ea2aca494df81f751437315559310b6,
   // schema fingerprint exact, 234 tables / 34346 rows exact, R2 media inventory exact: 1380 files, 21 of 21 sampled restored) with Production at 271 migrations (latest 20261130090001). The snapshot the prod-admin-users-location plan needs.
   "aladdin-production-20261205T030940Z": { backupRun: "47471592621", restoreRun: "47527345113", tables: 234, rows: 34346, migrations: 271 },

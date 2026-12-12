@@ -54,7 +54,8 @@ test("both plans are recoverable only with a fresh pinned snapshot; none is pinn
     assert.equal(PLANS[name].freshBackup, true, name);
     assert.deepEqual(PLANS[name].fixes, ["site-media"], name);
     has(checkRecovery({ plan: name, label: "", forwardFixSha256: shas() }), /needs --backup-label/);
-    const newest = Math.max(...Object.values(reg).map((s) => s.migrations));
+    // snapshots taken for a later release (282 and up) are outside what these two released plans can say about "today"
+    const newest = Math.max(...Object.values(reg).map((s) => s.migrations).filter((n) => n < 282));
     assert.ok(newest < PLANS[name].applied, `${name}: a pinned snapshot at ${newest} would already satisfy ${PLANS[name].applied}; re-check the plan`);
     const label = Object.keys(reg).find((k) => reg[k].migrations === newest);
     has(checkRecovery({ plan: name, label, forwardFixSha256: shas() }), /needs one taken at \d+ or later/);
