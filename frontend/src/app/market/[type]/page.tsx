@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { BRAND_SLUG_RE } from "@/lib/marketplace/brand-slug";
-import { loadPublicFacets, loadPublicSeller } from "@/server/queries/marketplace-public";
+import { loadPublicFacets, loadPublicOpen, loadPublicSeller } from "@/server/queries/marketplace-public";
 import { renderSellerStorefront } from "@/features/marketplace/live/seller-page";
 import MarketplacePage from "../page";
 
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
  * `/market/<x>` is, in this order: a category (no page: back to the market), a product type (the catalogue for that
  * type), a seller storefront, or a brand (the catalogue for that brand). The first that matches wins, so a brand never
  * hides a type or a seller. The folders with a page of their own (`cart`, `checkout`, `orders`, ...) never reach this file.
- * A name that is none of these shows the storefront's "not found" state.
+ * A name that is none of these is a 404: the Marketplace's "this page does not exist" page.
  */
 export default async function MarketplaceTypePage({ params, searchParams }: { params: Promise<{ type: string }>; searchParams: Promise<Record<string, string | undefined>> }) {
   const { type } = await params;
@@ -35,5 +35,8 @@ export default async function MarketplaceTypePage({ params, searchParams }: { pa
   if (facets.brands.some((b) => b.key === type)) {
     return MarketplacePage({ searchParams: Promise.resolve({ ...(await searchParams), brand: type }) });
   }
-  return renderSellerStorefront({ params: Promise.resolve({ slug: type }), searchParams });
+  // A closed Marketplace hides every seller, and an unreadable catalogue knows none: neither makes a link "gone", so the
+  // storefront answers with its own state. (The facets still list the categories while the Marketplace is closed.)
+  if (facets.categories.length === 0 || !(await loadPublicOpen())) return renderSellerStorefront({ params: Promise.resolve({ slug: type }), searchParams });
+  notFound();
 }

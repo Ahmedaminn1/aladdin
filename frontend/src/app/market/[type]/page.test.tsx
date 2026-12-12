@@ -2,11 +2,12 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const facets = vi.hoisted(() => vi.fn());
 const seller = vi.hoisted(() => vi.fn());
+const open = vi.hoisted(() => vi.fn());
 vi.mock("next/navigation", () => ({
   notFound: () => { throw new Error("NOT_FOUND"); },
   redirect: (to: string) => { throw new Error(`REDIRECT:${to}`); },
 }));
-vi.mock("@/server/queries/marketplace-public", () => ({ loadPublicFacets: facets, loadPublicSeller: seller }));
+vi.mock("@/server/queries/marketplace-public", () => ({ loadPublicFacets: facets, loadPublicOpen: open, loadPublicSeller: seller }));
 vi.mock("@/features/marketplace/live/seller-page", () => ({ renderSellerStorefront: vi.fn(async ({ params }: { params: Promise<{ slug: string }> }) => `SELLER:${(await params).slug}`) }));
 vi.mock("../page", () => ({ default: vi.fn(async ({ searchParams }: { searchParams: Promise<Record<string, string>> }) => `CATALOGUE:${JSON.stringify(await searchParams)}`) }));
 
@@ -18,6 +19,7 @@ describe("/market/<name>", () => {
   beforeEach(() => {
     facets.mockResolvedValue({ categories: [{ key: "finishes", types: [{ key: "sheeboard" }, { key: "wall_panel" }] }], brands: [{ key: "mark", name: "Mark", count: 1 }] });
     seller.mockResolvedValue(null);
+    open.mockResolvedValue(true);
   });
 
   it("a product type is the catalogue of that type", async () => {
@@ -37,10 +39,20 @@ describe("/market/<name>", () => {
     await expect(call("mark")).resolves.toBe('CATALOGUE:{"brand":"mark"}');
   });
 
-  it("anything else shows the storefront's not-found state, and the retired folders are 404", async () => {
-    await expect(call("nothing-here")).resolves.toBe("SELLER:nothing-here");
+  it("anything else is a 404, and so are the retired folders", async () => {
+    await expect(call("nothing-here")).rejects.toThrow("NOT_FOUND");
     await expect(call("sellers")).rejects.toThrow("NOT_FOUND");
     await expect(call("products")).rejects.toThrow("NOT_FOUND");
     await expect(call("unknown_type")).rejects.toThrow("NOT_FOUND");
+  });
+
+  it("leaves a closed Marketplace to the storefront's own state, though the categories are still listed", async () => {
+    open.mockResolvedValue(false);
+    await expect(call("nothing-here")).resolves.toBe("SELLER:nothing-here");
+  });
+
+  it("does the same when the catalogue cannot be read", async () => {
+    facets.mockResolvedValue({ categories: [], brands: [] });
+    await expect(call("nothing-here")).resolves.toBe("SELLER:nothing-here");
   });
 });
