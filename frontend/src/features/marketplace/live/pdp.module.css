@@ -34,9 +34,9 @@
 .title { margin: -6px 0 0; font-size: 1.4rem; font-weight: 600; line-height: 1.5; overflow-wrap: anywhere; }
 .priceRow { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
 .price { display: flex; align-items: baseline; gap: 6px; margin: 0; font-weight: 700; line-height: 1.2; }
-.price small { color: var(--landing-accent-text); font-size: 1.0625rem; font-weight: 700; }
+.price small { color: var(--landing-navy); font-size: 1.0625rem; font-weight: 500; }
 .price strong { font-size: 1.75rem; }
-.price sup { font-size: .5em; margin-inline-start: 2px; }
+.price sup { font-size: 1em; vertical-align: baseline; position: static; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .chips li { display: flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 6px; background: var(--pdp-tint); font-size: .9375rem; }
 .chips li.stockWarn { background: color-mix(in srgb, var(--landing-warning) 10%, var(--landing-raised)); color: var(--landing-warning); }
@@ -87,6 +87,7 @@
 /* showroom and buy box */
 .seller { display: flex; align-items: center; gap: 14px; padding: 14px 16px; color: inherit; }
 a.seller { transition: box-shadow .15s ease, border-color .15s ease; }
+a.seller:hover p, a.seller:hover strong { color: var(--landing-accent-text); }
 a.seller:hover { border-color: color-mix(in srgb, var(--landing-sand) 100%, var(--landing-navy) 12%); box-shadow: 0 4px 14px color-mix(in srgb, var(--landing-navy) 14%, transparent); }
 a.seller:focus-visible { outline: 2px solid var(--landing-accent-text); outline-offset: 2px; }
 .sellerIcon { flex: none; display: grid; place-items: center; width: 56px; height: 56px; overflow: hidden; border: 1px solid var(--pdp-line); border-radius: 12px; background: var(--landing-raised); color: var(--landing-navy); }
