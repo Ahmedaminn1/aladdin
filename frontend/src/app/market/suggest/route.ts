@@ -10,7 +10,7 @@ import { productPagePath } from "@/lib/marketplace/product-link";
 export const dynamic = "force-dynamic";
 
 /**
- * `/market/suggest?q=` — the search box's suggestions: up to eight published products whose name, brand or code
+ * `/market/suggest?q=` — the search box's suggestions: up to ten published products whose name, brand or code
  * matches, each with its small picture and its page. It reads through the same public catalogue function as the
  * results page, so a draft, an unpublished product or a suspended seller never appears. Nothing is stored.
  */
@@ -20,7 +20,7 @@ export async function GET(request: Request) {
   if (!isMarketplacePreviewEnabled() || q.length < 2) return NextResponse.json({ items: [] }, { headers });
   const limited = await clientRateLimit("market-suggest", request.headers);
   if (limited.outcome === "limited") return NextResponse.json({ items: [] }, { status: 429, headers: { "retry-after": String(limited.retryAfterSeconds ?? 60) } });
-  const page = await loadPublicCatalogPage({ query: q, sort: "newest", page: 1, limit: 8 });
+  const page = await loadPublicCatalogPage({ query: q, sort: "newest", page: 1, limit: 10 });
   const items = page?.items ?? [];
   const images = await marketplacePublicImageUrls(await getServerSupabase(), items.map((i) => i.image_id));
   return NextResponse.json(
