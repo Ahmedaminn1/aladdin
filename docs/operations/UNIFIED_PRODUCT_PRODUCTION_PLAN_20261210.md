@@ -40,7 +40,7 @@ All sort after Production's latest, so one plain `db push` with **no `--include-
 ## Owner decisions (2026-12-10)
 
 1. **The 23 published old products: sellers enter them again.** No copy migration. They leave the B2B catalog when the new frontend
-   goes live, so tell the sellers before the release.
+   goes live. **The sellers were told** (owner, 2026-12-12).
 2. **View-As: the release waited for PR #389** (server-held tokens). It merged on 2026-12-10 and adds no migration or permission
    contract, so the push is still 27 migrations up to `20261210150001`; take the frontend from `main` at `274db8f1` or later.
    Leaving View-As off needs nothing new. Turning it on also needs `VIEW_AS_ORIGIN` (a second web address) and the secret
@@ -56,7 +56,8 @@ upload on.
 
 - **No forward-fix** exists for these migrations. They create tables and change data, so recovery after the push is a snapshot
   restore, which **loses everything written after the snapshot**.
-- **Video** must be tested end to end on Acceptance, and its Production setup is not written yet.
+- **Video:** tested on Acceptance (upload, transcode, attach, approval 2026-12-10; deleted 2026-12-12; buyer playback not in the logs).
+  Production setup: [video-production-setup](../guides/video-production-setup.md), nothing run.
 
 ## The plan in the scripts
 
