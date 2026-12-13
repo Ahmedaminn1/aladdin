@@ -9246,3 +9246,9 @@ Update (same day, step 5 part 2): migration `20261209200001` adds `marketplace_s
 ## 2026-12-12 - Production video setup prepared (code only)
 
 - Media Worker production config, transcode `env.production`, manual workflow `cloudflare-video-production.yml`, ticket key script `--production`, guide `docs/guides/video-production-setup.md`. Nothing deployed, no secret set, no app flag changed.
+
+## 2026-12-13 - Unified product released to Production; private images moved to the media Worker
+
+- Branch `chore/media-edge-delivery-production`. Production on 2026-12-13: 30 migrations applied (282 -> 312, snapshot `aladdin-production-20261212T143007Z`), frontend `237835c1` promoted, media and transcode Workers deployed, ticket key and transcode secrets set by the owner.
+- This change: `MEDIA_EDGE_DELIVERY_ENABLED="true"` with `MEDIA_EDGE_ORIGIN="https://media.aladdindecore.com"`; the release check allows it only with that origin and the two ticket secrets declared. `VIDEO_ENABLED` stays refused.
+- Next: release, check that images load on the live site, then video in its own change. Rollback: revert and release.
