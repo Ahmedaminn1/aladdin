@@ -9251,4 +9251,5 @@ Update (same day, step 5 part 2): migration `20261209200001` adds `marketplace_s
 
 - Branch `chore/media-edge-delivery-production`. Production on 2026-12-13: 30 migrations applied (282 -> 312, snapshot `aladdin-production-20261212T143007Z`), frontend `237835c1` promoted, media and transcode Workers deployed, ticket key and transcode secrets set by the owner.
 - This change: `MEDIA_EDGE_DELIVERY_ENABLED="true"` with `MEDIA_EDGE_ORIGIN="https://media.aladdindecore.com"`; the release check allows it only with that origin and the two ticket secrets declared. `VIDEO_ENABLED` stays refused.
+- Review fix: an edge ticket lives 60-120 s, so lazy images and file links used later were refused. `EdgeMediaFallback` (root layout) retries them through `/api/media`, which authorizes the session again.
 - Next: release, check that images load on the live site, then video in its own change. Rollback: revert and release.
