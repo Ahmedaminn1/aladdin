@@ -22,6 +22,8 @@ describe("edge media fallback", () => {
 
   it("retries a failed image once, and only then lets the component see the error", () => {
     const onError = vi.fn();
+    // happy-dom reports an unloaded image as already broken; a browser does that only after a real failure.
+    vi.spyOn(HTMLImageElement.prototype, "complete", "get").mockReturnValue(false);
     // eslint-disable-next-line @next/next/no-img-element -- the element under test
     const view = render(<><EdgeMediaFallback /><img alt="p" src={url(CLAIMS)} srcSet={`${url(CLAIMS)} 320w`} onError={onError} /></>);
     const image = view.getByAltText("p");
